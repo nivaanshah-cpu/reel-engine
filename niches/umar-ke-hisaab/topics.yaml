@@ -1,15 +1,126 @@
-# Topic bank: evergreen ideas the planner can pick when scouting finds nothing better.
-# cluster = what the learner groups results by. Facts are filled in by the writer, with a link + quote.
+# Topic bank for "उम्र के हिसाब से" (Hindi by-age charts, parents of kids 7-14).
+# The planner picks from here when scouting finds nothing better; the learner groups results by cluster.
+# status: ready = numbers + source checked (2026-12-18), quote below is verbatim from the source
+#         source_needed = good topic, but find a primary source before writing (never guess numbers)
+# Rules: the chart is about the CHILD (parents comment their child's age). Never height, weight, looks.
+# Kazoom stays out of the chart and the voice; protein/milk topics never mention the product.
 topics:
-  - {id: sleep-bedtime-by-age, cluster: sleep, idea: "6:30 उठना है तो कितने बजे सोए (AASM hours by age)", seed_source: "https://jcsm.aasm.org/doi/10.5664/jcsm.5866"}
-  - {id: screen-time-by-age, cluster: screens, idea: "कितना स्क्रीन टाइम ठीक है, उम्र के हिसाब से (IAP guidance)"}
-  - {id: chores-by-age, cluster: chores, idea: "कौन सा घर का काम किस उम्र में (age-appropriate chores)"}
-  - {id: water-by-age, cluster: nutrition, idea: "रोज़ कितना पानी, उम्र के हिसाब से (ICMR-NIN / IOM)"}
-  - {id: protein-by-age, cluster: nutrition, idea: "रोज़ कितना प्रोटीन, उम्र के हिसाब से (ICMR-NIN RDA 2020) + घर के खाने में कहाँ से"}
-  - {id: calcium-by-age, cluster: nutrition, idea: "कैल्शियम कितना चाहिए, उम्र के हिसाब से (ICMR-NIN 2020)"}
-  - {id: outdoor-play-by-age, cluster: activity, idea: "रोज़ कितना खेलना-दौड़ना ज़रूरी (WHO 60 min/day 5-17)"}
-  - {id: pocket-money-by-age, cluster: life-skills, idea: "पॉकेट मनी कब और कितनी (parent survey / experts, no stats without source)"}
-  - {id: alone-at-home-by-age, cluster: safety, idea: "किस उम्र में बच्चा घर पर अकेला रह सकता है (guidance, careful wording)"}
-  - {id: reading-time-by-age, cluster: learning, idea: "रोज़ कितनी देर पढ़ना (reading for pleasure) उम्र के हिसाब से"}
-  - {id: tiffin-portion-by-age, cluster: nutrition, idea: "टिफिन में कितना खाना, उम्र के हिसाब से (portion by age)"}
-  - {id: phone-age, cluster: screens, idea: "किस उम्र में पहला फ़ोन (expert guidance, avoid fear)"}
+  - id: screen-time-by-age
+    cluster: screens
+    status: ready
+    idea: "रोज़ कितना स्क्रीन टाइम ठीक है? (0-2 नहीं, 2-5 1 घंटा, 5-10 2 घंटे से कम, 10-18 बैलेंस)"
+    source: "IAP Guidelines on Screen Time and Digital Wellness, Indian Pediatr 2022;59(3):235-244"
+    url: https://www.indianpediatrics.net/mar2022/235.pdf
+    quote: "Limit screen time to less than 2 hours per day; the lesser, the better."
+    sample: niches/umar-ke-hisaab/episodes/2026-12-19-screen-time-by-age.json
+
+  - id: sleep-hours-by-age
+    cluster: sleep
+    status: ready
+    idea: "6:30 उठना है तो कितने बजे सोए? (6-12 साल 9-12 घंटे, 13-18 साल 8-10 घंटे)"
+    source: "Paruthi S et al., AASM consensus, J Clin Sleep Med 2016;12(6):785-786"
+    url: https://jcsm.aasm.org/doi/10.5664/jcsm.5866
+    quote: "Children 6 to 12 years of age should sleep 9 to 12 hours per 24 hours on a regular basis to promote optimal health."
+    sample: niches/umar-ke-hisaab/episodes/2026-12-19-bedtime-by-age.json   # plain-chart variant
+    note: "Never link to Kazoom ('helps sleep' is banned)."
+
+  - id: screens-off-before-bed
+    cluster: sleep
+    status: ready
+    idea: "सोने से कितना पहले फ़ोन बंद? + उम्र के हिसाब से सोने का टाइम"
+    source: "IAP Guidelines on Screen Time and Digital Wellness 2022"
+    url: https://www.indianpediatrics.net/mar2022/235.pdf
+    quote: "Screens should be switched off 1 hour before bedtime"
+
+  - id: protein-by-age
+    cluster: nutrition
+    status: ready
+    idea: "रोज़ कितना प्रोटीन चाहिए? (4-6 साल 16 g, 7-9 साल 23 g, 10-12 साल 32-33 g, 13-15 साल 43-45 g) + घर के खाने में कहाँ से (दाल, दही, पनीर, अंडा)"
+    source: "ICMR-NIN Nutrient Requirements for Indians, RDA 2020 (brief note, Table 2a)"
+    url: https://www.nin.res.in/rdabook/brief_note.pdf
+    quote: "7-9 years: EAR 19.0 g/day, RDA 23.3 g/day; Boys 10-12: RDA 31.8 g/day; Girls 10-12: RDA 32.8 g/day"
+    note: "Show home foods only. No product, no 'feeds growth/taller' wording."
+
+  - id: water-by-age
+    cluster: nutrition
+    status: ready
+    idea: "रोज़ कितना पानी (पीने वाला)? (4-8 साल 1.6 L, 9-13 साल लड़के 2.1 L / लड़कियाँ 1.9 L) = कितने गिलास"
+    source: "EFSA NDA Panel 2010, Dietary Reference Values for water (via EU Health Promotion Knowledge Gateway)"
+    url: https://knowledge-for-policy.ec.europa.eu/health-promotion-knowledge-gateway/defining-water-recommendations-3_en
+    quote: "4-8 years: 1600 [ml/day]; 9-13 years: males 2100, females 1900 (includes water and other beverages only, not water derived from foods)"
+    note: "Mumbai heat angle works in Apr-Jun. Say 'लगभग', and 'गर्मी/खेल में ज़्यादा'."
+
+  - id: play-by-age
+    cluster: activity
+    status: ready
+    idea: "रोज़ कितना खेलना-दौड़ना ज़रूरी? (5-17 साल: औसतन 60 मिनट रोज़, हफ़्ते में 3 दिन तेज़ वाला)"
+    source: "WHO Guidelines on Physical Activity and Sedentary Behaviour, 2020"
+    url: https://www.ncbi.nlm.nih.gov/books/NBK566046/
+    quote: "Children and adolescents should do at least an average of 60 minutes per day of moderate- to vigorous-intensity, mostly aerobic, physical activity, across the week."
+    note: "Not one age chart: do it as 'how to fit 60 minutes into an Indian school day' by age band."
+
+  - id: homework-by-class
+    cluster: learning
+    status: ready
+    idea: "होमवर्क रोज़ कितनी देर? '10 मिनट नियम': क्लास 1 = 10 मिनट, क्लास 4 = 40 मिनट, क्लास 8 = 80 मिनट"
+    source: "Harris Cooper (Duke University) homework research, Duke Today 2006"
+    url: https://today.duke.edu/2006/03/homework.html
+    quote: "add 10 minutes of homework as students progress one grade"
+    note: "It's a rule of thumb, not a medical guideline: say 'रिसर्च वाला नियम', not 'डॉक्टर कहते हैं'."
+
+  - id: chores-by-age
+    cluster: chores
+    status: ready
+    idea: "किस उम्र में कौन सा घर का काम? (6-7 टेबल पोंछना, कपड़े रखना; 7-9 बर्तन, टिफिन खुद पैक; 10-11 बेडशीट, किचन साफ़; 12+ छोटे भाई-बहन, सामान लाना)"
+    source: "AACAP Facts for Families No. 125, Chores and Children (updated 2018)"
+    url: https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Chores_and_Children-125.aspx
+    quote: "Ages 7-9: load and unload the dishwasher, help with meal prep, pack their own school lunch (paraphrase of list; copy the exact wording when writing)"
+    note: "Indianise: 'dishwasher' → बर्तन सिंक में रखना/सुखाना. High comment potential ('mera beta 10 ka hai, kuch nahi karta')."
+
+  - id: tiffin-portion-by-age
+    cluster: nutrition
+    status: source_needed
+    idea: "टिफिन में कितना? उम्र के हिसाब से रोटी/चावल/सब्ज़ी/फल (कटोरी में)"
+    lead: "ICMR-NIN Dietary Guidelines for Indians 2024 (food groups by age, my-plate); check the children's portion tables"
+
+  - id: calcium-by-age
+    cluster: nutrition
+    status: source_needed
+    idea: "कैल्शियम रोज़ कितना? उम्र के हिसाब से + दूध, दही, रागी, तिल में कितना"
+    lead: "ICMR-NIN RDA 2020 full report (children's calcium table). Brief note only has adults."
+
+  - id: iron-by-age
+    cluster: nutrition
+    status: source_needed
+    idea: "आयरन रोज़ कितना? 10 साल के बाद लड़कियों को ज़्यादा क्यों"
+    lead: "ICMR-NIN RDA 2020 full report; Ghosh et al. Indian Pediatr 2019;56 (check girls' numbers against the original paper)"
+
+  - id: fruit-veg-by-age
+    cluster: nutrition
+    status: source_needed
+    idea: "रोज़ कितने फल और सब्ज़ी, उम्र के हिसाब से (कटोरी/मुट्ठी में)"
+    lead: "ICMR-NIN Dietary Guidelines 2024"
+
+  - id: alone-at-home-by-age
+    cluster: safety
+    status: source_needed
+    idea: "किस उम्र में बच्चा थोड़ी देर घर पर अकेला? (बिना डर वाला, चेकलिस्ट के साथ)"
+    lead: "AAP HealthyChildren 'Home Alone' guidance; careful, calm wording"
+
+  - id: pocket-money-by-age
+    cluster: life-skills
+    status: source_needed
+    idea: "पॉकेट मनी कब से और कैसे (उम्र के हिसाब से 3 जार: खर्च, बचत, दान)"
+    lead: "Needs an expert/organisation source; no invented rupee amounts"
+
+  - id: first-phone-age
+    cluster: screens
+    status: source_needed
+    idea: "पहला फ़ोन किस उम्र में? (उम्र नहीं, 5 तैयारी वाले सवाल)"
+    lead: "AAP Family Media Plan; IAP 2022 digital wellness section"
+
+  - id: reading-by-age
+    cluster: learning
+    status: source_needed
+    idea: "रोज़ कितनी देर किताब पढ़ना, उम्र के हिसाब से"
+    lead: "Find a reading-for-pleasure source (NLT / Scholastic Kids & Family Reading Report)"

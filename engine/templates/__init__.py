@@ -9,6 +9,7 @@ import importlib
 
 REGISTRY = {
     "age_chart": "engine.templates.age_chart",
+    "age_chart_2d": "engine.templates.age_chart_2d",
     "story_2d": "engine.templates.story_2d",
     "list_cards": "engine.templates.list_cards",
     "swap_cards": "engine.templates.swap_cards",

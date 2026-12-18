@@ -1,38 +1,51 @@
-# Niche pack: Hindi "by age" charts for parents of kids ~4-14.
+# Niche pack: Hindi "by age" charts for parents of kids 7-14 (page 1, locked 2026-12-18).
 # Everything page-specific lives in this folder; the engine code is shared by all pages.
+# Look: 2D cartoon family (code-drawn, toon2d) + a pinned chart sheet, in the spirit of @theparentproject.co.
 name: "उम्र के हिसाब से"          # working name, change freely
 handle: "@umarkehisaab"            # placeholder until the account exists
 secrets_prefix: UKH                # GitHub secrets IG_USER_ID_UKH, IG_TOKEN_UKH
 language: hi
-audience: "Indian parents (mostly moms 28-42, metros) of kids 4-14. NOT teens: avoid height/looks topics."
-promise: "One sourced chart a day: what's normal for your child's age, and what to do with it."
+audience: >-
+  Indian parents (mostly moms 28-42, metros, Hindi/Hinglish) of kids 7-14. The chart is about THEIR CHILD,
+  never the viewer's own body, so teens don't take over the comments. Never: height, taller, weight,
+  glow-up, gym, skin, looks.
+promise: "रोज़ एक चार्ट: आपके बच्चे की उम्र में क्या नॉर्मल है, और आज क्या करें। हर नंबर का सोर्स।"
 post_time_ist: "19:30"
-max_duration_s: 32
-templates: [age_chart]
+max_duration_s: 34
+templates: [age_chart_2d, age_chart]   # 2D family version first; plain chart over footage as the B variant
 voice:
   provider: kokoro
-  kokoro: {voice: hf_alpha, speed: 1.0, lang: hi}
-music: {bpm: 92, gain: 0.2}
+  kokoro: {voice: hf_beta, speed: 1.0, lang: hi}
+  speakers:
+    narrator: {kokoro: {voice: hf_beta}}
+    mummy: {kokoro: {voice: hf_beta, speed: 1.02}}
+    papa: {kokoro: {voice: hm_psi}, pitch: 0.97}
+    pari: {kokoro: {voice: hf_beta}, pitch: 1.2}
+    chhotu: {kokoro: {voice: hf_beta}, pitch: 1.24}
+music: {bpm: 96, gain: 0.18}
 visuals:
-  providers: [local, pexels, paper]
+  providers: [local, pexels, paper]     # only used by the plain age_chart variant
   dim: 0.5
+captions: {style: capcut, max_chars: 16}
 brand:
   palette:
-    accent: "#E8590C"      # saffron-orange: chip, key column
-    header: "#12403C"      # deep teal table header
-    card: "#FFFDF7"
-    ink: "#161616"
-    muted: "#6F6A62"
-    rule: "#E9E3D6"
-    row_active: "#FFF0A6"
-    highlight: "#FFE14D"   # CapCut-style yellow
-    board: "#1D2B2A"       # fallback background
-  fonts:                   # Poppins covers Devanagari + Latin (Indian Type Foundry, OFL)
-    display: Poppins-Black.ttf
-    bold: Poppins-ExtraBold.ttf
-    body: Poppins-SemiBold.ttf
+    accent: "#E4572E"      # warm tomato: chart title band, answer column
+    header: "#243B6B"      # indigo: column header, chip, save button
+    card: "#FFF8EA"        # chart paper
+    ink: "#1D1A17"
+    muted: "#7A6F63"
+    rule: "#EADFCB"
+    row_active: "#FFE9A8"
+    highlight: "#FFD23F"   # hook highlight + tip banner
+    tape: "#F2B84B"
+    board: "#2B2440"       # fallback background (plain variant)
+  fonts:                   # Baloo 2 = rounded Devanagari used widely in Indian kids/parenting content (OFL)
+    display: Baloo2.ttf
+    bold: Baloo2.ttf
+    body: Mukta-Bold.ttf
 cta:
   comment: "कमेंट में बच्चे की उम्र लिखें"   # parent signal (age) + engagement
   save: "सेव करें"
+  keyword: "CHART"                           # "कमेंट करें CHART" → auto-DM printable (once DM automation exists)
   link_in_bio: "WhatsApp group: Kazoom Moms"  # after launch only
-hashtags_pool: ["#parentingindia", "#indianparents", "#hindiparenting", "#momsofindia", "#parentingtips", "#bachchon_ki_parvarish"]
+hashtags_pool: ["#parentingindia", "#indianparents", "#hindiparenting", "#momsofindia", "#parentingtips", "#bachchonkiparvarish", "#parentinghindi"]

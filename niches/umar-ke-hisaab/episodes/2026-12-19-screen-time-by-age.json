@@ -1,0 +1,131 @@
+{
+ "id": "2026-12-19-screen-time-by-age",
+ "niche": "umar-ke-hisaab",
+ "template": "age_chart_2d",
+ "status": "draft",
+ "topic_id": "screen-time-by-age",
+ "features": {
+  "topic_cluster": "screens",
+  "hook_style": "you_question",
+  "angle": "limit_by_age",
+  "visual": "toon2d",
+  "voice": "kokoro:hf_beta"
+ },
+ "source_signal": {
+  "scout": [],
+  "reason": "First sample. Scouting round 2: Hindi by-age charts (sleep 864k, growth 2.4M) draw parent comments with the child's age; screen time is the #1 evening fight."
+ },
+ "scene": {
+  "bg": "living_room_evening",
+  "presenter": "mummy",
+  "kid": "pari",
+  "kid_pose": "idle",
+  "presenter_pose": "hands_on_hips"
+ },
+ "cold_open": [
+  {
+   "speaker": "pari",
+   "text": "बस एक और वीडियो, मम्मी!",
+   "pose": "talking",
+   "expr": "happy"
+  }
+ ],
+ "hook": {
+  "chip": "उम्र के हिसाब से",
+  "lines": [
+   "रोज़ कितना स्क्रीन टाइम",
+   "ठीक है?"
+  ],
+  "highlight": "स्क्रीन टाइम",
+  "voice": "बच्चे के लिए रोज़ कितना स्क्रीन टाइम ठीक है?"
+ },
+ "chart": {
+  "title": "स्क्रीन टाइम: रोज़ कितना?",
+  "columns": [
+   "उम्र",
+   "रोज़ स्क्रीन",
+   "याद रखें"
+  ],
+  "rows": [
+   {
+    "cells": [
+     "0–2 साल",
+     "बिल्कुल नहीं",
+     "खाना खिलाते वक़्त भी नहीं"
+    ],
+    "fact": "iap",
+    "voice": "[0–2 साल](दो साल से छोटे बच्चे): बिल्कुल नहीं।"
+   },
+   {
+    "cells": [
+     "2–5 साल",
+     "1 घंटा तक",
+     "एक बार में 20–30 मिनट"
+    ],
+    "fact": "iap",
+    "voice": "[2–5 साल](दो से पाँच साल): ज़्यादा से ज़्यादा [1 घंटा।](एक घंटा।)"
+   },
+   {
+    "cells": [
+     "5–10 साल",
+     "2 घंटे से कम",
+     "जितना कम, उतना अच्छा"
+    ],
+    "fact": "iap",
+    "voice": "[5–10 साल](पाँच से दस साल): [2 घंटे](दो घंटे) से कम। जितना कम, उतना अच्छा।"
+   },
+   {
+    "cells": [
+     "10–18 साल",
+     "बैलेंस",
+     "खेल, नींद, पढ़ाई पहले"
+    ],
+    "fact": "iap",
+    "voice": "[10–18 साल](दस से अठारह साल): खेल, नींद और पढ़ाई के साथ बैलेंस।"
+   }
+  ],
+  "footnote": "पढ़ाई वाला स्क्रीन टाइम अलग गिनें"
+ },
+ "beats": [
+  {
+   "kind": "tip",
+   "text": "सोने से 1 घंटा पहले स्क्रीन बंद",
+   "fact": "iap_bed",
+   "voice": "और एक नियम सबके लिए: सोने से [1 घंटा](एक घंटा) पहले स्क्रीन बंद।"
+  }
+ ],
+ "outro": {
+  "save": "सेव करें",
+  "comment": "कमेंट में बच्चे की उम्र लिखें",
+  "voice": "सेव कर लीजिए, और कमेंट में बताइए, आपका बच्चा कितने साल का है।"
+ },
+ "source_line": "स्रोत: IAP गाइडलाइन, 2022",
+ "facts": [
+  {
+   "id": "iap",
+   "claim": "IAP screen time limits: under 2 years no screen; 2-5 years max 1 h/day, sessions of 20-30 min; 5-10 years less than 2 h/day, the lesser the better; 10-18 years balance screen time with other activities. Screen media not to be used for feeding.",
+   "source": "Gupta P, Shah D, Bedi N, et al. Indian Academy of Pediatrics Guidelines on Screen Time and Digital Wellness in Infants, Children and Adolescents. Indian Pediatr 2022;59(3):235-244",
+   "url": "https://www.indianpediatrics.net/mar2022/235.pdf",
+   "quote": "Limit screen time to less than 2 hours per day; the lesser, the better."
+  },
+  {
+   "id": "iap_bed",
+   "claim": "Screens should be switched off 1 hour before bedtime (IAP family rules).",
+   "source": "Gupta P, Shah D, Bedi N, et al. Indian Academy of Pediatrics Guidelines on Screen Time and Digital Wellness in Infants, Children and Adolescents. Indian Pediatr 2022;59(3):235-244",
+   "url": "https://www.indianpediatrics.net/mar2022/235.pdf",
+   "quote": "Screens should be switched off 1 hour before bedtime"
+  }
+ ],
+ "caption": {
+  "text": "बच्चे के लिए रोज़ कितना स्क्रीन टाइम ठीक है? Indian Academy of Pediatrics (IAP) की गाइडलाइन, उम्र के हिसाब से 👇\n\n2 साल से कम: बिल्कुल नहीं (खाना खिलाते वक़्त भी नहीं)\n2–5 साल: ज़्यादा से ज़्यादा 1 घंटा, एक बार में 20–30 मिनट\n5–10 साल: 2 घंटे से कम, जितना कम उतना अच्छा\n10–18 साल: खेल, नींद, पढ़ाई और परिवार के साथ बैलेंस\n\nसबके लिए: सोने से 1 घंटा पहले स्क्रीन बंद 📵\n\nसेव कर लीजिए और कमेंट में बताइए, आपका बच्चा कितने साल का है?",
+  "hashtags": [
+   "#parentingindia",
+   "#indianparents",
+   "#hindiparenting",
+   "#screentime"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

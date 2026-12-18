@@ -33,7 +33,8 @@ def brief(niche, today=None):
     def topic_score(t):
         s = scores.get(t["cluster"], {}).get("score")
         base = (rnd.random() if explore else 0) if s is None else (s if not explore else -s)
-        return base + (0.5 if t["cluster"] in trend_topics or t["id"] in trend_topics else 0)
+        ready = 0.0 if t.get("status", "ready") == "ready" else -0.4   # sourced topics first; source_needed ones need research
+        return base + ready + (0.5 if t["cluster"] in trend_topics or t["id"] in trend_topics else 0)
 
     cands = sorted([t for t in niche.topics if t["id"] not in used], key=topic_score, reverse=True)[:5]
     hs = lrn.get("features", {}).get("hook_style", {})

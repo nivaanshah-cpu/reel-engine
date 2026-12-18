@@ -797,6 +797,14 @@ def _camera(scene, chars, t, dur, W, H):
         return 1.0 + 0.12 * k, W / 2, H * 0.55
     if cam == "pan":
         return 1.15, W / 2 + lerp(-60, 60, k), H * 0.55
+    if cam.startswith("low_"):  # presenter framing: head+shoulders in the lower third, room above for a chart
+        who = cam[4:]
+        c = next((c for c in chars if c.who == who), None)
+        if c:
+            sk = c.skel()
+            hy = c.floor + (sk["head_cy"] + 0.9 * c.rig.u) * c.scale
+            z = float(scene.get("zoom", 1.55)) + 0.05 * k
+            return z, c.x, hy - (float(scene.get("head_y", 0.72)) - 0.5) * H / z
     if cam.startswith("close_"):
         who = cam[6:]
         c = next((c for c in chars if c.who == who), None)
@@ -836,7 +844,8 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920))
         t = i / FPS
         cv = surf.getCanvas(); cv.clear(skia.ColorWHITE)
         z, cx, cy = _camera(scene, [c for c, _ in chars], t, duration, W, H)
-        cx = clamp(cx, W / (2 * z), W - W / (2 * z)); cy = clamp(cy, H / (2 * z), H - H / (2 * z))
+        cx = clamp(cx, W / (2 * z), W - W / (2 * z))
+        if not str(scene.get("camera", "")).startswith("low_"): cy = clamp(cy, H / (2 * z), H - H / (2 * z))
         cv.save()
         cv.translate(W / 2, H * 0.5); cv.scale(z, z); cv.translate(-cx, -cy)
         if bg_img:

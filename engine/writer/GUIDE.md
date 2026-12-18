@@ -35,3 +35,15 @@ parent, never preachy. No fear, no shame, no "you are doing it wrong". Respect t
 - Real children's photos or names. Competitor brand names. Unsourced stats. Kazoom product mentions
   (until launch, and then only with on-screen disclosure + allowed claims word for word).
 - Re-use an opening from "Don't repeat these openings" in the brief.
+
+## age_chart_2d (2D family version of the by-age chart)
+Same chart rules as above, plus a tiny cartoon scene, all drawn in code (engine/visuals/toon2d.py):
+- `scene`: `bg` (living_room_evening, living_room_night, dining_table, kitchen_evening, bedroom_night,
+  balcony_night, school_gate), `presenter` (mummy or papa: reads the chart to camera), `kid` (pari, chhotu,
+  or null), optional `kid_pose`/`presenter_pose` (idle talking happy surprised thinking pointing waving
+  arms_crossed shrug facepalm hands_on_hips).
+- `cold_open`: 0-1 line (max 2) that sets up the everyday moment in the kid's or parent's words, shown as a
+  speech bubble, e.g. Pari: "बस एक और वीडियो, मम्मी!". Keep it under ~2 s so the hook lands by 3-4 s.
+- The kid is a cartoon, never a real child; never give the kid a body/looks/height line.
+- `visual.queries` is not needed (no stock footage).
+- Rows: keep the first two cells to 1-3 words; the 3rd column is a short "याद रखें" note (max ~22 chars).
