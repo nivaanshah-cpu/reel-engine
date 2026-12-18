@@ -39,21 +39,57 @@ def trim(a, thr=0.008):
     return a[max(0, idx[0] - 240): idx[-1] + 1200]
 
 
+def speaker_cfg(vcfg, speaker):
+    """niche voice config, overridden by voice.speakers.<speaker> (e.g. mom / kid / narrator)."""
+    sp = (vcfg.get("speakers") or {}).get(speaker or "narrator") or {}
+    out = {**vcfg, **{k: v for k, v in sp.items() if not isinstance(v, dict)}}
+    for k, v in sp.items():
+        if isinstance(v, dict): out[k] = {**vcfg.get(k, {}), **v}
+    return out
+
+
+def pitch_up(a, factor):
+    """Raise pitch by `factor` keeping duration (synth slower, then resample). Used for kid voices."""
+    from scipy.signal import resample_poly
+    up, down = 100, int(round(100 * factor))
+    return resample_poly(a, up, down).astype(np.float32)
+
+
+class Voices:
+    def __init__(self, vcfg, ep, niche):
+        self.vcfg, self.ep, self.niche, self.cache = vcfg, ep, niche, {}
+
+    def say(self, text, key, speaker=None):
+        cfg = speaker_cfg(self.vcfg, speaker)
+        pitch = float(cfg.get("pitch", 1.0))
+        ck = (cfg["provider"], speaker)
+        if ck not in self.cache:
+            c2 = dict(cfg)
+            if pitch != 1.0 and cfg["provider"] == "kokoro":  # slow it down first so pitch-up keeps the pace
+                c2["kokoro"] = {**cfg["kokoro"], "speed": cfg["kokoro"].get("speed", 1.0) / pitch}
+            self.cache[ck] = importlib.import_module(PROVIDERS[cfg["provider"]]).Provider(c2, self.ep, self.niche)
+        prov = self.cache[ck]
+        a = prov.say(text, key)
+        if pitch != 1.0: a = pitch_up(a, pitch)
+        return a, prov.name + (f"@{pitch}" if pitch != 1.0 else "")
+
+
 def build(ep, niche, out_dir):
     vcfg = niche["voice"]
-    prov = importlib.import_module(PROVIDERS[vcfg["provider"]]).Provider(vcfg, ep, niche)
+    voices = Voices(vcfg, ep, niche)
     tpl = templates.get(ep["template"])
     script = tpl.voice_script(ep, vcfg["pause_s"])
-    parts, t, lines = [np.zeros(int(0.15 * SR), np.float32)], 0.15, []
+    parts, t, lines, names = [np.zeros(int(0.15 * SR), np.float32)], 0.15, [], set()
     for item in script:
-        a = trim(prov.say(item["text"], item["key"]).astype(np.float32))
+        a, name = voices.say(item["text"], item["key"], item.get("speaker"))
+        a = trim(a.astype(np.float32)); names.add(name)
         t0 = t; parts.append(a); t += len(a) / SR
-        lines.append({"key": item["key"], "text": item["text"], "t0": round(t0, 3), "t1": round(t, 3),
+        lines.append({"key": item["key"], "speaker": item.get("speaker"), "text": item["text"], "t0": round(t0, 3), "t1": round(t, 3),
                       "words": word_times(_display(item["text"]), t0, t)})
         parts.append(np.zeros(int(item["pause"] * SR), np.float32)); t += item["pause"]
     audio = np.concatenate(parts)
     sf.write(out_dir / "voice.wav", audio, SR)
-    tl = {"duration": round(t, 3), "voice": prov.name, "lines": lines}
+    tl = {"duration": round(t, 3), "voice": ", ".join(sorted(names)), "lines": lines}
     json.dump(tl, open(out_dir / "timeline.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return tl
 

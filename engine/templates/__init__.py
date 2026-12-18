@@ -7,7 +7,14 @@ Add a new format by dropping a module here and listing it in REGISTRY.
 """
 import importlib
 
-REGISTRY = {"age_chart": "engine.templates.age_chart"}
+REGISTRY = {
+    "age_chart": "engine.templates.age_chart",
+    "story_2d": "engine.templates.story_2d",
+    "list_cards": "engine.templates.list_cards",
+    "swap_cards": "engine.templates.swap_cards",
+    "quiz": "engine.templates.quiz",
+    "myth_fact": "engine.templates.myth_fact",
+}
 
 
 def get(name):

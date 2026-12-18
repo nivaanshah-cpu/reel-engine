@@ -1,0 +1,19 @@
+# Concept page 3 (not live): "Show Your Kid" — dinner-table quizzes parents ask their 7-12 year olds.
+enabled: false
+name: "बच्चे से पूछो"
+handle: "@bachchesepucho"
+secrets_prefix: SYK
+language: hi
+audience: "Parents of 7-12s. Hook always names the child's age so it stays a parent reel."
+promise: "One quiz a day to ask your kid at dinner."
+post_time_ist: "20:00"
+max_duration_s: 34
+templates: [quiz, story_2d, myth_fact]
+voice: {provider: kokoro, kokoro: {voice: hm_omega, speed: 1.05, lang: hi}}
+visuals: {providers: [local, pexels, paper], dim: 0.55}
+brand:
+  palette: {accent: "#0A8754", header: "#0B3D2E", card: "#FFFFFF", ink: "#111111", muted: "#6A6A6A",
+            rule: "#E6EEE9", row_active: "#DDF5E8", highlight: "#FFDD00", board: "#0F2A22"}
+  fonts: {display: Mukta-ExtraBold.ttf, bold: Mukta-Bold.ttf, body: Mukta-Bold.ttf}
+cta: {comment: "आपके बच्चे ने कितने सही किए?", save: "सेव करें"}
+hashtags_pool: ["#kidsquiz", "#parentingindia", "#dinnertable", "#gkforkids"]

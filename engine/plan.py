@@ -40,8 +40,14 @@ def brief(niche, today=None):
     tried = {k for k in hs}
     hook_pick = (rnd.choice([k for k in HOOK_STYLES if k not in tried] or list(HOOK_STYLES)) if explore
                  else (max(hs, key=lambda k: hs[k]["score"]) if hs else "scenario_question"))
+    tpls = niche["templates"]; ts = lrn.get("features", {}).get("template", {})
+    recent_t = [e.get("template") for e in recent_eps]
+    if explore or not ts:   # rotate: the template used least in the last 10 episodes
+        tpl_pick = min(tpls, key=lambda t: (recent_t.count(t), tpls.index(t)))
+    else:
+        tpl_pick = max(tpls, key=lambda t: ts.get(t, {}).get("score", 0))
     b = {
-        "niche": niche.slug, "date": today.isoformat(), "mode": "explore" if explore else "exploit",
+        "niche": niche.slug, "template": tpl_pick, "date": today.isoformat(), "mode": "explore" if explore else "exploit",
         "next_episode_id": f"{(today + dt.timedelta(days=1)).isoformat()}-<slug>",
         "scout_last": last_scout_date(niche),
         "scout_top": [{k: i.get(k) for k in ("account", "url", "views", "outlier", "hook_text", "format", "topic", "audience_signal", "notes")} for i in good[:8]],
@@ -52,6 +58,7 @@ def brief(niche, today=None):
         "recent_hooks": [e.get("hook", {}).get("voice", "") for e in recent_eps],
         "templates": niche["templates"],
     }
+    hooks_md = niche.data / "HOOKS.md"
     lines = [f"# Brief for {niche.slug} — {b['date']} ({b['mode']})",
              f"Scout: last report {b['scout_last'] or 'NONE (use topic bank)'}; {len(good)} parent-audience items this week, {b['scout_skipped_teen']} teen/kid-audience skipped.",
              "", "## Outliers worth learning from (copy the mechanic, never the content)"]
@@ -61,7 +68,9 @@ def brief(niche, today=None):
     lines += ["", "## What our own posts say", b["learnings"] if isinstance(b["learnings"], str) else json.dumps(b["learnings"], ensure_ascii=False),
               "", "## Topic candidates (pick one; or a fresher topic the scout surfaced)"]
     for t in cands: lines.append(f"- {t['id']} [{t['cluster']}]: {t['idea']}")
-    lines += ["", f"## Hook style today: {hook_pick} — {b['hook_style']['why']}",
+    lines += ["", f"## Template today: {tpl_pick} (page formats: {', '.join(tpls)}). Copy the newest episode of that template as the shape.",
+              "", f"## Hook style today: {hook_pick} — {b['hook_style']['why']}",
+              "", f"Hook library: {hooks_md.relative_to(niche.data.parent.parent) if hooks_md.exists() else 'none yet (python -m engine hooks)'}",
               "", "## Don't repeat these openings"] + [f"- {h}" for h in b["recent_hooks"] if h]
     b["text"] = "\n".join(lines)
     return b

@@ -6,6 +6,8 @@
   review    EPISODE.json         upload the build to a private GitHub pre-release + open the approval PR
   scout-ingest FILE.json --niche N    validate + store a scout report (from the laptop browser task)
   scout-graph  [--niche N]       pull watched accounts via IG Graph API business_discovery
+  hooks     [--niche N]          rebuild data/<n>/HOOKS.md (hook patterns ranked by outlier score)
+  digest    [--niche N]          short phone-friendly summary: status, scout, hooks, learnings
   publish   [--niche N] [--due] [--episode ID]   post approved reels (GitHub Actions)
   insights  [--niche N]          pull metrics for posted reels
   learn     [--niche N]          update data/<n>/learnings.json + LEARNINGS.md
@@ -28,6 +30,8 @@ def main(argv=None):
     s = sub.add_parser("review"); s.add_argument("episode"); s.add_argument("--base", default="main")
     s = sub.add_parser("scout-ingest"); s.add_argument("file"); s.add_argument("--niche", required=True)
     s = sub.add_parser("scout-graph"); s.add_argument("--niche")
+    s = sub.add_parser("hooks"); s.add_argument("--niche")
+    s = sub.add_parser("digest"); s.add_argument("--niche")
     s = sub.add_parser("publish"); s.add_argument("--niche"); s.add_argument("--due", action="store_true"); s.add_argument("--episode"); s.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("insights"); s.add_argument("--niche")
     s = sub.add_parser("learn"); s.add_argument("--niche")
@@ -64,6 +68,17 @@ def main(argv=None):
     if a.cmd == "scout-graph":
         from .scout.graph import run
         for n in _niches(a): print(n.slug, run(n))
+        return
+    if a.cmd == "hooks":
+        from .scout.hooks import build as hb
+        for n in _niches(a): print(n.slug, hb(n))
+        return
+    if a.cmd == "digest":
+        from .plan import status
+        from .scout.hooks import build as hb
+        from .learn import load
+        for n in _niches(a):
+            print(status(n)); print("  hooks:", hb(n)); print("  learn:", load(n).get("summary", "no posts measured yet").replace("\n", "\n         "))
         return
     if a.cmd == "publish":
         from .publish.instagram import publish_due

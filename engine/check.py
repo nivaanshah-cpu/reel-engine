@@ -43,6 +43,8 @@ def check(ep, niche, online=False):
         for k in ("claim", "source", "url", "quote"):
             if not f.get(k):
                 errors.append(f"fact {fid}: missing {k}")
+        if any("TODO" in str(f.get(k, "")) for k in ("claim", "source", "url", "quote")):
+            errors.append(f"fact {fid}: still has a TODO (paste the verbatim quote from the source)")
         if f.get("url") and not str(f["url"]).startswith("http"):
             errors.append(f"fact {fid}: url must be a link")
         if online and f.get("url"):
@@ -65,6 +67,10 @@ def check(ep, niche, online=False):
         for r in rules.get("warn", []):
             if re.search(r["pattern"], t, re.I) and not r["why"].startswith("number") :
                 warns.append(f"{r['why']}: {where}: {t[:60]!r}")
+    emoji = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+    for where, t in all_text:
+        if not where.startswith("caption") and emoji.search(t):
+            errors.append(f"emoji in on-screen/voice text (fonts can't draw it): {where}")
     if tpl.numbers_need_facts:
         for where, t in tpl.number_lines(ep):
             if re.search(r"\d", t) and not tpl.line_fact(ep, where):

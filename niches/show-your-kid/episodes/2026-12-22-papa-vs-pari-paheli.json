@@ -1,0 +1,144 @@
+{
+ "id": "2026-12-22-papa-vs-pari-paheli",
+ "niche": "show-your-kid",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "paheli-towel",
+ "features": {
+  "topic_cluster": "riddle",
+  "hook_style": "question",
+  "angle": "story",
+  "visual": "toon2d"
+ },
+ "hook": {
+  "lines": [
+   "आपका बच्चा ये पहेली",
+   "बता पाएगा?"
+  ],
+  "highlight": "पहेली"
+ },
+ "scenes": [
+  {
+   "bg": "living_room_evening",
+   "camera": "push_in",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "pointing",
+     "pos": "left"
+    },
+    {
+     "who": "papa",
+     "pose": "idle",
+     "pos": "right"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "pari",
+     "text": "पापा! आज की पहेली। अगर आप हार गए, तो आज मेरा होमवर्क आप करोगे!",
+     "expr": "happy"
+    },
+    {
+     "speaker": "papa",
+     "text": "डील! पूछो।",
+     "pose": "arms_crossed",
+     "expr": "smug"
+    }
+   ]
+  },
+  {
+   "bg": "living_room_evening",
+   "camera": "close_pari",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "talking",
+     "pos": "left"
+    },
+    {
+     "who": "papa",
+     "pose": "arms_crossed",
+     "pos": "right"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "pari",
+     "text": "वो क्या है, जो जितना सुखाता है, उतना ख़ुद गीला होता जाता है?",
+     "expr": "smug"
+    }
+   ]
+  },
+  {
+   "bg": "living_room_evening",
+   "camera": "close_papa",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "idle",
+     "pos": "left"
+    },
+    {
+     "who": "papa",
+     "pose": "thinking",
+     "pos": "right"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "papa",
+     "text": "हम्म... बर्फ़? नहीं नहीं, रुको... मुझे थोड़ा टाइम दो।"
+    }
+   ]
+  },
+  {
+   "bg": "living_room_evening",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "happy",
+     "pos": "left"
+    },
+    {
+     "who": "papa",
+     "pose": "facepalm",
+     "pos": "right"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "pari",
+     "text": "टाइम ख़त्म! होमवर्क आपका!",
+     "pose": "waving",
+     "expr": "laugh"
+    },
+    {
+     "speaker": "papa",
+     "text": "अरे यार!",
+     "pose": "facepalm"
+    }
+   ]
+  }
+ ],
+ "outro": {
+  "save": "सेव करें",
+  "comment": "जवाब कमेंट में लिखें",
+  "speaker": "pari",
+  "voice": "आप भी अपने बच्चे से पूछो, और जवाब कमेंट में लिखो। सही जवाब, अगले एपिसोड में!"
+ },
+ "facts": [],
+ "caption": {
+  "text": "पापा vs परी, एपिसोड 1 😄\nवो क्या है, जो जितना सुखाता है, उतना ख़ुद गीला होता जाता है?\n\nअपने बच्चे से पूछिए और जवाब कमेंट में लिखिए 👇",
+  "hashtags": [
+   "#paheli",
+   "#kidsquiz",
+   "#parentingindia",
+   "#papabeti"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

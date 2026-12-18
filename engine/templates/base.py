@@ -27,9 +27,11 @@ def font(name, size, wght=None):
         p = Path(d) / name
         if p.exists():
             f = ImageFont.truetype(str(p), size, layout_engine=ImageFont.Layout.RAQM)
-            if wght:
-                try: f.set_variation_by_axes([wght])
-                except Exception: pass
+            try:  # variable fonts (e.g. Baloo 2): default to their heaviest weight unless told otherwise
+                axes = f.get_variation_axes()
+                f.set_variation_by_axes([wght or ax["maximum"] if i == 0 else ax["default"] for i, ax in enumerate(axes)])
+            except Exception:
+                pass
             return f
     raise FileNotFoundError(f"font {name} not found; run scripts/setup_vendor.sh")
 

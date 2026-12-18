@@ -47,6 +47,12 @@ def assemble(media, tl, out, dim):
 
 def build(ep, niche, tl, work):
     vc = niche["visuals"]; credits = []
+    from .. import templates
+    tpl = templates.get(ep["template"])
+    if hasattr(tpl, "build_background"):  # e.g. story_2d draws its own scenes
+        out, credits = tpl.build_background(ep, niche, tl, work)
+        json.dump({"provider": "template", "credits": credits}, open(work / "visuals.json", "w"), indent=1)
+        return out
     for name in vc["providers"]:
         mod = importlib.import_module(PROVIDERS[name])
         res = mod.fetch(ep, niche, tl, work)

@@ -12,5 +12,6 @@ for f in poppins/Poppins-Black.ttf poppins/Poppins-ExtraBold.ttf poppins/Poppins
   get "$G/$f" "vendor/fonts/$(basename "$f")"
 done
 get "$G/baloo2/Baloo2%5Bwght%5D.ttf" vendor/fonts/Baloo2.ttf
+python3 -c "import skia" 2>/dev/null || echo "NOTE: 2D scenes need: pip install skia-python && sudo apt install -y libegl1 libgl1"
 command -v ffmpeg >/dev/null || echo "WARNING: install ffmpeg (apt install ffmpeg / winget install ffmpeg)"
 python3 -c "import PIL.features as f; assert f.check('raqm'), 'Pillow without libraqm: Hindi text will render wrong'" && echo "vendor ready"

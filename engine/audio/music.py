@@ -28,7 +28,7 @@ def lowpass(x, cutoff):
 def build(dur, bpm, out, seed=0):
     global rng
     rng = np.random.default_rng(seed)
-    beat = 60 / bpm; bar = 4 * beat; n = int((dur + 2) * SR)
+    beat = 60 / bpm; bar = 4 * beat; n = int((dur + 2 + 3 * bar) * SR)
     L = np.zeros(n, np.float32); R = np.zeros(n, np.float32)
     # Fmaj9 - Em7 - Dm9 - Cmaj7(add9)  (warm, unresolved, evening)
     chords, bass = PROGRESSIONS[seed % len(PROGRESSIONS)]

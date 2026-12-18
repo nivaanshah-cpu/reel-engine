@@ -1,0 +1,29 @@
+# Concept page 2 (not live): "After 6" — evening routines for parents of 6-12s, Hinglish.
+# 2D family scenes + say-this-not-that + numbered lists. Enable once the account exists.
+enabled: false
+name: "After 6"
+handle: "@after6.parents"
+secrets_prefix: AFTER6
+language: hinglish
+audience: "Parents of 6-12 year olds, metro India; evening battles (screens, homework, dinner, bedtime)."
+promise: "One evening moment a day, and exactly what to say."
+post_time_ist: "18:00"
+max_duration_s: 35
+templates: [story_2d, swap_cards, list_cards]
+voice:
+  provider: kokoro
+  kokoro: {voice: hf_beta, speed: 1.02, lang: hi}
+  speakers:
+    narrator: {kokoro: {voice: hf_beta}}
+    mom: {kokoro: {voice: hf_alpha}}
+    papa: {kokoro: {voice: hm_omega}}
+    kid: {kokoro: {voice: hf_beta}, pitch: 1.22}
+visuals:
+  providers: [local, pexels, paper]
+  scene_renderer: engine.visuals.toon2d   # 2D characters (falls back to engine.visuals.puppet)
+brand:
+  palette: {accent: "#5B3FD9", header: "#231B4D", card: "#FFFBF3", ink: "#141414", muted: "#77736B",
+            rule: "#ECE6DA", row_active: "#EAE4FF", highlight: "#FFC93C", board: "#221A3F"}
+  fonts: {display: Baloo2.ttf, bold: Baloo2.ttf, body: Mukta-Bold.ttf}
+cta: {comment: "आपके घर में कौन सा चलता है?", save: "सेव करें"}
+hashtags_pool: ["#parentingindia", "#indianparents", "#eveningroutine", "#screentime", "#gentleparenting"]

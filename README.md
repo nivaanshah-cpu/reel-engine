@@ -27,7 +27,9 @@ A new page is a new folder in `niches/` (no code changes). See [docs/NEW_PAGE.md
 | Check | `engine/check.py`, `engine/rules/*.yaml` | banned claims (Kazoom brief), numbers need facts, disclosure, length, sameness |
 | Voice | `engine/voice/` | `kokoro` (default), `parler` (better Hindi, needs HF token), `file` (recorded / paid TTS) |
 | Visuals | `engine/visuals/` | `local` (your clips / AI character shots), `pexels` (stock), `paper` (fallback) |
-| Template | `engine/templates/age_chart.py` | add formats by adding modules to `templates/` |
+| Templates | `engine/templates/` | `age_chart` (by-age table), `story_2d` (2D family scene + lesson), `swap_cards` (say this, not that), `list_cards` (numbered tips), `quiz` (ask your kid, countdown), `myth_fact` (stamped myth → sourced fact) |
+| 2D scenes | `engine/visuals/toon2d.py` / `puppet.py` | contract: `render(scene, lines, duration, out_path, assets_dir, size)` → silent mp4 |
+| Hook library | `engine/scout/hooks.py` | hooks from scouting tagged by pattern, ranked by outlier → `data/<page>/HOOKS.md` |
 | Render | `engine/render.py` | Pillow + FFmpeg, parallel; ~1.5 min per 30 s reel on 4 CPUs |
 | Review | `engine/review.py` | private GitHub pre-release with the exact mp4 + an approval PR |
 | Publish | `engine/publish/instagram.py` | resumable upload (no public URL needed) → publish → log |
@@ -57,4 +59,10 @@ python -m engine review niches/umar-ke-hisaab/episodes/<id>.json
   Paid upgrades plug in without code changes: voice `file` provider (ElevenLabs/recorded), visuals
   `local` provider (AI character clips).
 
-Setup steps: [docs/SETUP.md](docs/SETUP.md).
+Setup steps: [docs/SETUP.md](docs/SETUP.md). Running it from your phone: [ops/PHONE.md](ops/PHONE.md).
+
+## Pages in this repo
+- `umar-ke-hisaab` (live candidate): Hindi "by age" charts.
+- `after6` (concept, disabled): evening moments as 2D scenes, swap cards, lists.
+- `show-your-kid` (concept, disabled): dinner-table quizzes and myth vs fact.
+- `_template`: copy to start a new page.

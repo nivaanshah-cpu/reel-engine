@@ -8,6 +8,17 @@ voice:
   provider: kokoro      # kokoro | parler (optional, heavier, better Hindi) | file (pre-recorded)
   kokoro: {voice: hf_alpha, speed: 1.0, lang: hi}
   pause_s: {after_hook: 0.35, between: 0.25, end: 1.6}
+  # per-speaker overrides for dialogue templates (story_2d, swap_cards). Any key above can be overridden.
+  speakers:
+    narrator: {}
+    mom: {kokoro: {voice: hf_alpha}}
+    dad: {kokoro: {voice: hm_omega}}
+    kid: {kokoro: {voice: hf_beta}, pitch: 1.18}   # pitched up to sound younger
+    # toon2d built-in cast (character thread checked these read Hindi cleanly)
+    pari: {kokoro: {voice: hf_beta}, pitch: 1.18}
+    chhotu: {kokoro: {voice: hf_beta}, pitch: 1.22}
+    papa: {kokoro: {voice: hm_psi}, pitch: 0.97}
+    mummy: {kokoro: {voice: hf_alpha}}
 music: {provider: procedural, bpm: 92, gain: 0.22, mood: warm}
 visuals:
   # tried in order; first provider that returns footage wins. 'paper' always works.
