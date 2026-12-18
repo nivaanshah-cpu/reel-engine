@@ -1,14 +1,64 @@
 {
- "id": "2026-12-21-milk-myths", "niche": "show-your-kid", "template": "myth_fact", "status": "draft", "topic_id": "milk-myths",
- "features": {"topic_cluster": "nutrition", "hook_style": "myth_check", "angle": "myth"},
- "hook": {"chip": "सच या मिथ?", "lines": ["सिर्फ़ दूध से", "कैल्शियम पूरा?"], "highlight": "कैल्शियम", "voice": "सिर्फ़ दूध से कैल्शियम पूरा हो जाता है? चलिए देखते हैं।"},
+ "id": "2026-12-21-milk-myths",
+ "niche": "show-your-kid",
+ "template": "myth_fact",
+ "status": "draft",
+ "topic_id": "milk-myths",
+ "features": {
+  "topic_cluster": "nutrition",
+  "hook_style": "myth_check",
+  "angle": "myth"
+ },
+ "hook": {
+  "chip": "सच या मिथ?",
+  "lines": [
+   "सिर्फ़ दूध से",
+   "कैल्शियम पूरा?"
+  ],
+  "highlight": "कैल्शियम",
+  "voice": "सिर्फ़ दूध से कैल्शियम पूरा हो जाता है? चलिए देखते हैं।"
+ },
  "items": [
-  {"myth": "कैल्शियम सिर्फ़ दूध से मिलता है", "fact_text": "रागी, तिल, दही, पनीर और हरी सब्ज़ियों में भी कैल्शियम है", "fact": "nin_calcium",
-   "voice_myth": "कैल्शियम सिर्फ़ दूध से मिलता है?", "voice_fact": "नहीं। रागी, तिल, दही, पनीर और हरी पत्तेदार सब्ज़ियों में भी कैल्शियम होता है।"}
+  {
+   "myth": "कैल्शियम सिर्फ़ दूध से मिलता है",
+   "fact_text": "दही, पनीर और कुछ हरी सब्ज़ियों (जैसे ब्रोकली) में भी कैल्शियम है",
+   "fact": "nin_calcium",
+   "voice_myth": "कैल्शियम सिर्फ़ दूध से मिलता है?",
+   "voice_fact": "नहीं। दही, पनीर, और कुछ हरी सब्ज़ियों, जैसे ब्रोकली में भी कैल्शियम होता है।"
+  }
  ],
- "outro": {"save": "सेव करें", "comment": "आपके घर में रागी चलती है?", "voice": "सेव कीजिए, और बताइए, आपके घर में रागी चलती है?"},
- "visual": {"queries": ["ragi millet flour", "sesame seeds bowl", "curd bowl", "green leafy vegetables market"]},
- "facts": [{"id": "nin_calcium", "claim": "Ragi, sesame, milk products and green leafy vegetables are calcium sources (ICMR-NIN dietary guidelines).", "source": "ICMR-NIN Dietary Guidelines for Indians, 2024", "url": "https://www.nin.res.in/dietaryguidelines/", "quote": "TODO: writer must paste the verbatim line from the guideline PDF before review"}],
- "caption": {"text": "कैल्शियम सिर्फ़ दूध से? ❌\nरागी, तिल, दही, पनीर, हरी सब्ज़ियाँ ✅", "hashtags": ["#calcium", "#parentingindia", "#childnutrition", "#millets"]},
- "brand": {"mentions_kazoom": false}
+ "outro": {
+  "save": "सेव करें",
+  "comment": "आपके बच्चे की पसंद क्या है?",
+  "voice": "सेव कीजिए, और बताइए आपके बच्चे को इनमें से क्या पसंद है?"
+ },
+ "visual": {
+  "queries": [
+   "curd bowl",
+   "paneer cubes",
+   "broccoli",
+   "glass of milk table"
+  ]
+ },
+ "facts": [
+  {
+   "id": "nin_calcium",
+   "claim": "Milk, yogurt and cheese are rich calcium sources; non-dairy sources include certain vegetables such as kale and broccoli.",
+   "source": "NIH Office of Dietary Supplements, Calcium fact sheet",
+   "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+   "quote": "Milk, yogurt, and cheese are rich natural sources of calcium. Nondairy sources include canned sardines and salmon with bones as well as certain vegetables, such as kale, broccoli"
+  }
+ ],
+ "caption": {
+  "text": "कैल्शियम सिर्फ़ दूध से? ❌\nदही, पनीर, और ब्रोकली जैसी कुछ हरी सब्ज़ियाँ ✅\n\nआपके बच्चे को क्या पसंद है? 👇",
+  "hashtags": [
+   "#calcium",
+   "#parentingindia",
+   "#childnutrition",
+   "#millets"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
 }
