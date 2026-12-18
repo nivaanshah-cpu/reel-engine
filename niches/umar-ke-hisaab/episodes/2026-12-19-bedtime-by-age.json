@@ -1,0 +1,108 @@
+{
+ "id": "2026-12-19-bedtime-by-age",
+ "niche": "umar-ke-hisaab",
+ "template": "age_chart",
+ "status": "draft",
+ "topic_id": "sleep-bedtime-by-age",
+ "features": {
+  "topic_cluster": "sleep",
+  "hook_style": "scenario_question",
+  "angle": "calculator",
+  "visual": "auto",
+  "voice": "kokoro:hf_alpha"
+ },
+ "source_signal": {
+  "scout": [],
+  "reason": "Pipeline test reel. Scouting round 2: Hindi sleep-hours-by-age chart hit 864k with parent comments."
+ },
+ "hook": {
+  "chip": "उम्र के हिसाब से",
+  "lines": [
+   "सुबह 6:30 उठना है?",
+   "तो कितने बजे सोए?"
+  ],
+  "highlight": "कितने बजे",
+  "voice": "सुबह साढ़े छह बजे उठना है? तो रात को कितने बजे तक सो जाए?"
+ },
+ "chart": {
+  "title": "6:30 उठना है, तो सो जाए…",
+  "columns": [
+   "उम्र",
+   "रोज़ नींद",
+   "सो जाए"
+  ],
+  "rows": [
+   {
+    "cells": [
+     "3–5 साल",
+     "10–13 घंटे*",
+     "8:30 तक"
+    ],
+    "fact": "aasm",
+    "voice": "[3–5 साल](तीन से पाँच साल): [10–13 घंटे](दस से तेरह घंटे), झपकी मिलाकर। यानी [8:30 तक।](साढ़े आठ बजे तक।)"
+   },
+   {
+    "cells": [
+     "6–12 साल",
+     "9–12 घंटे",
+     "9:30 तक"
+    ],
+    "fact": "aasm",
+    "voice": "[6–12 साल](छह से बारह साल): [9–12 घंटे।](नौ से बारह घंटे।) यानी रात [9:30 तक।](साढ़े नौ बजे तक।)"
+   },
+   {
+    "cells": [
+     "13–18 साल",
+     "8–10 घंटे",
+     "10:30 तक"
+    ],
+    "fact": "aasm",
+    "voice": "[13–18 साल](तेरह से अठारह साल): [8–10 घंटे।](आठ से दस घंटे।) यानी [10:30 तक।](साढ़े दस बजे तक।)"
+   }
+  ],
+  "footnote": "* दिन की झपकी मिलाकर"
+ },
+ "beats": [
+  {
+   "kind": "tip",
+   "text": "ये नींद का टाइम है, बिस्तर पर जाने का नहीं",
+   "voice": "और याद रखिए, ये सो जाने का टाइम है, बिस्तर पर जाने का नहीं।"
+  }
+ ],
+ "outro": {
+  "save": "सेव करें",
+  "comment": "कमेंट में बच्चे की उम्र लिखें",
+  "voice": "इसे सेव कर लीजिए, और कमेंट में बताइए, आपका बच्चा कितने साल का है।"
+ },
+ "source_line": "स्रोत: AASM, 2016",
+ "visual": {
+  "queries": [
+   "night bedroom lamp",
+   "alarm clock bedside",
+   "moon window night",
+   "cozy bed pillows",
+   "school bag morning"
+  ]
+ },
+ "facts": [
+  {
+   "id": "aasm",
+   "claim": "Recommended sleep per 24 h: 3-5 yrs 10-13 h (incl. naps), 6-12 yrs 9-12 h, 13-18 yrs 8-10 h. Bedtimes = 6:30 wake-up minus the minimum hours.",
+   "source": "Paruthi S et al., American Academy of Sleep Medicine consensus, J Clin Sleep Med 2016;12(6):785-786",
+   "url": "https://jcsm.aasm.org/doi/10.5664/jcsm.5866",
+   "quote": "Children 6 to 12 years of age should sleep 9 to 12 hours per 24 hours on a regular basis to promote optimal health."
+  }
+ ],
+ "caption": {
+  "text": "बच्चा सुबह 6:30 उठता है? तो उम्र के हिसाब से रात को कब तक सो जाना चाहिए 👇\n\n3–5 साल: 10–13 घंटे (झपकी मिलाकर) → 8:30 तक\n6–12 साल: 9–12 घंटे → 9:30 तक\n13–18 साल: 8–10 घंटे → 10:30 तक\n(सोने का टाइम = 6:30 में से कम से कम घंटे घटाकर)\n\nये सो जाने का टाइम है, बिस्तर पर जाने का नहीं। 🌙\n\nसेव कर लीजिए और कमेंट में बताइए, आपका बच्चा कितने साल का है?",
+  "hashtags": [
+   "#parentingindia",
+   "#indianparents",
+   "#hindiparenting",
+   "#childsleep"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

@@ -1,0 +1,13 @@
+# Applied to every page. Patterns are case-insensitive regexes run over all on-screen text,
+# voice lines and the caption. "banned" fails the check; "warn" is shown for a human to judge.
+banned:
+  - {pattern: '\b(cure[sd]?|guarantee[sd]?|100% safe|miracle)\b', why: "medical / absolute claims"}
+  - {pattern: 'इलाज|गारंटी|चमत्कार', why: "medical / absolute claims (Hindi)"}
+  - {pattern: '\b(lazy|stupid|bad parent|failing your child)\b', why: "fear/shame parenting"}
+  - {pattern: 'नालायक|बुरे माता|बुरी माँ', why: "fear/shame parenting (Hindi)"}
+  - {pattern: '\b(fat|obese|skinny)\b|मोटा|मोटी|पतला', why: "body/weight talk about kids"}
+  - {pattern: '\b(doctor[s]? recommend|pediatrician[s]? recommend|डॉक्टर(ों)? (की|द्वारा) सलाह)', why: "no fake expert endorsements"}
+warn:
+  - {pattern: '\b(height|taller|grow taller)\b|हाइट|लंबाई|लंबा', why: "height topics pull teens, not parents (scouting finding)"}
+  - {pattern: '\b(glow.?up|abs|gym|skin)\b', why: "teen-pulling hook words"}
+  - {pattern: '\d+\s?%|\d+\s?(gm|g|mg|mcg|µg|घंटे|hours?)\b', why: "number on screen: make sure a fact entry backs it"}

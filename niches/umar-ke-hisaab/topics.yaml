@@ -1,0 +1,15 @@
+# Topic bank: evergreen ideas the planner can pick when scouting finds nothing better.
+# cluster = what the learner groups results by. Facts are filled in by the writer, with a link + quote.
+topics:
+  - {id: sleep-bedtime-by-age, cluster: sleep, idea: "6:30 उठना है तो कितने बजे सोए (AASM hours by age)", seed_source: "https://jcsm.aasm.org/doi/10.5664/jcsm.5866"}
+  - {id: screen-time-by-age, cluster: screens, idea: "कितना स्क्रीन टाइम ठीक है, उम्र के हिसाब से (IAP guidance)"}
+  - {id: chores-by-age, cluster: chores, idea: "कौन सा घर का काम किस उम्र में (age-appropriate chores)"}
+  - {id: water-by-age, cluster: nutrition, idea: "रोज़ कितना पानी, उम्र के हिसाब से (ICMR-NIN / IOM)"}
+  - {id: protein-by-age, cluster: nutrition, idea: "रोज़ कितना प्रोटीन, उम्र के हिसाब से (ICMR-NIN RDA 2020) + घर के खाने में कहाँ से"}
+  - {id: calcium-by-age, cluster: nutrition, idea: "कैल्शियम कितना चाहिए, उम्र के हिसाब से (ICMR-NIN 2020)"}
+  - {id: outdoor-play-by-age, cluster: activity, idea: "रोज़ कितना खेलना-दौड़ना ज़रूरी (WHO 60 min/day 5-17)"}
+  - {id: pocket-money-by-age, cluster: life-skills, idea: "पॉकेट मनी कब और कितनी (parent survey / experts, no stats without source)"}
+  - {id: alone-at-home-by-age, cluster: safety, idea: "किस उम्र में बच्चा घर पर अकेला रह सकता है (guidance, careful wording)"}
+  - {id: reading-time-by-age, cluster: learning, idea: "रोज़ कितनी देर पढ़ना (reading for pleasure) उम्र के हिसाब से"}
+  - {id: tiffin-portion-by-age, cluster: nutrition, idea: "टिफिन में कितना खाना, उम्र के हिसाब से (portion by age)"}
+  - {id: phone-age, cluster: screens, idea: "किस उम्र में पहला फ़ोन (expert guidance, avoid fear)"}

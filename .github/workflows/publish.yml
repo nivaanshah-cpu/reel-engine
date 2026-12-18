@@ -1,0 +1,37 @@
+name: publish approved reels
+# Runs every 30 min in the evening (IST). Each page posts its oldest merged "ready" reel once its
+# post_time_ist has passed, at most once a day. Manual run: Actions -> publish -> Run workflow.
+on:
+  schedule:
+    - cron: "5,35 12-16 * * *"   # 17:35-22:05 IST
+  workflow_dispatch:
+    inputs:
+      niche: {description: "page slug (blank = all)", required: false}
+      episode: {description: "episode id to post now (skips the time slot)", required: false}
+      dry_run: {description: "download only, don't post", type: boolean, default: false}
+permissions:
+  contents: write
+concurrency: {group: publish, cancel-in-progress: false}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements-publish.txt
+      - name: publish
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          args="--due"
+          [ -n "${{ inputs.niche }}" ] && args="$args --niche ${{ inputs.niche }}"
+          [ -n "${{ inputs.episode }}" ] && args="--episode ${{ inputs.episode }} $([ -n "${{ inputs.niche }}" ] && echo --niche ${{ inputs.niche }})"
+          [ "${{ inputs.dry_run }}" = "true" ] && args="$args --dry-run"
+          python -m engine publish $args
+      - name: save post log
+        run: |
+          git config user.name "reel-engine-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A data niches
+          git diff --cached --quiet || (git commit -m "publish: post log" && git push)

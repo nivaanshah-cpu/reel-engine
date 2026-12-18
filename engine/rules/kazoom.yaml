@@ -1,0 +1,22 @@
+# Pages linked to Kazoom (source: Kazoom brief, Dec 2026). These apply even when Kazoom is not shown.
+banned:
+  - {pattern: 'make[s]? (kids|children|your child)? ?taller|grow while (they )?sleep|लंबा बनाए|लंबे हो', why: "height claim"}
+  - {pattern: '\b(smarter|cleverer|sharper)\b|ज़्यादा होशियार|तेज़ दिमाग', why: "cognitive superiority claim"}
+  - {pattern: 'helps? (kids )?sleep|better sleep|अच्छी नींद (लाए|देता|देती)', why: "sleep claim tied to product"}
+  - {pattern: 'sugar.?free|no sugar|zero sugar|शुगर.?फ्री|बिना चीनी|ज़ीरो शुगर', why: "Kazoom has added sugar (6.5 g/serve)"}
+  - {pattern: 'health drink|energy drink|हेल्थ ड्रिंक|एनर्जी ड्रिंक', why: "banned category terms"}
+  - {pattern: '\b(#1|no\.? ?1|number one|2x|3x|twice as)\b', why: "effect / ranking numbers"}
+  - {pattern: 'meal replacement|instead of (a )?meal|खाने की जगह', why: "not a meal replacement"}
+  - {pattern: 'horlicks|bournvita|complan|pediasure|boost', why: "never name competitors"}
+# Word-for-word claims allowed when Kazoom is mentioned (brief). The checker flags any other Kazoom benefit wording.
+kazoom_allowed_claims:
+  - "Supports immunity"
+  - "Supports strength"
+  - "Supports stamina"
+  - "Nutrition to support the child's natural growth processes during the night"
+  - "8 g protein: feeds normal muscle growth"
+  - "Vitamin D: helps immunity & calcium absorption"
+  - "Zinc with DHA: fuels normal cognitive function"
+  - "Magnesium & calcium: support bone growth"
+  - "Source of probiotics: supports good digestive health"
+  - "Made with jaggery & dates, no refined sugar"

@@ -1,0 +1,38 @@
+# Niche pack: Hindi "by age" charts for parents of kids ~4-14.
+# Everything page-specific lives in this folder; the engine code is shared by all pages.
+name: "उम्र के हिसाब से"          # working name, change freely
+handle: "@umarkehisaab"            # placeholder until the account exists
+secrets_prefix: UKH                # GitHub secrets IG_USER_ID_UKH, IG_TOKEN_UKH
+language: hi
+audience: "Indian parents (mostly moms 28-42, metros) of kids 4-14. NOT teens: avoid height/looks topics."
+promise: "One sourced chart a day: what's normal for your child's age, and what to do with it."
+post_time_ist: "19:30"
+max_duration_s: 32
+templates: [age_chart]
+voice:
+  provider: kokoro
+  kokoro: {voice: hf_alpha, speed: 1.0, lang: hi}
+music: {bpm: 92, gain: 0.2}
+visuals:
+  providers: [local, pexels, paper]
+  dim: 0.5
+brand:
+  palette:
+    accent: "#E8590C"      # saffron-orange: chip, key column
+    header: "#12403C"      # deep teal table header
+    card: "#FFFDF7"
+    ink: "#161616"
+    muted: "#6F6A62"
+    rule: "#E9E3D6"
+    row_active: "#FFF0A6"
+    highlight: "#FFE14D"   # CapCut-style yellow
+    board: "#1D2B2A"       # fallback background
+  fonts:                   # Poppins covers Devanagari + Latin (Indian Type Foundry, OFL)
+    display: Poppins-Black.ttf
+    bold: Poppins-ExtraBold.ttf
+    body: Poppins-SemiBold.ttf
+cta:
+  comment: "कमेंट में बच्चे की उम्र लिखें"   # parent signal (age) + engagement
+  save: "सेव करें"
+  link_in_bio: "WhatsApp group: Kazoom Moms"  # after launch only
+hashtags_pool: ["#parentingindia", "#indianparents", "#hindiparenting", "#momsofindia", "#parentingtips", "#bachchon_ki_parvarish"]
