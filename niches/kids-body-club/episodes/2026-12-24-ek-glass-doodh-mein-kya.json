@@ -376,7 +376,7 @@
     {
      "type": "cta",
      "text": "COMMENT KAREIN",
-     "keyword": "WORKER",
+     "keyword": "VITAMIN",
      "y": 1610,
      "t0": 5.4
     }
@@ -398,10 +398,10 @@
     },
     {
      "speaker": "narrator",
-     "text": "कमेंट करें वर्कर, सारे वर्कर्स का चार्ट मिलेगा।",
-     "caption": "Comment karein WORKER, saare workers ka chart milega.",
+     "text": "कमेंट करें विटामिन, सारे वर्कर्स का चार्ट मिलेगा।",
+     "caption": "Comment karein VITAMIN, saare workers ka chart milega.",
      "highlight": [
-      "WORKER,"
+      "VITAMIN,"
      ]
     }
    ]
@@ -466,7 +466,7 @@
   }
  ],
  "caption": {
-  "text": "Ek glass doodh mein kya-kya hai? 🥛\n\nA team of four workers: Calcium (the bone builder), Protein (makes new cells and repairs old ones), Vitamin B12 (blood and nerves) and Riboflavin/B2 (helps turn food into energy). Not a milk fan? Dahi and paneer also give calcium and protein.\n\nAaj ki 2 cheezein:\n1. 1 glass doodh = 4 workers\n2. Doodh nahi? Dahi, paneer\n\nComment WORKER and we'll DM you the full 'workers inside the body' chart. 👇\n\nSources: NIH ODS fact sheets (Calcium, B12, Riboflavin); MedlinePlus (Protein).\n\n[milk nutrition for kids, calcium protein milk, b12 vegetarian kids, kids nutrition india, science for kids]",
+  "text": "Ek glass doodh mein kya-kya hai? 🥛\n\nA team of four workers: Calcium (the bone builder), Protein (makes new cells and repairs old ones), Vitamin B12 (blood and nerves) and Riboflavin/B2 (helps turn food into energy). Not a milk fan? Dahi and paneer also give calcium and protein.\n\nAaj ki 2 cheezein:\n1. 1 glass doodh = 4 workers\n2. Doodh nahi? Dahi, paneer\n\nComment VITAMIN and we'll DM you the full 'workers inside the body' chart. 👇\n\nSources: NIH ODS fact sheets (Calcium, B12, Riboflavin); MedlinePlus (Protein).\n\n[milk nutrition for kids, calcium protein milk, b12 vegetarian kids, kids nutrition india, science for kids]",
   "hashtags": [
    "#kidsnutrition",
    "#parentingindia",
