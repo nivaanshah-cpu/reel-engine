@@ -3,6 +3,21 @@
 Everything happens in the Claude project thread or the GitHub app. No laptop needed day to day
 (the laptop only adds the browser scout).
 
+## Approve a reel in 4 taps
+1. Each morning the GitHub app notifies you: **"Reel: <page> · <date>"**. Tap it.
+2. In the PR description, tap the **video link** (it opens the release page). Watch `reel.mp4`;
+   glance at `cover.jpg` and the caption in the PR.
+3. **Looks good?** Scroll down, tap **Merge pull request → Confirm merge**. It posts itself at the page's
+   evening slot. Nothing else to do.
+4. **Not good?** Tap **Close pull request** and leave a one-line comment saying why ("hook too slow",
+   "voice garbled at 0:12", "don't do sugar topics"). Tomorrow's run reads it and treats it as a rule.
+
+Want a fix instead of a rejection? Comment on the PR (or tell Claude in the project thread) what to
+change; a new version replaces the video in the same PR. Merge only the version you want posted.
+
+Get notifications: GitHub app → profile → Settings → Notifications → turn on Pull requests, and
+"Watch" the repo (repo page → Watch → All activity).
+
 ## Every day (automatic)
 - 08:00 laptop scout (if the laptop is on) → 08:30 stats + API scout + learnings → 09:00 the daily run
   writes and renders each page's reel and opens one PR per page: "Reel: <page> · <date>".

@@ -24,8 +24,25 @@
    `instagram_manage_insights`, `pages_read_engagement`, `pages_show_list` (`business_management` if asked).
    System-user tokens don't expire.
 4. Find the Instagram user id: Graph API Explorer → `me/accounts?fields=instagram_business_account`.
-5. GitHub → repo Settings → Secrets → Actions: add `IG_USER_ID_UKH` and `IG_TOKEN_UKH`
-   (suffix = `secrets_prefix` in the page's niche.yaml).
+5. GitHub → repo Settings → Secrets and variables → Actions: add `IG_USER_ID_<PREFIX>` and `IG_TOKEN_<PREFIX>`
+   (`<PREFIX>` = `secrets_prefix` in the page's niche.yaml, e.g. `IG_USER_ID_KBC` / `IG_TOKEN_KBC` for Kids Body Club).
+   Only the repo owner can add secrets; collaborators send the values to the owner privately.
 6. Actions → "publish approved reels" → Run workflow with dry_run ticked to test.
 
 Until step 5 is done you can still post by hand: open the PR's video link, download reel.mp4 + caption.
+
+## Daily run (one time, for the whole repo)
+One Claude Code cloud scheduled task makes the reels for every enabled page. Create it once:
+1. Go to claude.ai/code → scheduled tasks (or type `/schedule` in a Claude Code session). Needs a Pro plan or higher.
+2. Repository: this repo. Schedule: daily 09:00 IST. Prompt: "Follow ops/DAILY_RUN.md."
+3. In the task's cloud environment, add this setup script so 2D scenes render:
+   `apt-get update && apt-get install -y ffmpeg libegl1 libgl1`
+4. Runs count against the owner's Claude usage, and the review PRs appear under the owner's GitHub name.
+
+The GitHub Actions timers (`daily-data.yml`, `publish.yml`) start by themselves once they are on `main`.
+GitHub pauses scheduled workflows in a public repo after 60 days without commits; the daily data commits
+keep it active.
+
+## Good to know: this repo is public
+Anyone can read the code, the niche packs and the review videos (each reel's release page). Don't put
+passwords, tokens, phone numbers or private notes in files, PRs or comments; use GitHub secrets.
