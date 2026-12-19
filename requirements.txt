@@ -8,3 +8,10 @@ requests>=2.31
 # voice (default provider)
 kokoro-onnx>=0.4
 skia-python>=138   # 2D scenes (engine/visuals/toon2d.py)
+# voice: Veena (free natural Hindi, Kids Body Club narrator). ~3 GB of wheels + ~7 GB model on first build.
+# torch from PyPI works on CPU (download.pytorch.org is blocked in the cloud container).
+torch>=2.4
+transformers>=4.46
+snac>=1.2
+faster-whisper>=1.0   # Veena retake check
+av<16                 # faster-whisper pin
