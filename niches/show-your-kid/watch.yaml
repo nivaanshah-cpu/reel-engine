@@ -1,0 +1,11 @@
+# What the daily scout looks at. Accounts: reels grid views vs that account's usual views = outliers.
+accounts:
+  - {handle: parenting.with.neetu, why: "Hindi age-by-age charts, Comment: SAVE"}
+  - {handle: the_med_mommy, why: "Hindi/Marathi doctor-mom hooks, 3.9M"}
+  - {handle: indian.kids.nutritionist, why: "'Is your child...?' hooks"}
+  - {handle: foodpharmer, why: "label decode, 4M-27M"}
+  - {handle: theparentproject.co, why: "height reels went to teens: learn what NOT to copy"}
+  - {handle: theconsciousparentinghub, why: "faceless text lists, 718k"}
+  - {handle: alphabetamumma, why: "city-mom community hooks"}
+hashtags: ["#parentingindia", "#hindiparenting", "#bacchonkiparvarish", "#indianmoms", "#childnutrition"]
+search_terms: ["बच्चों की नींद", "उम्र के हिसाब से बच्चे", "बच्चों का टिफिन", "screen time bacche", "बच्चों को कितना प्रोटीन"]

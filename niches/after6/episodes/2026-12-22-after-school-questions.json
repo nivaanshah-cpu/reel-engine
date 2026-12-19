@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-22-after-school-questions", "niche": "after6", "template": "list_cards", "status": "draft", "topic_id": "after-school-talk",
+ "features": {"topic_cluster": "connection", "hook_style": "mistake", "angle": "checklist"},
+ "hook": {"chip": "स्कूल के बाद", "lines": ["'स्कूल कैसा था?'", "'ठीक था।' बस?"], "highlight": "बस?", "voice": "स्कूल कैसा था? ठीक था। बस? ये चार सवाल पूछिए।"},
+ "title": "ये 4 सवाल पूछिए",
+ "items": [
+  {"title": "आज सबसे मज़ेदार क्या हुआ?", "voice": "आज सबसे मज़ेदार क्या हुआ?"},
+  {"title": "किसके साथ लंच किया?", "sub": "दोस्तों का नाम = पूरी कहानी", "voice": "किसके साथ लंच किया? दोस्तों के नाम से पूरी कहानी निकलती है।"},
+  {"title": "आज कुछ अजीब हुआ?", "voice": "आज कुछ अजीब हुआ?"},
+  {"title": "कल किस बात का इंतज़ार है?", "voice": "और, कल किस बात का इंतज़ार है?"}
+ ],
+ "outro": {"save": "सेव करें", "comment": "आपके बच्चे का जवाब बताइए", "voice": "सेव कीजिए, और बताइए आपके बच्चे ने क्या कहा।"},
+ "visual": {"queries": ["school bag on chair", "evening tea table home", "kitchen evening india", "shoes at door"]},
+ "facts": [],
+ "caption": {"text": "'स्कूल कैसा था?' → 'ठीक था।' 😶 ये 4 सवाल पूछिए 👇", "hashtags": ["#parentingindia", "#indianparents", "#afterschool", "#parentingtips"]},
+ "brand": {"mentions_kazoom": false}
+}

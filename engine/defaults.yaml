@@ -1,0 +1,34 @@
+# Defaults every niche pack inherits. A niche's niche.yaml overrides any key.
+enabled: true
+language: hi            # hi | en | hinglish  (drives voice + fonts + writer guide)
+post_time_ist: "19:00"  # daily slot; publish job posts the oldest approved reel at/after this time
+max_duration_s: 35
+templates: [age_chart]
+voice:
+  provider: kokoro      # kokoro | parler (optional, heavier, better Hindi) | file (pre-recorded)
+  kokoro: {voice: hf_alpha, speed: 1.0, lang: hi}
+  pause_s: {after_hook: 0.35, between: 0.25, end: 1.6}
+  # per-speaker overrides for dialogue templates (story_2d, swap_cards). Any key above can be overridden.
+  speakers:
+    narrator: {}
+    mom: {kokoro: {voice: hf_alpha}}
+    dad: {kokoro: {voice: hm_omega}}
+    kid: {kokoro: {voice: hf_beta}, pitch: 1.18}   # pitched up to sound younger
+    # toon2d built-in cast (character thread checked these read Hindi cleanly)
+    pari: {kokoro: {voice: hf_beta}, pitch: 1.18}
+    chhotu: {kokoro: {voice: hf_beta}, pitch: 1.22}
+    papa: {kokoro: {voice: hm_psi}, pitch: 0.97}
+    mummy: {kokoro: {voice: hf_alpha}}
+music: {provider: procedural, bpm: 92, gain: 0.22, mood: warm}
+visuals:
+  # tried in order; first provider that returns footage wins. 'paper' always works.
+  providers: [local, pexels, paper]
+  dim: 0.45             # darken stock footage under text
+  avoid: [child face, kid face, baby face]   # appended to stock queries as a reminder for the writer
+captions: {style: capcut, max_chars: 18, active_color: "#FFE14D"}
+learning: {explore: 0.3, min_age_h: 48, prior_k: 3}
+brand_link: kazoom      # applies engine/rules/kazoom.yaml (claim rules + disclosure)
+disclosure:
+  bio: "by Kazoom"
+  on_screen_when_product_shown: "Kazoom का पेज · Ad"   # ASCI: on-screen label when product appears
+secrets_prefix: null    # e.g. UKH -> IG_USER_ID_UKH / IG_TOKEN_UKH in GitHub secrets

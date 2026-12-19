@@ -1,0 +1,18 @@
+name: check reels
+on:
+  pull_request:
+    paths: ["niches/**", "engine/**"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml numpy scipy pillow soundfile requests
+      - name: fact + claim check on changed episodes
+        run: |
+          files=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- 'niches/*/episodes/*.json')
+          [ -z "$files" ] && files=$(ls niches/*/episodes/*.json | tail -n 3)
+          python -m engine check $files

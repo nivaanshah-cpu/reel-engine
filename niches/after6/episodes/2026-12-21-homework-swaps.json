@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-21-homework-swaps", "niche": "after6", "template": "swap_cards", "status": "draft", "topic_id": "homework-start",
+ "features": {"topic_cluster": "homework", "hook_style": "age_callout", "angle": "swap"},
+ "hook": {"chip": "शाम 6 बजे", "lines": ["होमवर्क = रोज़ की", "लड़ाई?"], "highlight": "लड़ाई?", "voice": "होमवर्क रोज़ की लड़ाई बन गया है? ये तीन लाइनें बदलिए।"},
+ "title": "ये नहीं, ये बोलें",
+ "items": [
+  {"not": "अभी के अभी बैठो पढ़ने!", "say": "पहले 10 मिनट वाला काम कौन सा है?", "voice_not": "ये नहीं: अभी के अभी बैठो पढ़ने!", "voice_say": "ये बोलिए: पहले दस मिनट वाला काम कौन सा है?"},
+  {"not": "इतना आसान है, फिर भी नहीं आता?", "say": "कौन सा हिस्सा अटक रहा है?", "voice_not": "ये नहीं: इतना आसान है, फिर भी नहीं आता?", "voice_say": "ये बोलिए: कौन सा हिस्सा अटक रहा है?"},
+  {"not": "जब तक ख़त्म नहीं, खेलना बंद", "say": "ख़त्म करके पार्क चलें?", "voice_not": "ये नहीं: जब तक ख़त्म नहीं, खेलना बंद।", "voice_say": "ये बोलिए: ख़त्म करके पार्क चलें?"}
+ ],
+ "outro": {"save": "सेव करें", "comment": "कौन सी लाइन आज ट्राय करेंगे?", "voice": "सेव कीजिए, और बताइए आज कौन सी लाइन ट्राय करेंगे।"},
+ "visual": {"queries": ["notebook pencil desk evening", "study table lamp", "hands writing homework", "school books stack"]},
+ "facts": [],
+ "caption": {"text": "होमवर्क की लड़ाई? ये 3 लाइनें बदलिए 👇\n\n1. 'पहले 10 मिनट वाला काम कौन सा है?'\n2. 'कौन सा हिस्सा अटक रहा है?'\n3. 'ख़त्म करके पार्क चलें?'", "hashtags": ["#homework", "#parentingindia", "#indianparents", "#gentleparenting"]},
+ "brand": {"mentions_kazoom": false}
+}

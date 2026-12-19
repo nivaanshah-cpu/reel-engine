@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-21-milk-myths",
+ "niche": "show-your-kid",
+ "template": "myth_fact",
+ "status": "draft",
+ "topic_id": "milk-myths",
+ "features": {
+  "topic_cluster": "nutrition",
+  "hook_style": "myth_check",
+  "angle": "myth"
+ },
+ "hook": {
+  "chip": "सच या मिथ?",
+  "lines": [
+   "सिर्फ़ दूध से",
+   "कैल्शियम पूरा?"
+  ],
+  "highlight": "कैल्शियम",
+  "voice": "सिर्फ़ दूध से कैल्शियम पूरा हो जाता है? चलिए देखते हैं।"
+ },
+ "items": [
+  {
+   "myth": "कैल्शियम सिर्फ़ दूध से मिलता है",
+   "fact_text": "दही, पनीर और कुछ हरी सब्ज़ियों (जैसे ब्रोकली) में भी कैल्शियम है",
+   "fact": "nin_calcium",
+   "voice_myth": "कैल्शियम सिर्फ़ दूध से मिलता है?",
+   "voice_fact": "नहीं। दही, पनीर, और कुछ हरी सब्ज़ियों, जैसे ब्रोकली में भी कैल्शियम होता है।"
+  }
+ ],
+ "outro": {
+  "save": "सेव करें",
+  "comment": "आपके बच्चे की पसंद क्या है?",
+  "voice": "सेव कीजिए, और बताइए आपके बच्चे को इनमें से क्या पसंद है?"
+ },
+ "visual": {
+  "queries": [
+   "curd bowl",
+   "paneer cubes",
+   "broccoli",
+   "glass of milk table"
+  ]
+ },
+ "facts": [
+  {
+   "id": "nin_calcium",
+   "claim": "Milk, yogurt and cheese are rich calcium sources; non-dairy sources include certain vegetables such as kale and broccoli.",
+   "source": "NIH Office of Dietary Supplements, Calcium fact sheet",
+   "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+   "quote": "Milk, yogurt, and cheese are rich natural sources of calcium. Nondairy sources include canned sardines and salmon with bones as well as certain vegetables, such as kale, broccoli"
+  }
+ ],
+ "caption": {
+  "text": "कैल्शियम सिर्फ़ दूध से? ❌\nदही, पनीर, और ब्रोकली जैसी कुछ हरी सब्ज़ियाँ ✅\n\nआपके बच्चे को क्या पसंद है? 👇",
+  "hashtags": [
+   "#calcium",
+   "#parentingindia",
+   "#childnutrition",
+   "#millets"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

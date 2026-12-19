@@ -1,0 +1,110 @@
+{
+ "id": "2026-12-20-five-more-minutes-2d",
+ "niche": "after6",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "screens-off",
+ "features": {
+  "topic_cluster": "screens",
+  "hook_style": "scenario_question",
+  "angle": "story",
+  "visual": "2d"
+ },
+ "hook": {
+  "lines": [
+   "'बस 5 मिनट और'",
+   "सुनते ही गुस्सा?"
+  ],
+  "highlight": "गुस्सा?",
+  "voice": "बस पाँच मिनट और, सुनते ही गुस्सा आता है?"
+ },
+ "scenes": [
+  {
+   "id": "fight",
+   "bg": "living_room_evening",
+   "time": "evening",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "mummy",
+     "pose": "hands_on_hips",
+     "pos": "left",
+     "expr": "annoyed"
+    },
+    {
+     "who": "pari",
+     "pose": "idle",
+     "pos": "right",
+     "expr": "worried"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "mummy",
+     "text": "बंद करो फ़ोन! अभी के अभी!"
+    },
+    {
+     "speaker": "pari",
+     "text": "बस पाँच मिनट और, मम्मा!",
+     "expr": "sad"
+    }
+   ]
+  },
+  {
+   "id": "swap",
+   "bg": "living_room_evening",
+   "time": "evening",
+   "camera": "push_in",
+   "characters": [
+    {
+     "who": "mummy",
+     "pose": "talking",
+     "pos": "left",
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "happy",
+     "pos": "right",
+     "expr": "happy",
+     "look": "mummy"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "mummy",
+     "text": "ये लेवल ख़त्म करो, फिर बंद। पहले मुझे सबसे अच्छा हिस्सा दिखाओ!"
+    },
+    {
+     "speaker": "pari",
+     "text": "ठीक है! देखो ये!",
+     "pose": "pointing",
+     "expr": "laugh"
+    }
+   ]
+  }
+ ],
+ "lesson": {
+  "chip": "आज रात ट्राय करें",
+  "text": "पहले जुड़ो, फिर बंद करो: 'ये लेवल ख़त्म करो, फिर बंद'",
+  "voice": "पहले जुड़िए, फिर बंद करवाइए। बच्चे को ख़त्म करने की एक साफ़ लाइन दीजिए।"
+ },
+ "outro": {
+  "save": "सेव करें",
+  "comment": "आपके घर में कौन जीतता है?",
+  "voice": "इसे सेव कीजिए, और बताइए, आपके घर में कौन जीतता है?"
+ },
+ "facts": [],
+ "caption": {
+  "text": "'बस 5 मिनट और' 😅 आज रात ये ट्राय करें: पहले जुड़िए (सबसे अच्छा हिस्सा दिखाओ), फिर साफ़ finish line दीजिए (ये लेवल ख़त्म करो, फिर बंद)।\n\nआपके घर में कौन जीतता है? 👇",
+  "hashtags": [
+   "#screentime",
+   "#parentingindia",
+   "#indianparents",
+   "#gentleparenting"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

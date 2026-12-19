@@ -1,0 +1,23 @@
+# Copy this folder to niches/<new-slug>/ to start a new page. No code changes needed.
+# Fill every field marked TODO, then add GitHub secrets IG_USER_ID_<PREFIX> and IG_TOKEN_<PREFIX>.
+enabled: false                 # TODO: true when the account + secrets exist
+name: "TODO page name"
+handle: "@todo"
+secrets_prefix: TODO           # short, A-Z/_ only
+language: hi                   # hi | en | hinglish
+audience: "TODO who this page is for, and who it must NOT attract"
+promise: "TODO one line: what a follower gets every day"
+post_time_ist: "19:30"         # stagger pages by 30+ minutes
+max_duration_s: 32
+templates: [age_chart]
+voice:
+  provider: kokoro
+  kokoro: {voice: hm_omega, speed: 1.0, lang: hi}   # a different voice per page avoids sameness
+music: {bpm: 100, gain: 0.2}
+visuals: {providers: [local, pexels, paper], dim: 0.5}
+brand:                          # every page needs its own look (Instagram demotes look-alike accounts)
+  palette: {accent: "#2B7A78", header: "#17252A", card: "#FEFFFF", ink: "#151515", muted: "#6B6B6B",
+            rule: "#E3E7E7", row_active: "#DEF2F1", highlight: "#FFD23F", board: "#17252A"}
+  fonts: {display: Mukta-ExtraBold.ttf, bold: Mukta-Bold.ttf, body: Mukta-Bold.ttf}
+cta: {comment: "TODO", save: "सेव करें"}
+hashtags_pool: ["#TODO"]

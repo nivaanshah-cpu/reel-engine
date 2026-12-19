@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-20-body-quiz", "niche": "show-your-kid", "template": "quiz", "status": "draft", "topic_id": "body-facts-1",
+ "features": {"topic_cluster": "body", "hook_style": "age_callout", "angle": "quiz"},
+ "hook": {"chip": "डिनर पर पूछिए", "lines": ["9 साल का बच्चा?", "ये 2 सवाल पूछो"], "highlight": "2 सवाल", "voice": "नौ साल का बच्चा है? डिनर पर ये दो सवाल पूछिए।"},
+ "items": [
+  {"q": "हमारे शरीर की सबसे बड़ी हड्डी कौन सी है?", "options": ["हाथ की", "जांघ की", "रीढ़ की"], "answer": 1, "fact": "femur",
+   "voice_q": "हमारे शरीर की सबसे बड़ी हड्डी कौन सी है?", "voice_a": "जांघ की हड्डी, जिसे फ़ीमर कहते हैं।"},
+  {"q": "बड़े इंसान के शरीर में कितनी हड्डियाँ होती हैं?", "options": ["106", "206", "306"], "answer": 1, "fact": "bones206",
+   "voice_q": "बड़े इंसान के शरीर में कितनी हड्डियाँ होती हैं?", "voice_a": "दो सौ छह।"}
+ ],
+ "outro": {"save": "सेव करें", "comment": "आपके बच्चे ने कितने सही किए?", "voice": "बताइए, आपके बच्चे ने कितने सही किए?"},
+ "visual": {"queries": ["family dinner table india", "plates dinner hands", "dining table evening"]},
+ "facts": [
+  {"id": "femur", "claim": "The femur (thigh bone) is the longest and strongest bone in the human body.", "source": "Cleveland Clinic: Femur", "url": "https://my.clevelandclinic.org/health/body/22503-femur", "quote": "Your femur is the longest, strongest bone in your body."},
+  {"id": "bones206", "claim": "An adult human skeleton has 206 bones.", "source": "Cleveland Clinic: Skeletal System", "url": "https://my.clevelandclinic.org/health/body/21048-skeletal-system", "quote": "An adult human skeleton contains 206 bones."}
+ ],
+ "caption": {"text": "डिनर पर पूछिए 👇\n1. सबसे बड़ी हड्डी? (जांघ की, फ़ीमर)\n2. कितनी हड्डियाँ? (206)\n\nआपके बच्चे ने कितने सही किए?", "hashtags": ["#kidsquiz", "#parentingindia", "#dinnertable", "#gkforkids"]},
+ "brand": {"mentions_kazoom": false}
+}
