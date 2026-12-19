@@ -127,6 +127,7 @@ EXPR = {
     "sad":       (0.25, -0.70, 0.28, 0.0, -0.60, 0.80, 0.0, "line"),
     "smug":      (0.15, 0.20, 0.45, 0.15, 0.65, 1.00, 0.0, "smirk"),
     "worried":   (0.55, -0.55, 0.05, 0.0, -0.30, 0.80, 0.08, "line"),
+    "sleepy":    (0.0, 0.0, 0.78, 0.1, 0.20, 0.80, 0.0, "line"),
 }
 POSE_EXPR = {"idle": "neutral", "talking": "neutral", "happy": "happy", "surprised": "surprised",
              "thinking": "thinking", "pointing": "happy", "waving": "happy", "arms_crossed": "smug",
@@ -162,6 +163,7 @@ class Character:
         self.expr_v = None     # smoothed expression vector
         self.mouth = 0.0
         self.snap = False
+        self.outline = True
         self.phase = (hash(who) % 100) / 17.0
         self.rng = np.random.default_rng(abs(hash(who)) % 2 ** 32)
         self.blinks = self._blink_times(120)
@@ -283,7 +285,7 @@ class Character:
         for side in (-1, 1):
             x = side * (0.34 if r.kid else 0.38) * u
             rrect(cv, x - lw / 2, sk["hip_y"] - 0.2 * u, x + lw / 2, -0.12 * u, lw * 0.45, fill(col(c)))
-            rrect(cv, x - lw / 2, sk["hip_y"] - 0.2 * u, x + lw / 2, -0.12 * u, lw * 0.45, stroke(col(c, k=0.55), 0.04 * u))
+            if self.outline: rrect(cv, x - lw / 2, sk["hip_y"] - 0.2 * u, x + lw / 2, -0.12 * u, lw * 0.45, stroke(col(c, k=0.55), 0.04 * u))
             oval(cv, x + side * 0.12 * u, -0.08 * u, 0.36 * u, 0.15 * u, fill(col(s.get("shoes", "#333333"))))
             oval(cv, x + side * 0.12 * u, -0.13 * u, 0.22 * u, 0.05 * u, fill(col("#FFFFFF", 60)))
 
@@ -326,7 +328,7 @@ class Character:
         # side shading for depth
         sh = fill(col('#000000')); sh.setShader(skia.GradientShader.MakeLinear([skia.Point(0.2 * u, 0), skia.Point(1.3 * u, 0)], [col("#000000", 0), col("#000000", 38)])); cv.drawRect(skia.Rect.MakeLTRB(0, sk["sh_y"] - u, 3 * u, hem + u), sh)
         cv.restore()
-        cv.drawPath(p, stroke(col(c, k=0.55), 0.045 * u))
+        if self.outline: cv.drawPath(p, stroke(col(c, k=0.55), 0.045 * u))
         # neckline
         y0 = sk["sh_y"] - 0.02 * u
         if top.get("style") == "kurta":
@@ -358,10 +360,11 @@ class Character:
             E = e1 if e1[0] * side > e2[0] * side else e2
             H_ = S + (T - S) / dist * dist_c if dist > a + b - 1 else T
             w = r.arm_w * u
-            ol = 0.09 * u
-            lin(cv, *E, *H_, stroke(col(s["skin"], k=0.6), w * 0.9 + ol))
-            lin(cv, *S, *E, stroke(col(top.get("color", "#888888"), k=0.55), w + ol))
-            oval(cv, *H_, 0.22 * u + ol / 2, 0.22 * u + ol / 2, fill(col(s["skin"], k=0.6)))
+            ol = 0.09 * u if self.outline else 0.0
+            if ol: lin(cv, *E, *H_, stroke(col(s["skin"], k=0.6), w * 0.9 + ol))
+            if ol:
+                lin(cv, *S, *E, stroke(col(top.get("color", "#888888"), k=0.55), w + ol))
+                oval(cv, *H_, 0.22 * u + ol / 2, 0.22 * u + ol / 2, fill(col(s["skin"], k=0.6)))
             lin(cv, *E, *H_, stroke(skin, w * 0.9))
             lin(cv, *S, *E, stroke(sleeve, w))
             if full_sleeve:
@@ -433,7 +436,7 @@ class Character:
         face.cubicTo(-0.5 * u, hc + 1.18 * u, -0.98 * u, hc + 0.85 * u, -1.0 * u, hc)
         face.close()
         cv.drawPath(face, fill(col(skin)))
-        cv.drawPath(face, stroke(col(skin, k=0.6), 0.045 * u))
+        if self.outline: cv.drawPath(face, stroke(col(skin, k=0.6), 0.045 * u))
         cv.save(); cv.clipPath(face, doAntiAlias=True)
         oval(cv, -turn * 1.6 * u - 0.9 * u * (1 if self.facing >= 0 else -1) * (abs(self.facing) > 0), hc + 0.2 * u, 0.5 * u, 1.4 * u,
              fill(col("#000000", 22 if self.facing else 0), blur=20))
@@ -742,7 +745,25 @@ def table_fg(cv, W, H):
     rrect(cv, 766, y - 70, 834, y + 14, 8, fill(col("#7A4A2E")))
 
 
+def bg_stage(cv, W, H, tint="#2B2620", floor_y=1440, **k):
+    p = fill(col("#000000")); p.setShader(vgrad(0, H, col(tint, k=1.1), col(tint, k=0.45)))
+    cv.drawRect(skia.Rect.MakeWH(W, H), p)
+    sp = fill(col("#000000")); sp.setShader(rgrad(W / 2, 640, 760, col(tint, 255, 2.1), col(tint, 0)))
+    cv.drawRect(skia.Rect.MakeWH(W, H), sp)
+    for x, w, a in [(150, 120, 22), (330, 80, 16), (560, 150, 20), (760, 90, 14), (900, 130, 18)]:
+        cv.drawRect(skia.Rect.MakeLTRB(x, 0, x + w, floor_y), fill(col("#FFE8C8", a), blur=30))
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col(tint, k=0.32)))
+    lin(cv, 0, floor_y, W, floor_y, stroke(col("#55607A"), 3))
+    oval(cv, W / 2, floor_y + 30, 420, 60, fill(col("#FFE8C8", 26), blur=30))
+    rng = np.random.default_rng(5)
+    for _ in range(26):
+        oval(cv, rng.uniform(0, W), rng.uniform(150, floor_y), 2.2, 2.2, fill(col("#FFFFFF", 70)))
+
+
 BACKGROUNDS = {
+    "stage_dark": (bg_stage, None),
+    "stage_blue": (lambda cv, W, H: bg_stage(cv, W, H, tint="#1C2740"), None),
+    "stage_plum": (lambda cv, W, H: bg_stage(cv, W, H, tint="#2C1F33"), None),
     "living_room_evening": (lambda cv, W, H: bg_room(cv, W, H, "evening"), None),
     "living_room_night": (lambda cv, W, H: bg_room(cv, W, H, "night", wall="#C9B6D9"), None),
     "dining_table": (lambda cv, W, H: bg_room(cv, W, H, "evening"), table_fg),
@@ -797,14 +818,6 @@ def _camera(scene, chars, t, dur, W, H):
         return 1.0 + 0.12 * k, W / 2, H * 0.55
     if cam == "pan":
         return 1.15, W / 2 + lerp(-60, 60, k), H * 0.55
-    if cam.startswith("low_"):  # presenter framing: head+shoulders in the lower third, room above for a chart
-        who = cam[4:]
-        c = next((c for c in chars if c.who == who), None)
-        if c:
-            sk = c.skel()
-            hy = c.floor + (sk["head_cy"] + 0.9 * c.rig.u) * c.scale
-            z = float(scene.get("zoom", 1.55)) + 0.05 * k
-            return z, c.x, hy - (float(scene.get("head_y", 0.72)) - 0.5) * H / z
     if cam.startswith("close_"):
         who = cam[6:]
         c = next((c for c in chars if c.who == who), None)
@@ -826,6 +839,9 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920))
     bg_pic = None if bg_img else record(draw_bg, W, H)
     fg_pic = record(draw_fg, W, H) if draw_fg else None
     floor = H * 0.8 + 140 if bgname not in ("balcony_night",) else 1600
+    minimal = scene.get("style") == "minimal" or bgname.startswith("stage")
+    if bgname.startswith("stage"):
+        floor = 1440
     specs = scene.get("characters", [])
     chars = []
     for i, c in enumerate(specs):
@@ -833,7 +849,9 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920))
         facing = 0.0
         if len(specs) > 1:
             facing = 1.0 if x < W / 2 else -1.0
-        ch = Character(c["who"], cast[c["who"]], x, floor + (8 if cast[c["who"]].get("build") == "kid" else 0), 1.0, facing)
+        ch = Character(c["who"], cast[c["who"]], x, floor + (8 if cast[c["who"]].get("build") == "kid" else 0),
+                       c.get("scale", 0.72 if minimal else 1.0), facing)
+        ch.outline = not minimal
         chars.append((ch, c))
     surf = skia.Surface(W, H)
     n = max(1, int(round(duration * FPS)))
@@ -844,8 +862,7 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920))
         t = i / FPS
         cv = surf.getCanvas(); cv.clear(skia.ColorWHITE)
         z, cx, cy = _camera(scene, [c for c, _ in chars], t, duration, W, H)
-        cx = clamp(cx, W / (2 * z), W - W / (2 * z))
-        if not str(scene.get("camera", "")).startswith("low_"): cy = clamp(cy, H / (2 * z), H - H / (2 * z))
+        cx = clamp(cx, W / (2 * z), W - W / (2 * z)); cy = clamp(cy, H / (2 * z), H - H / (2 * z))
         cv.save()
         cv.translate(W / 2, H * 0.5); cv.scale(z, z); cv.translate(-cx, -cy)
         if bg_img:
@@ -865,6 +882,11 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920))
         if fg_pic:
             cv.drawPicture(fg_pic)
         cv.restore()
+        if scene.get("props") or scene.get("captions") == "top":
+            from . import toon2d_props as P
+            P.draw_props(cv, scene.get("props"), t, W, H)
+            if scene.get("captions") == "top":
+                P.top_captions(cv, lines, t, W, y=scene.get("caption_y", 300))
         # soft vignette
         vg = fill(col('#000000')); vg.setShader(rgrad(W / 2, H * 0.5, H * 0.75, col("#000000", 0), col("#000000", 70)))
         cv.drawRect(skia.Rect.MakeWH(W, H), vg)

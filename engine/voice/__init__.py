@@ -57,7 +57,11 @@ def pitch_up(a, factor):
 
 class Voices:
     def __init__(self, vcfg, ep, niche):
-        self.vcfg, self.ep, self.niche, self.cache = vcfg, ep, niche, {}
+        self.ep, self.niche, self.cache = ep, niche, {}
+        sp = dict(vcfg.get("speakers") or {})
+        for who, o in (ep.get("voices") or {}).items():  # per-episode overrides
+            sp[who] = {**sp.get(who, {}), **o}
+        self.vcfg = {**vcfg, "speakers": sp}
 
     def say(self, text, key, speaker=None):
         cfg = speaker_cfg(self.vcfg, speaker)

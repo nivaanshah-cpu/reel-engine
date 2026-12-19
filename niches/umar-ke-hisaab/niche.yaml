@@ -12,7 +12,7 @@ audience: >-
 promise: "रोज़ एक चार्ट: आपके बच्चे की उम्र में क्या नॉर्मल है, और आज क्या करें। हर नंबर का सोर्स।"
 post_time_ist: "19:30"
 max_duration_s: 34
-templates: [age_chart_2d, age_chart]   # 2D family version first; plain chart over footage as the B variant
+templates: [age_chart_2d, story_2d, age_chart]   # 2D family version first; plain chart over footage as the B variant
 voice:
   provider: kokoro
   kokoro: {voice: hf_beta, speed: 1.0, lang: hi}
