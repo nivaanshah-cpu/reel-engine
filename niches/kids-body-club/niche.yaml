@@ -62,7 +62,7 @@ brand:
     board: "#2B2620"
   fonts: {display: Poppins-Black.ttf, bold: Poppins-ExtraBold.ttf, body: Mukta-Bold.ttf}
 cta:
-  keyword: "WORKER"          # "Comment WORKER" -> auto-DM the full 'body ke workers' chart (needs DM automation + the PDF)
+  keyword: "VITAMIN"         # "Comment VITAMIN" (Nivaan 2026-12-19) -> auto-DM the full 'body ke workers' chart (needs DM automation + the PDF)
   comment: "COMMENT KAREIN"
   save: "SAVE"
 hashtags_pool: ["#kidsnutrition", "#parentingindia", "#hindiparenting", "#childhealth", "#kidsbodyclub", "#indianparents", "#scienceforkids"]

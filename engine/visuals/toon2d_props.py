@@ -15,7 +15,7 @@ A scene lists them in "props":
   {"type": "chapter", "n": 2, "text": "DELIVERY", "y": 560}           numbered chapter pill
   {"type": "source", "text": "NIH ODS, Calcium fact sheet"}            on-screen source tag (bottom-left)
   {"type": "stamp", "lines": ["CALCIUM + DHOOP", "= TEAM HADDI"], "angle": -6}   tilted lime payoff stamp
-  {"type": "cta", "text": "COMMENT KAREIN", "keyword": "WORKER"}       auto-DM comment call to action
+  {"type": "cta", "text": "COMMENT KAREIN", "keyword": "VITAMIN"}       auto-DM comment call to action
   {"type": "question", "lines": ["DAL PAR NIMBU", "KYUN?"], "hi": ["NIMBU"], "y": 520}   big bold question hook
   {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood|bone|milk", "props": [...]}   x-ray lens with workers inside
   {"type": "worker", "role": "calcium", ...} / {"type": "bone_site", ...}   see toon2d_workers.py
@@ -307,7 +307,7 @@ def _stamp(cv, p, t, sc, W, H):
 
 
 def _cta(cv, p, t, sc, W, H):
-    """'COMMENT KAREIN: WORKER' auto-DM call to action: red pill with a pulsing speech bubble."""
+    """'COMMENT KAREIN: VITAMIN' auto-DM call to action: red pill with a pulsing speech bubble."""
     f = font(p.get("size", 46)); txt = p.get("text", "COMMENT"); kw = p.get("keyword", "")
     fk = font(p.get("size", 46), "Poppins-Black.ttf")
     w = text_w(txt, f) + (text_w(kw, fk) + 50 if kw else 0) + 150; h = p.get("size", 46) * 1.9

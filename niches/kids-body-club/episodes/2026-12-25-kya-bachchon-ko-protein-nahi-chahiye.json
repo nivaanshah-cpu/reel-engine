@@ -349,7 +349,7 @@
     {
      "type": "cta",
      "text": "COMMENT KAREIN",
-     "keyword": "WORKER",
+     "keyword": "VITAMIN",
      "y": 1610,
      "t0": 5.4
     }
@@ -370,10 +370,10 @@
     },
     {
      "speaker": "narrator",
-     "text": "कमेंट करें वर्कर, सारे वर्कर्स का चार्ट मिलेगा।",
-     "caption": "Comment karein WORKER, saare workers ka chart milega.",
+     "text": "कमेंट करें विटामिन, सारे वर्कर्स का चार्ट मिलेगा।",
+     "caption": "Comment karein VITAMIN, saare workers ka chart milega.",
      "highlight": [
-      "WORKER,"
+      "VITAMIN,"
      ]
     }
    ]
@@ -417,7 +417,7 @@
   }
  ],
  "caption": {
-  "text": "Kya bachchon ko protein nahi chahiye? 🤔\n\nMyth! Protein is especially important for growth and development in children and teens. The body uses it to make new cells and repair old ones. And it's already in the Indian thaali: dal, rajma, chana, doodh, dahi, paneer and anda.\n\nAaj ki 2 cheezein:\n1. Har khane mein 1 protein wali cheez\n2. Naashte mein bhi: doodh, dahi ya anda\n\nComment WORKER and we'll DM you the full 'workers inside the body' chart. 👇\n\nSource: MedlinePlus (US National Library of Medicine), Protein in diet.\n\n[protein for kids, vegetarian protein kids india, kids nutrition, protein foods indian, healthy breakfast kids, science for kids]",
+  "text": "Kya bachchon ko protein nahi chahiye? 🤔\n\nMyth! Protein is especially important for growth and development in children and teens. The body uses it to make new cells and repair old ones. And it's already in the Indian thaali: dal, rajma, chana, doodh, dahi, paneer and anda.\n\nAaj ki 2 cheezein:\n1. Har khane mein 1 protein wali cheez\n2. Naashte mein bhi: doodh, dahi ya anda\n\nComment VITAMIN and we'll DM you the full 'workers inside the body' chart. 👇\n\nSource: MedlinePlus (US National Library of Medicine), Protein in diet.\n\n[protein for kids, vegetarian protein kids india, kids nutrition, protein foods indian, healthy breakfast kids, science for kids]",
   "hashtags": [
    "#kidsnutrition",
    "#parentingindia",
