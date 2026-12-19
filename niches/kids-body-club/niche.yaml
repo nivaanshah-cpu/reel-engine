@@ -29,7 +29,7 @@ voice:
     male: {kokoro: {voice: hm_psi, speed: 1.06}}
     male_alt: {kokoro: {voice: hm_omega, speed: 1.0}}
   pause_s: {after_hook: 0.3, between: 0.22, end: 1.4}
-music: {bpm: 100, gain: 0.16}
+music: {bpm: 104, gain: 0.16, style: playful}   # playful = bright marimba bed (engine/audio/music.py); lofi = old bed
 visuals:
   scene_renderer: engine.visuals.toon2d
   scene_defaults: {bg: stage_dark, captions: top, caption_y: 470}

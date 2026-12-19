@@ -11,6 +11,14 @@ from .templates.base import W, H, FPS
 from .config import Niche, load_episode
 
 
+# Voice polish (TTS sounds thin and boxy): cut rumble and mud, lift presence and air, tame "s", even out
+# levels, and add a very short room so the narrator doesn't sit "outside" the music.
+VOICE_CHAIN = ("highpass=f=80,equalizer=f=280:t=q:w=1.1:g=-2.5,equalizer=f=3200:t=q:w=1.2:g=3,"
+               "equalizer=f=10000:t=h:w=4000:g=2.5,deesser=i=0.35,"
+               "acompressor=threshold=0.08:ratio=3:attack=6:release=90:makeup=2,"
+               "aecho=0.9:0.6:28|47:0.08|0.05")
+
+
 def _chunk(args):
     ep_path, slug, tl, bg_path, a, b, out = args
     ep, niche = load_episode(ep_path), Niche(slug)
@@ -43,7 +51,7 @@ def build(ep_path, workers=None, stills_only=False):
             rr = tpl.Renderer(ep, niche, tl, visuals.VideoBG(bg, int(tt * FPS)))
             rr.frame(tt).save(work / f"still_{k:02d}.jpg", quality=88)
         print("stills in", work); return out
-    music.build(tl["duration"], niche["music"]["bpm"], str(work / "music.wav"), seed=seed)
+    music.build(tl["duration"], niche["music"]["bpm"], str(work / "music.wav"), seed=seed, style=niche["music"].get("style", "lofi"))
     sfx.build(tl, str(work / "sfx.wav"))
     nf = math.ceil(tl["duration"] * FPS); n = workers or max(1, os.cpu_count() or 1)
     c = math.ceil(nf / n)
@@ -56,7 +64,7 @@ def build(ep_path, workers=None, stills_only=False):
     g = niche["music"]["gain"]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(work / "video.mp4"), "-i", str(work / "voice.wav"), "-i", str(work / "music.wav"), "-i", str(work / "sfx.wav"),
                     "-filter_complex",
-                    f"[1:a]aresample=44100,aformat=channel_layouts=stereo,asplit[v1][v2];[2:a]volume={g}[m];[m][v2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];"
+                    f"[1:a]aresample=44100,{VOICE_CHAIN if niche['music'].get('voice_polish', True) else 'anull'},aformat=channel_layouts=stereo,asplit[v1][v2];[2:a]volume={g}[m];[m][v2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];"
                     "[v1][md][3:a]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out / "reel.mp4")], check=True)
     package(ep, niche, tl, work, out)

@@ -260,7 +260,9 @@ def _badge(cv, p, t, sc, W, H):
     rrect(cv, x - w / 2, y - h2 - 10, x + w / 2, y + h2, 12, stroke(c, 4))
     opened = p.get("unlock_at") is not None and t >= p["unlock_at"]
     cv.save(); cv.translate(x, y - h2 + 26); cv.scale(0.6, 0.6)
-    if opened: cv.translate(0, -10); cv.rotate(-18)
+    if p.get("unlock_at") is not None and t >= p["unlock_at"]:
+        from .toon2d import ease_out_back
+        k = ease_out_back(clamp((t - p["unlock_at"]) / 0.35), 3.0); cv.translate(0, -10 * k); cv.rotate(-18 * k)
     icon(cv, p.get("icon", "lock"), c); cv.restore()
     for i, s in enumerate(lines):
         draw_text(cv, s, x, y - h2 + 74 + i * lh, f, c)
@@ -422,6 +424,51 @@ def top_captions(cv, lines, t, W, y=300, size=54, max_words=3, backing=False):
             if hl:
                 rrect(cv, x - 8, y - size * 0.95, x + ww + 8, y + size * 0.3, 6, fill(col("#2F4FD8")))
                 rrect(cv, x - 8, y - size * 0.95, x + ww + 8, y + size * 0.3, 6, stroke(col("#FFFFFF"), 2))
-            cv.drawString(w, x, y, f, fill(col("#FFFFFF") if on or hl else col("#B9BEC9")))
+            if on:   # the spoken word pops (quick scale settle) so the eye follows the voice
+                kk = clamp((t - (words[idx]["t0"])) / 0.14); z = 1.0 + 0.14 * math.sin(kk * math.pi)
+                cv.save(); cv.translate(x + ww / 2, y - size * 0.3); cv.scale(z, z); cv.translate(-(x + ww / 2), -(y - size * 0.3))
+                sh = stroke(col("#000000", 110), size * 0.12); sh.setStrokeJoin(skia.Paint.kRound_Join)
+                if not hl: cv.drawString(w, x, y, f, sh)
+                cv.drawString(w, x, y, f, fill(col("#FFFFFF")))
+                cv.restore()
+            else:
+                cv.drawString(w, x, y, f, fill(col("#FFFFFF") if hl else col("#B9BEC9")))
             x += ww + sp
         return
+
+
+# ------------------------------------------------------------- sound cues (quality pass)
+
+EVENT_KIND = {"pill": "pop", "icon": "pop", "stat": "pop_big", "big": "stamp", "chapter": "swish", "meter": "riser",
+              "grid": "pop", "ruler": "swish", "slider": "swish", "stamp": "stamp", "cta": "ding", "question": "word",
+              "xray": "scan", "source": None, "badge": None}
+
+
+def prop_events(props, dur, _depth=0):
+    """[(t, kind, x)] in scene seconds for every prop that enters, so the audio lands on the visual beat."""
+    from .toon2d_workers import worker_events, bone_site_events
+    ev = []
+    for p in props or []:
+        k = p.get("type"); t0 = p.get("t0", 0.0); x = p.get("x", 540)
+        if k == "worker": ev += worker_events(p, dur)
+        elif k == "bone_site": ev += [(t0, "pop", x)] + bone_site_events(p, dur)
+        elif k == "question":
+            n = sum(len(l.split()) for l in (p.get("lines") or [p.get("text", "")]))
+            ev += [(t0 + i * p.get("word_step", 0.12), "word", 540) for i in range(n)]
+        elif k == "badge":
+            if p.get("unlock_at") is not None: ev.append((p["unlock_at"] + 0.05, "unlock", W_DEFAULT - 120))
+        elif k == "meter":
+            r0, r1 = p.get("ramp", [t0 + 0.3, t0 + 1.5]); ev += [(t0, "pop", x), (r0, "riser", x)]
+        elif EVENT_KIND.get(k):
+            ev.append((t0 + (0.0 if k != "stamp" else 0.2), EVENT_KIND[k], x))
+        if k == "xray" and _depth < 2:
+            ev += prop_events(p.get("props"), dur, _depth + 1)
+    # props that share a beat get one cue
+    ev.sort(); out = []
+    for e in ev:
+        if out and e[1] == out[-1][1] and e[0] - out[-1][0] < 0.06: continue
+        out.append(e)
+    return out
+
+
+W_DEFAULT = 1080

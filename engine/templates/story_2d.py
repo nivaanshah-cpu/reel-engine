@@ -18,7 +18,7 @@ Facts: a line, scene or prop can carry "fact": "<id>" (or a list); numbers in li
 A niche can set visuals.scene_defaults (e.g. {bg: stage_dark, captions: top, caption_y: 430}).
 Scene lines may carry pose/expr; characters may carry expr/look (see engine/visuals/toon2d.py).
 """
-import importlib, subprocess
+import importlib, json, subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw
 from .base import W, H, SAFE, clamp, prog, ease_out, back_out, wrap, stroked, paste, shadow_card, Captions
@@ -125,10 +125,15 @@ def scene_renderer(niche):
 def build_background(ep, niche, tl, work):
     r = scene_renderer(niche); assets = niche.dir / "assets"; parts = []
     defaults = niche["visuals"].get("scene_defaults") or {}   # e.g. bg, captions "top", caption_y per page
+    events = []
     for i, (sc, a, b, rel) in enumerate(scene_windows(ep, tl)):
-        sc = {**defaults, **sc}
+        sc = {**defaults, **sc, "_index": i}
         out = work / f"scene_{i}.mp4"
         r.render(sc, rel, b - a, str(out), str(assets), size=(W, H)); parts.append(out)
+        ev = Path(str(out) + ".events.json")   # sound cues from the scene renderer (toon2d), made absolute
+        if ev.exists():
+            events += [{**e, "t": round(e["t"] + a, 3)} for e in json.loads(ev.read_text())]
+    (work / "events.json").write_text(json.dumps(events))
     lst = work / "scenes.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
     bg = work / "background.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:v", "libx264", "-crf", "16",
