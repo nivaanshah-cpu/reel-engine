@@ -17,7 +17,7 @@ A scene lists them in "props":
   {"type": "stamp", "lines": ["CALCIUM + DHOOP", "= TEAM HADDI"], "angle": -6}   tilted lime payoff stamp
   {"type": "cta", "text": "COMMENT KAREIN", "keyword": "WORKER"}       auto-DM comment call to action
   {"type": "question", "lines": ["DAL PAR NIMBU", "KYUN?"], "hi": ["NIMBU"], "y": 520}   big bold question hook
-  {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood|bone", "props": [...]}   x-ray lens with workers inside
+  {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood|bone|milk", "props": [...]}   x-ray lens with workers inside
   {"type": "worker", "role": "calcium", ...} / {"type": "bone_site", ...}   see toon2d_workers.py
 Times are scene-relative. x/y are in the 1080x1920 frame (props are drawn after the camera, so they
 stay put while the camera moves).
@@ -333,7 +333,11 @@ def _question(cv, p, t, sc, W, H):
     """Big bold question hook (science-explainer style): words drop in one by one, key words in yellow,
     then the block holds. "lines": ["DAL PAR NIMBU", "KYUN NICHODTE", "HAIN?"], "hi": ["NIMBU"]."""
     lines = p.get("lines") or [p.get("text", "")]; size = p.get("size", 104)
-    f = font(size, "Poppins-Black.ttf"); lh = size * 1.08; y0 = p.get("y", 520); t0 = p.get("t0", 0)
+    f = font(size, "Poppins-Black.ttf")
+    widest = max(text_w(ln, f) + size * 0.3 for ln in lines)
+    if widest > W - 140:   # auto-fit: keep every line inside the frame with a margin
+        size = size * (W - 140) / widest; f = font(size, "Poppins-Black.ttf")
+    lh = size * 1.08; y0 = p.get("y", 520); t0 = p.get("t0", 0)
     step = p.get("word_step", 0.12); hi = {w.upper().strip("?!.,") for w in p.get("hi", [])}
     k = 0
     for i, ln in enumerate(lines):
@@ -369,6 +373,11 @@ def _xray(cv, p, t, sc, W, H):
         for i in range(9):   # red cells drifting along the vessel
             cx = x - r + ((t * 90 + i * 70) % (2 * r + 80)) - 40; cy = y + ((i * 37) % 120 - 60) * r / 230
             oval(cv, cx, cy, 26 * r / 230, 18 * r / 230, fill(col("#E5484D"))); oval(cv, cx, cy, 11 * r / 230, 7 * r / 230, fill(col("#B3263A")))
+    elif kind == "milk":   # inside a glass of milk: creamy white with rising bubbles
+        cv.drawRect(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), fill(col("#F6F1E7")))
+        for i in range(10):
+            bx = x - r + (i * 53) % (2 * r); by = y + r - ((t * 60 + i * 41) % (2 * r))
+            oval(cv, bx, by, 9 * r / 230, 9 * r / 230, stroke(col("#D9CDB6"), 3))
     elif kind == "bone":
         cv.drawRect(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), fill(col("#0E1A2B")))
         rrect(cv, x - r - 20, y - r * 0.32, x + r + 20, y + r * 0.32, r * 0.2, fill(col("#E9DFC9")))

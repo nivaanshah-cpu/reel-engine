@@ -4,7 +4,7 @@ from engine import HARD_MAX_S, ROOT
 from engine.check import check
 from engine.config import Niche
 
-EP = ROOT / "niches/kids-body-club/episodes/2026-12-21-calcium-builder-vitamin-d-delivery.json"
+EP = ROOT / "niches/kids-body-club/episodes/2026-12-22-calcium-builder-vitamin-d-delivery.json"
 
 
 def _ep():

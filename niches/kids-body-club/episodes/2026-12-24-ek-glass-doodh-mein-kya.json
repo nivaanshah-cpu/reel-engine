@@ -1,0 +1,481 @@
+{
+ "id": "2026-12-24-ek-glass-doodh-mein-kya",
+ "niche": "kids-body-club",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "milk-team",
+ "features": {
+  "topic_cluster": "milk",
+  "hook_style": "question",
+  "angle": "explainer",
+  "visual": "toon2d_workers_xray"
+ },
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "stage_dark",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.9
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "EK GLASS DOODH",
+      "MEIN KYA-KYA",
+      "HAI?"
+     ],
+     "hi": [
+      "DOODH"
+     ],
+     "y": 560,
+     "t0": 0.05,
+     "word_step": 0.1
+    },
+    {
+     "type": "xray",
+     "x": 540,
+     "y": 1170,
+     "r": 210,
+     "inside": "milk",
+     "label": "X-RAY: 1 GLASS DOODH",
+     "t0": 2.2,
+     "props": [
+      {
+       "type": "worker",
+       "role": "calcium",
+       "y": 1265,
+       "scale": 0.62,
+       "walk": [
+        [
+         380,
+         560
+        ],
+        [
+         2.4,
+         4.0
+        ]
+       ],
+       "label": ""
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "एक गिलास दूध में क्या क्या है?",
+     "caption": "Ek glass doodh mein kya kya hai?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "चलो, अंदर झाँकते हैं।",
+     "caption": "Chalo, andar jhaankte hain.",
+     "highlight": [],
+     "no_caption": true
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "CALCIUM"
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "y": 1370,
+     "scale": 1.15,
+     "walk": [
+      [
+       -160,
+       300
+      ],
+      [
+       0.2,
+       1.6
+      ]
+     ],
+     "action": "carry"
+    },
+    {
+     "type": "icon",
+     "icon": "bone",
+     "label": "HADDI",
+     "x": 780,
+     "y": 900,
+     "ring": "#F6EBD3",
+     "icon_color": "#F6EBD3",
+     "r": 62,
+     "t0": 1.0
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS · Calcium fact sheet",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पहला वर्कर, कैल्शियम, हड्डियों का बिल्डर। दूध इसका बढ़िया सोर्स है।",
+     "caption": "Pehla worker Calcium, haddiyon ka builder. Doodh iska badhiya source hai.",
+     "highlight": [
+      "Calcium,",
+      "source"
+     ],
+     "fact": "ca-dairy"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "PROTEIN"
+    },
+    {
+     "type": "worker",
+     "role": "protein",
+     "y": 1370,
+     "scale": 1.15,
+     "walk": [
+      [
+       -160,
+       300
+      ],
+      [
+       0.2,
+       1.6
+      ]
+     ],
+     "action": "carry"
+    },
+    {
+     "type": "icon",
+     "icon": "heart",
+     "label": "NAYE CELLS",
+     "x": 780,
+     "y": 900,
+     "ring": "#C8643B",
+     "icon_color": "#FF9E7A",
+     "r": 62,
+     "t0": 1.4
+    },
+    {
+     "type": "source",
+     "text": "MedlinePlus (NIH) · Protein",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दूसरा, प्रोटीन। बॉडी इससे नए सेल बनाती है, और पुराने रिपेयर करती है।",
+     "caption": "Doosra, Protein. Body isse naye cell banati hai, aur purane repair karti hai.",
+     "highlight": [
+      "Protein.",
+      "repair"
+     ],
+     "fact": [
+      "protein-cells",
+      "protein-milk-eggs"
+     ]
+    }
+   ],
+   "bg": "stage_blue"
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 3,
+     "text": "B12 + B2"
+    },
+    {
+     "type": "worker",
+     "role": "b12",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 280,
+     "action": "wave"
+    },
+    {
+     "type": "worker",
+     "role": "vitamin_d",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 800,
+     "symbol": "B2",
+     "label": "RIBOFLAVIN",
+     "body": "#F2C94C",
+     "hat": "none",
+     "item": "none",
+     "action": "idle"
+    },
+    {
+     "type": "icon",
+     "icon": "drop",
+     "label": "KHOON + NASEIN",
+     "x": 280,
+     "y": 860,
+     "ring": "#B05CE0",
+     "icon_color": "#D9A6F5",
+     "r": 58,
+     "t0": 0.5
+    },
+    {
+     "type": "icon",
+     "icon": "sun",
+     "label": "ENERGY",
+     "x": 800,
+     "y": 860,
+     "ring": "#F2C94C",
+     "icon_color": "#F2C94C",
+     "r": 58,
+     "t0": 2.6
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS · B12 & Riboflavin fact sheets",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "और दो छोटे वर्कर: बी ट्वेल्व, खून और नसों के लिए। और बी टू, खाने से एनर्जी बनाने के लिए।",
+     "caption": "Aur do chhote worker: B12, khoon aur nason ke liye. Aur B2, khane se energy banane ke liye.",
+     "highlight": [
+      "B12,",
+      "B2,",
+      "energy"
+     ],
+     "fact": [
+      "b12-role",
+      "b12-dairy",
+      "ribo-milk",
+      "ribo-energy"
+     ]
+    }
+   ],
+   "bg": "stage_blue"
+  },
+  {
+   "bg": "sky_bright",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": "center",
+     "expr": "happy",
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "x": 200,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85,
+     "item": "none",
+     "phase": 1.1
+    },
+    {
+     "type": "worker",
+     "role": "protein",
+     "x": 870,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85,
+     "item": "none"
+    },
+    {
+     "type": "pill",
+     "text": "1  1 GLASS = 4 WORKERS",
+     "y": 600,
+     "color": "#2F4FD8",
+     "t0": 0.8,
+     "fact": "ca-dairy"
+    },
+    {
+     "type": "pill",
+     "text": "2  DOODH NAHI? DAHI, PANEER",
+     "y": 690,
+     "color": "#1F8A5B",
+     "t0": 2.6,
+     "fact": "protein-dairy"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "DOODH =",
+      "TEAM BODY"
+     ],
+     "y": 860,
+     "angle": -6,
+     "t0": 4.4
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "WORKER",
+     "y": 1610,
+     "t0": 5.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो दो चीज़ें: एक गिलास दूध, यानी चार वर्कर्स। और दूध पसंद नहीं, तो दही और पनीर से भी कैल्शियम और प्रोटीन मिलता है।",
+     "caption": "To do cheezein: ek glass doodh, yaani chaar workers. Aur doodh pasand nahi, to dahi aur paneer se bhi calcium aur protein milta hai.",
+     "highlight": [
+      "chaar",
+      "dahi",
+      "paneer"
+     ],
+     "fact": [
+      "ca-dairy",
+      "protein-dairy"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें वर्कर, सारे वर्कर्स का चार्ट मिलेगा।",
+     "caption": "Comment karein WORKER, saare workers ka chart milega.",
+     "highlight": [
+      "WORKER,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Milk, curd (yogurt) and paneer (cheese) are rich calcium sources.",
+   "source": "NIH ODS, Calcium Fact Sheet",
+   "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+   "quote": "Milk, yogurt, and cheese are rich natural sources of calcium",
+   "id": "ca-dairy"
+  },
+  {
+   "claim": "Protein helps the body repair cells and make new ones.",
+   "source": "MedlinePlus (NIH), Protein in diet",
+   "url": "https://medlineplus.gov/ency/article/002467.htm",
+   "quote": "You need protein in your diet to help your body repair cells and make new ones.",
+   "id": "protein-cells"
+  },
+  {
+   "claim": "Milk and eggs provide protein (amino acids).",
+   "source": "MedlinePlus (NIH), Protein in diet",
+   "url": "https://medlineplus.gov/ency/article/002467.htm",
+   "quote": "Amino acids are found in animal sources such as meats, milk, fish, and eggs.",
+   "id": "protein-milk-eggs"
+  },
+  {
+   "claim": "B12 is needed for the nervous system and for healthy red blood cells.",
+   "source": "NIH ODS, Vitamin B12 Fact Sheet",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+   "quote": "required for the development, myelination, and function of the central nervous system; healthy red blood cell formation",
+   "id": "b12-role"
+  },
+  {
+   "claim": "B12 is found in animal foods including dairy.",
+   "source": "NIH ODS, Vitamin B12 Fact Sheet",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+   "quote": "Vitamin B12 is present in foods of animal origin, including fish, meat, poultry, eggs, and dairy products.",
+   "id": "b12-dairy"
+  },
+  {
+   "claim": "Milk is rich in riboflavin (vitamin B2).",
+   "source": "NIH ODS, Riboflavin Fact Sheet",
+   "url": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/",
+   "quote": "Foods that are particularly rich in riboflavin include eggs, organ meats (kidneys and liver), lean meats, and milk",
+   "id": "ribo-milk"
+  },
+  {
+   "claim": "Riboflavin's coenzymes play major roles in energy production.",
+   "source": "NIH ODS, Riboflavin Fact Sheet",
+   "url": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/",
+   "quote": "These coenzymes play major roles in energy production; cellular function, growth, and development;",
+   "id": "ribo-energy"
+  },
+  {
+   "claim": "Dairy (dahi, paneer) is a good protein source.",
+   "source": "MedlinePlus (NIH), Protein in diet",
+   "url": "https://medlineplus.gov/ency/article/002467.htm",
+   "quote": "Low fat dairy is also a good source of protein.",
+   "id": "protein-dairy"
+  }
+ ],
+ "caption": {
+  "text": "Ek glass doodh mein kya-kya hai? 🥛\n\nA team of four workers: Calcium (the bone builder), Protein (makes new cells and repairs old ones), Vitamin B12 (blood and nerves) and Riboflavin/B2 (helps turn food into energy). Not a milk fan? Dahi and paneer also give calcium and protein.\n\nAaj ki 2 cheezein:\n1. 1 glass doodh = 4 workers\n2. Doodh nahi? Dahi, paneer\n\nComment WORKER and we'll DM you the full 'workers inside the body' chart. 👇\n\nSources: NIH ODS fact sheets (Calcium, B12, Riboflavin); MedlinePlus (Protein).\n\n[milk nutrition for kids, calcium protein milk, b12 vegetarian kids, kids nutrition india, science for kids]",
+  "hashtags": [
+   "#kidsnutrition",
+   "#parentingindia",
+   "#hindiparenting",
+   "#kidsbodyclub",
+   "#milk"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

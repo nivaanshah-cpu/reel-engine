@@ -37,6 +37,9 @@ def brief(niche, today=None):
         return base + ready + (0.5 if t["cluster"] in trend_topics or t["id"] in trend_topics else 0)
 
     cands = sorted([t for t in niche.topics if t["id"] not in used], key=topic_score, reverse=True)[:5]
+    arc_pick = arc_topic(niche, today + dt.timedelta(days=1), used)   # writer writes tomorrow's episode
+    if arc_pick:
+        cands = [arc_pick] + [t for t in cands if t["id"] != arc_pick["id"]][:4]
     hs = lrn.get("features", {}).get("hook_style", {})
     tried = {k for k in hs}
     hook_pick = (rnd.choice([k for k in HOOK_STYLES if k not in tried] or list(HOOK_STYLES)) if explore
@@ -55,6 +58,7 @@ def brief(niche, today=None):
         "scout_skipped_teen": sum(1 for i in items if i.get("audience_signal") in ("teens", "kids")),
         "learnings": lrn.get("summary", "no posts measured yet"),
         "topic_candidates": cands,
+        "arc_pick": arc_pick and arc_pick["id"],
         "hook_style": {"pick": hook_pick, "why": HOOK_STYLES.get(hook_pick, "")},
         "recent_hooks": [e.get("hook", {}).get("voice", "") for e in recent_eps],
         "templates": niche["templates"],
@@ -68,6 +72,8 @@ def brief(niche, today=None):
     if not b["scout_top"]: lines.append("- (none)")
     lines += ["", "## What our own posts say", b["learnings"] if isinstance(b["learnings"], str) else json.dumps(b["learnings"], ensure_ascii=False),
               "", "## Topic candidates (pick one; or a fresher topic the scout surfaced)"]
+    if arc_pick:
+        lines.append(f"- ARC ({niche['arc']['name']}): write {arc_pick['id']} for {b['next_episode_id'][:10]} unless a scout outlier is clearly better")
     for t in cands: lines.append(f"- {t['id']} [{t['cluster']}]: {t['idea']}")
     lines += ["", f"## Template today: {tpl_pick} (page formats: {', '.join(tpls)}). Copy the newest episode of that template as the shape.",
               "", f"## Hook style today: {hook_pick} — {b['hook_style']['why']}",
@@ -75,6 +81,17 @@ def brief(niche, today=None):
               "", "## Don't repeat these openings"] + [f"- {h}" for h in b["recent_hooks"] if h]
     b["text"] = "\n".join(lines)
     return b
+
+
+def arc_topic(niche, day, used=()):
+    """Default content arc from niche.yaml arc: {start, days: [topic ids]} (one per day from start).
+    Returns that day's topic if it exists in the bank and has no episode yet."""
+    arc = niche.get("arc") or {}
+    if not arc.get("days") or not arc.get("start"): return None
+    i = (day - dt.date.fromisoformat(arc["start"])).days
+    if not 0 <= i < len(arc["days"]): return None
+    t = next((t for t in niche.topics if t["id"] == arc["days"][i]), None)
+    return t if t and t["id"] not in used else None
 
 
 def status(niche):

@@ -1,0 +1,432 @@
+{
+ "id": "2026-12-25-kya-bachchon-ko-protein-nahi-chahiye",
+ "niche": "kids-body-club",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "protein-myth",
+ "features": {
+  "topic_cluster": "protein",
+  "hook_style": "myth_check",
+  "angle": "explainer",
+  "visual": "toon2d_workers_xray"
+ },
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "stage_dark",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.9
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "KYA BACHCHON KO",
+      "PROTEIN NAHI",
+      "CHAHIYE?"
+     ],
+     "hi": [
+      "PROTEIN"
+     ],
+     "y": 560,
+     "t0": 0.05,
+     "word_step": 0.1
+    },
+    {
+     "type": "xray",
+     "x": 540,
+     "y": 1170,
+     "r": 210,
+     "inside": "blood",
+     "label": "X-RAY: PROTEIN",
+     "t0": 2.2,
+     "props": [
+      {
+       "type": "worker",
+       "role": "protein",
+       "y": 1265,
+       "scale": 0.62,
+       "walk": [
+        [
+         380,
+         560
+        ],
+        [
+         2.4,
+         4.0
+        ]
+       ],
+       "label": ""
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "क्या बच्चों को प्रोटीन नहीं चाहिए?",
+     "caption": "Kya bachchon ko protein nahi chahiye?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "बहुत लोग सोचते हैं, प्रोटीन बस बड़ों के लिए है।",
+     "caption": "Bahut log sochte hain, protein bas badon ke liye hai.",
+     "highlight": [],
+     "no_caption": true
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "MYTH BUST"
+    },
+    {
+     "type": "worker",
+     "role": "protein",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 300,
+     "action": "wave"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "MYTH"
+     ],
+     "x": 780,
+     "y": 900,
+     "color": "#E5484D",
+     "ink": "#FFFFFF",
+     "angle": 8,
+     "t0": 0.3
+    },
+    {
+     "type": "source",
+     "text": "MedlinePlus (NIH) · Protein",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पर सच उल्टा है। बढ़ते बच्चों के लिए प्रोटीन खास ज़रूरी है।",
+     "caption": "Par sach ulta hai. Badhte bachchon ke liye protein khaas zaroori hai.",
+     "highlight": [
+      "ulta",
+      "zaroori"
+     ],
+     "fact": "protein-growth"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "KAAM KYA?"
+    },
+    {
+     "type": "worker",
+     "role": "protein",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 300,
+     "action": "hammer"
+    },
+    {
+     "type": "icon",
+     "icon": "heart",
+     "label": "NAYE CELLS",
+     "x": 760,
+     "y": 860,
+     "ring": "#C8643B",
+     "icon_color": "#FF9E7A",
+     "r": 60,
+     "t0": 0.5
+    },
+    {
+     "type": "icon",
+     "icon": "bone",
+     "label": "REPAIR",
+     "x": 760,
+     "y": 1160,
+     "ring": "#C6F432",
+     "icon_color": "#C6F432",
+     "r": 60,
+     "t0": 2.2
+    },
+    {
+     "type": "source",
+     "text": "MedlinePlus (NIH) · Protein",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "प्रोटीन से बॉडी नए सेल बनाती है, और पुराने रिपेयर करती है।",
+     "caption": "Protein se body naye cell banati hai, aur purane repair karti hai.",
+     "highlight": [
+      "naye",
+      "repair"
+     ],
+     "fact": "protein-cells"
+    }
+   ],
+   "bg": "stage_blue"
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 3,
+     "text": "GHAR KA PROTEIN"
+    },
+    {
+     "type": "worker",
+     "role": "protein",
+     "y": 1370,
+     "scale": 1.0,
+     "x": 230
+    },
+    {
+     "type": "pill",
+     "text": "DAL · RAJMA · CHANA",
+     "y": 820,
+     "color": "#C8643B",
+     "t0": 0.6
+    },
+    {
+     "type": "pill",
+     "text": "DOODH · DAHI · PANEER",
+     "y": 920,
+     "color": "#2F4FD8",
+     "t0": 2.0
+    },
+    {
+     "type": "pill",
+     "text": "ANDA",
+     "y": 1020,
+     "color": "#1F8A5B",
+     "t0": 3.2
+    },
+    {
+     "type": "source",
+     "text": "MedlinePlus (NIH) · Protein",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "और ये घर के खाने में ही है: दाल, राजमा, चना, दूध, दही, पनीर, और अंडा।",
+     "caption": "Aur ye ghar ke khane mein hi hai: dal, rajma, chana, doodh, dahi, paneer, aur anda.",
+     "highlight": [
+      "dal,",
+      "paneer,",
+      "anda."
+     ],
+     "fact": [
+      "protein-legumes",
+      "protein-dairy",
+      "protein-milk-eggs"
+     ]
+    }
+   ],
+   "bg": "stage_blue"
+  },
+  {
+   "bg": "sky_bright",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": "center",
+     "expr": "happy",
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "worker",
+     "role": "protein",
+     "x": 200,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85,
+     "item": "none",
+     "phase": 1.1
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "x": 870,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85,
+     "item": "none"
+    },
+    {
+     "type": "pill",
+     "text": "1  HAR KHANE MEIN 1 PROTEIN",
+     "y": 600,
+     "color": "#2F4FD8",
+     "t0": 0.8
+    },
+    {
+     "type": "pill",
+     "text": "2  NAASHTE MEIN BHI",
+     "y": 690,
+     "color": "#1F8A5B",
+     "t0": 2.6
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "PROTEIN =",
+      "BACHCHON KA BHI"
+     ],
+     "y": 860,
+     "angle": -6,
+     "t0": 4.4
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "WORKER",
+     "y": 1610,
+     "t0": 5.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो दो चीज़ें: हर खाने में एक प्रोटीन वाली चीज़। और नाश्ते में भी, जैसे दूध, दही या अंडा।",
+     "caption": "To do cheezein: har khane mein ek protein wali cheez. Aur naashte mein bhi, jaise doodh, dahi ya anda.",
+     "highlight": [
+      "protein",
+      "naashte"
+     ],
+     "fact": [
+      "protein-dairy",
+      "protein-milk-eggs"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें वर्कर, सारे वर्कर्स का चार्ट मिलेगा।",
+     "caption": "Comment karein WORKER, saare workers ka chart milega.",
+     "highlight": [
+      "WORKER,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Protein is important for growth and development in children and teens.",
+   "source": "MedlinePlus (NIH), Protein in diet",
+   "url": "https://medlineplus.gov/ency/article/002467.htm",
+   "quote": "Protein is also important for growth and development in children, teens, and pregnant women.",
+   "id": "protein-growth"
+  },
+  {
+   "claim": "Protein helps the body repair cells and make new ones.",
+   "source": "MedlinePlus (NIH), Protein in diet",
+   "url": "https://medlineplus.gov/ency/article/002467.htm",
+   "quote": "You need protein in your diet to help your body repair cells and make new ones.",
+   "id": "protein-cells"
+  },
+  {
+   "claim": "Beans and legumes (dal, rajma, chana) provide protein.",
+   "source": "MedlinePlus (NIH), Protein in diet",
+   "url": "https://medlineplus.gov/ency/article/002467.htm",
+   "quote": "They are also found in plant sources such as soy, beans, legumes, nut butters, and some grains",
+   "id": "protein-legumes"
+  },
+  {
+   "claim": "Dairy (dahi, paneer) is a good protein source.",
+   "source": "MedlinePlus (NIH), Protein in diet",
+   "url": "https://medlineplus.gov/ency/article/002467.htm",
+   "quote": "Low fat dairy is also a good source of protein.",
+   "id": "protein-dairy"
+  },
+  {
+   "claim": "Milk and eggs provide protein (amino acids).",
+   "source": "MedlinePlus (NIH), Protein in diet",
+   "url": "https://medlineplus.gov/ency/article/002467.htm",
+   "quote": "Amino acids are found in animal sources such as meats, milk, fish, and eggs.",
+   "id": "protein-milk-eggs"
+  }
+ ],
+ "caption": {
+  "text": "Kya bachchon ko protein nahi chahiye? 🤔\n\nMyth! Protein is especially important for growth and development in children and teens. The body uses it to make new cells and repair old ones. And it's already in the Indian thaali: dal, rajma, chana, doodh, dahi, paneer and anda.\n\nAaj ki 2 cheezein:\n1. Har khane mein 1 protein wali cheez\n2. Naashte mein bhi: doodh, dahi ya anda\n\nComment WORKER and we'll DM you the full 'workers inside the body' chart. 👇\n\nSource: MedlinePlus (US National Library of Medicine), Protein in diet.\n\n[protein for kids, vegetarian protein kids india, kids nutrition, protein foods indian, healthy breakfast kids, science for kids]",
+  "hashtags": [
+   "#kidsnutrition",
+   "#parentingindia",
+   "#hindiparenting",
+   "#kidsbodyclub",
+   "#proteinforkids"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

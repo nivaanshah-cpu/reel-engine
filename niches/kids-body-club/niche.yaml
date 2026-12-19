@@ -17,6 +17,14 @@ promise: "Body ke andar kaun kya kaam karta hai, 40 second se kam mein. Har fact
 post_time_ist: "19:30"
 max_duration_s: 38               # hard cap for every page is under 40 s (engine HARD_MAX_S)
 templates: [story_2d]
+# Not a Kazoom page (Nivaan, 2026-12-19): Kazoom's claim rules don't apply, Kazoom is never mentioned (rules.yaml),
+# and growth topics are fine as long as every claim is true and sourced (no "makes kids taller", no invented effect sizes).
+brand_link: null
+# Default content arc: the planner puts the day's arc topic first until it has an episode. Mon = start date.
+arc:
+  name: week-1
+  start: "2026-12-21"
+  days: [vitamin-c-iron-helper, calcium-builder-vitd-delivery, night-shift-sleep, milk-team, protein-myth, evening-milk-routine, bone-bank]
 voice:
   provider: kokoro
   kokoro: {voice: hf_beta, speed: 1.0, lang: hi}

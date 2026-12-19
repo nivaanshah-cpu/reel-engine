@@ -5,8 +5,9 @@
 # Opening (from 2026-12-19): a big bold Hindi QUESTION as the hook + an x-ray circle showing the workers inside;
 # write every topic's hook as a question the parent/kid already wonders about.
 # Each topic names its workers (roles in engine/visuals/toon2d_workers.py) and the "2 cheezein" payoff.
-# Rules: food, play and sleep only (no supplements, no diagnosis). Never height/lambai/weight/looks.
-# Kazoom never appears in these episodes; night-shift/sleep topics are NEVER linked to Kazoom.
+# Rules: food, play and sleep only (no supplements, no diagnosis). Kid + parent framing; no weight/looks.
+# Week-1 arc (niche.yaml arc): Mon nimbu, Tue calcium, Wed night shift, Thu milk team, Fri protein myth, Sat evening milk, Sun bone bank.
+# Not a Kazoom page (2026-12-19): Kazoom never appears; growth topics OK if true + sourced (no 'makes taller', no effect sizes).
 topics:
   - id: calcium-builder-vitd-delivery
     cluster: bones
@@ -17,7 +18,7 @@ topics:
       - {source: "NIH Office of Dietary Supplements, Calcium fact sheet for health professionals", url: "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/", quote: "Almost all (98%) calcium in the body is stored in the bones"}
       - {source: "NIH ODS, Vitamin D fact sheet", url: "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/", quote: "Vitamin D promotes calcium absorption in the gut"}
       - {source: "NIH ODS, Calcium fact sheet", url: "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/", quote: "Milk, yogurt, and cheese are rich natural sources of calcium"}
-    sample: niches/kids-body-club/episodes/2026-12-21-calcium-builder-vitamin-d-delivery.json
+    sample: niches/kids-body-club/episodes/2026-12-22-calcium-builder-vitamin-d-delivery.json
 
   - id: bone-remodeling
     cluster: bones
@@ -60,18 +61,21 @@ topics:
       - {source: "NIH ODS, Iron fact sheet", url: "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/", quote: "Dietary sources of nonheme iron include nuts, beans, vegetables, and fortified grain products."}
       - {source: "NIH ODS, Vitamin C fact sheet", url: "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/", quote: "Citrus fruits, tomatoes and tomato juice, and potatoes are major contributors of vitamin C to the American diet"}
     hook: "DAL PAR NIMBU KYUN NICHODTE HAIN?"
-    sample: niches/kids-body-club/episodes/2026-12-22-dal-par-nimbu-kyun.json
+    sample: niches/kids-body-club/episodes/2026-12-21-dal-par-nimbu-kyun.json
 
   - id: night-shift-sleep
     cluster: sleep
     status: ready
     workers: [night]
-    idea: "Raat ki shift: jab bachcha sota hai, body ki night team kaam pe aati hai: din ki baatein memory mein save, dimaag ki safai, beemari se ladne wale hormones. Payoff: sone ka fixed time + 1 ghanta pehle screen band."
+    idea: "BACHCHE RAAT KO LAMBI NEEND KYUN LETE HAIN? Night shift: deep sleep = most growth hormone; memory save + dimaag ki safai; 6-12 saal 9-12 ghante. Payoff: sone ka fixed time + 1 ghanta pehle screen band."
+    sample: niches/kids-body-club/episodes/2026-12-23-raat-ko-lambi-neend-kyun.json
     sources:
       - {source: "NICHD (NIH), About Sleep", url: "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo", quote: "Sleep may also help your body clear toxins from your brain that build up while you were awake."}
       - {source: "NICHD (NIH), About Sleep", url: "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo", quote: "other stages help you learn information and form memories"}
       - {source: "IAP Guidelines on Screen Time and Digital Wellness 2022", url: "https://www.indianpediatrics.net/mar2022/235.pdf", quote: "Screens should be switched off 1 hour before bedtime"}
-    note: "HARD RULE: never connect to Kazoom, never 'grow while sleeping', no height. Keep it memory + cleaning + illness-fighting."
+      - {source: "Zaffanello M et al., Front Endocrinol 2024;14:1332114", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10847528/", quote: "During deep sleep, the body produces and releases the most GH."}
+      - {source: "NICHD (NIH), About Sleep", url: "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo", quote: "Growth hormone, for example, is produced during sleep, and it is essential for growth and development."}
+    note: "Page is not Kazoom-linked (2026-12-19), so growth hormone is fine; no 'makes taller', no effect sizes."
 
   - id: sleep-hours-night-shift
     cluster: sleep
@@ -112,14 +116,17 @@ topics:
     url: https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/
     note: "Page says zinc helps support immune function and wound healing; copy the exact sentence first."
 
-  - id: protein-bricks
-    cluster: muscles
-    status: source_needed
+  - id: protein-myth
+    cluster: protein
+    status: ready
     workers: [protein]
-    idea: "Protein = bricks: muscles, khoon, enzymes sab isi se. Roz kitna? 7-9 saal ~23 g (ICMR-NIN 2020). Ghar ke khane mein kahan se: dal, dahi, paneer, anda, chana."
-    source: "ICMR-NIN Nutrient Requirements for Indians 2020 (number already verified in umar-ke-hisaab/topics.yaml protein-by-age); need a source for 'protein builds muscle/enzymes'"
-    url: https://www.nin.res.in/rdabook/brief_note.pdf
-    note: "Never mention Kazoom's 8 g even though it's the product's hero claim."
+    idea: "KYA BACHCHON KO PROTEIN NAHI CHAHIYE? Myth bust (kid-focused, never gym): protein matters for kids' growth; makes new cells + repairs; already in dal, rajma, chana, doodh, dahi, paneer, anda."
+    sources:
+      - {source: "MedlinePlus (NIH), Protein in diet", url: "https://medlineplus.gov/ency/article/002467.htm", quote: "Protein is also important for growth and development in children, teens, and pregnant women."}
+      - {source: "MedlinePlus (NIH), Protein in diet", url: "https://medlineplus.gov/ency/article/002467.htm", quote: "You need protein in your diet to help your body repair cells and make new ones."}
+      - {source: "MedlinePlus (NIH), Protein in diet", url: "https://medlineplus.gov/ency/article/002467.htm", quote: "They are also found in plant sources such as soy, beans, legumes, nut butters, and some grains"}
+    sample: niches/kids-body-club/episodes/2026-12-25-kya-bachchon-ko-protein-nahi-chahiye.json
+    note: "Grams per day (ICMR-NIN 2020) would need nin.res.in, which this cloud environment can't open; no numbers until checked."
 
   - id: fibre-cleaning-team
     cluster: gut
@@ -145,3 +152,35 @@ topics:
     source: "ICMR-NIN Indian Food Composition Tables 2017 (find the ragi/til/palak calcium rows)"
     url: https://www.nin.res.in/
     note: "NIH ODS confirms kale/broccoli as nondairy sources, but Indian foods need IFCT numbers."
+
+  - id: milk-team
+    cluster: milk
+    status: ready
+    workers: [calcium, protein, b12]
+    idea: "EK GLASS DOODH MEIN KYA-KYA HAI? Calcium (builder), Protein (new cells), B12 (khoon + nasein), B2/riboflavin (energy). Doodh nahi? Dahi, paneer."
+    sources:
+      - {source: "NIH ODS, Calcium fact sheet", url: "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/", quote: "Milk, yogurt, and cheese are rich natural sources of calcium"}
+      - {source: "NIH ODS, Vitamin B12 fact sheet", url: "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/", quote: "Vitamin B12 is present in foods of animal origin, including fish, meat, poultry, eggs, and dairy products."}
+      - {source: "NIH ODS, Riboflavin fact sheet", url: "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/", quote: "Foods that are particularly rich in riboflavin include eggs, organ meats (kidneys and liver), lean meats, and milk"}
+    sample: niches/kids-body-club/episodes/2026-12-24-ek-glass-doodh-mein-kya.json
+    note: "Asked for ICMR-NIN (IFCT 2017) per-glass numbers; nin.res.in is blocked here, so this version names the team without amounts."
+
+  - id: evening-milk-routine
+    cluster: milk
+    status: ready
+    workers: [night, calcium, protein]
+    idea: "RAAT KA DOODH = NIGHT SHIFT KA TIFFIN? Honest: night = growth/repair hormones, but no strong science that evening milk beats morning; what matters is daily. Payoff: khana + doodh at a fixed time, then 9-12 h sleep."
+    sources:
+      - {source: "NICHD (NIH), About Sleep", url: "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo", quote: "the body produces hormones that help the body grow and, throughout life, build muscle, fight illnesses"}
+    sample: niches/kids-body-club/episodes/2026-12-26-raat-ka-doodh-night-shift-tiffin.json
+    note: "Never claim evening milk works better; it's a routine tip."
+
+  - id: bone-bank
+    cluster: bones
+    status: ready
+    workers: [calcium, vitamin_d]
+    idea: "HADDIYAN KAB TAK BANTI HAIN? Childhood = best time; most bone built by 18 (girls) / 20 (boys); then remodelling. Payoff: roz calcium + roz daudna-koodna."
+    sources:
+      - {source: "NIH News in Health, Keeping Bones Strong and Healthy (Feb 2010)", url: "https://newsinhealth.nih.gov/2010/02/keeping-bones-strong-healthy", quote: "Most bone is built by age 18 in girls and 20 in boys."}
+      - {source: "NIH News in Health (Feb 2010)", url: "https://newsinhealth.nih.gov/2010/02/keeping-bones-strong-healthy", quote: "The more work bones do, the stronger they get."}
+    sample: niches/kids-body-club/episodes/2026-12-27-haddiyan-kab-tak-banti-hain.json

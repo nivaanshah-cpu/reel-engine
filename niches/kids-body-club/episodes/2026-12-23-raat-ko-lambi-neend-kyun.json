@@ -1,0 +1,446 @@
+{
+ "id": "2026-12-23-raat-ko-lambi-neend-kyun",
+ "niche": "kids-body-club",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "night-shift-sleep",
+ "features": {
+  "topic_cluster": "sleep",
+  "hook_style": "question",
+  "angle": "explainer",
+  "visual": "toon2d_workers_xray"
+ },
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "stage_dark",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.9
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "BACHCHE RAAT KO",
+      "LAMBI NEEND",
+      "KYUN LETE HAIN?"
+     ],
+     "hi": [
+      "LAMBI",
+      "NEEND"
+     ],
+     "y": 560,
+     "t0": 0.05,
+     "word_step": 0.1
+    },
+    {
+     "type": "xray",
+     "x": 540,
+     "y": 1170,
+     "r": 210,
+     "inside": "bone",
+     "label": "X-RAY: NIGHT SHIFT",
+     "t0": 2.2,
+     "props": [
+      {
+       "type": "worker",
+       "role": "night",
+       "y": 1265,
+       "scale": 0.62,
+       "walk": [
+        [
+         380,
+         560
+        ],
+        [
+         2.4,
+         4.0
+        ]
+       ],
+       "label": ""
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "बच्चे रात को लंबी नींद क्यों लेते हैं?",
+     "caption": "Bachche raat ko lambi neend kyun lete hain?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "क्योंकि रात को, बॉडी की नाइट शिफ़्ट चलती है।",
+     "caption": "Kyunki raat ko body ki night shift chalti hai.",
+     "highlight": [],
+     "no_caption": true
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "GROWTH HORMONE"
+    },
+    {
+     "type": "worker",
+     "role": "night",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 300,
+     "action": "carry"
+    },
+    {
+     "type": "meter",
+     "label": "GROWTH HORMONE",
+     "x": 790,
+     "y": 1100,
+     "w": 250,
+     "h": 320,
+     "v0": 0.15,
+     "v1": 0.9,
+     "ramp": [
+      1.0,
+      3.8
+     ],
+     "show_pct": false
+    },
+    {
+     "type": "icon",
+     "icon": "moon",
+     "label": "GEHRI NEEND",
+     "x": 300,
+     "y": 860,
+     "ring": "#9B8CFF",
+     "r": 60,
+     "t0": 0.4
+    },
+    {
+     "type": "source",
+     "text": "NIH NICHD · Front Endocrinol 2024",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "गहरी नींद में, बॉडी सबसे ज़्यादा ग्रोथ हॉर्मोन छोड़ती है। ये बढ़ने के लिए ज़रूरी है।",
+     "caption": "Gehri neend mein body sabse zyada growth hormone chhodti hai. Ye badhne ke liye zaroori hai.",
+     "highlight": [
+      "growth",
+      "hormone"
+     ],
+     "fact": [
+      "gh-deep",
+      "gh-growth"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "MEMORY + SAFAI"
+    },
+    {
+     "type": "worker",
+     "role": "night",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 300,
+     "action": "hammer"
+    },
+    {
+     "type": "icon",
+     "icon": "book",
+     "label": "MEMORY SAVE",
+     "x": 300,
+     "y": 860,
+     "ring": "#5B8CFF",
+     "r": 60,
+     "t0": 0.4
+    },
+    {
+     "type": "icon",
+     "icon": "drop",
+     "label": "DIMAAG KI SAFAI",
+     "x": 780,
+     "y": 860,
+     "ring": "#5CF2C8",
+     "icon_color": "#5CF2C8",
+     "r": 60,
+     "t0": 2.2
+    },
+    {
+     "type": "source",
+     "text": "NIH NICHD · About Sleep",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "इसी शिफ़्ट में दिन की पढ़ाई मेमोरी में सेव होती है, और दिमाग की सफ़ाई में मदद मिलती है।",
+     "caption": "Isi shift mein din ki padhai memory mein save hoti hai, aur dimaag ki safai mein madad milti hai.",
+     "highlight": [
+      "memory",
+      "safai"
+     ],
+     "fact": [
+      "sleep-memory",
+      "sleep-toxins"
+     ]
+    }
+   ],
+   "bg": "stage_blue"
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 3,
+     "text": "KITNE GHANTE?"
+    },
+    {
+     "type": "worker",
+     "role": "night",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 280
+    },
+    {
+     "type": "big",
+     "text": "9-12 GHANTE",
+     "y": 1000,
+     "size": 120,
+     "t0": 1.2,
+     "fact": "aasm"
+    },
+    {
+     "type": "pill",
+     "text": "6-12 SAAL",
+     "y": 780,
+     "color": "#1F8A5B",
+     "t0": 0.4
+    },
+    {
+     "type": "source",
+     "text": "AASM · 2016",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "छह से बारह साल के बच्चों को, रोज़ नौ से बारह घंटे की नींद चाहिए।",
+     "caption": "6 se 12 saal ke bachchon ko roz 9 se 12 ghante neend chahiye.",
+     "highlight": [
+      "9",
+      "12",
+      "ghante"
+     ],
+     "fact": "aasm"
+    }
+   ],
+   "bg": "stage_blue"
+  },
+  {
+   "bg": "sky_bright",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": "center",
+     "expr": "happy",
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "worker",
+     "role": "night",
+     "x": 200,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85,
+     "item": "none",
+     "phase": 1.1
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "x": 870,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85,
+     "item": "none"
+    },
+    {
+     "type": "pill",
+     "text": "1  SONE KA FIX TIME",
+     "y": 600,
+     "color": "#2F4FD8",
+     "t0": 0.8
+    },
+    {
+     "type": "pill",
+     "text": "2  1 GHANTA PEHLE SCREEN BAND",
+     "y": 690,
+     "color": "#1F8A5B",
+     "t0": 2.6,
+     "fact": "iap-screen"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "NEEND =",
+      "NIGHT SHIFT"
+     ],
+     "y": 860,
+     "angle": -6,
+     "t0": 4.4
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "WORKER",
+     "y": 1610,
+     "t0": 5.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो दो चीज़ें: सोने का फ़िक्स टाइम। और सोने से एक घंटा पहले, स्क्रीन बंद।",
+     "caption": "To do cheezein: sone ka fix time. Aur sone se ek ghanta pehle screen band.",
+     "highlight": [
+      "fix",
+      "screen"
+     ],
+     "fact": "iap-screen"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें वर्कर, सारे वर्कर्स का चार्ट मिलेगा।",
+     "caption": "Comment karein WORKER, saare workers ka chart milega.",
+     "highlight": [
+      "WORKER,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "During deep sleep the body releases the most growth hormone.",
+   "source": "Zaffanello M et al., Complex relationship between growth hormone and sleep in children, Front Endocrinol 2024;14:1332114",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10847528/",
+   "quote": "During deep sleep, the body produces and releases the most GH.",
+   "id": "gh-deep"
+  },
+  {
+   "claim": "Growth hormone is produced during sleep and is essential for growth and development.",
+   "source": "NICHD (NIH), About Sleep",
+   "url": "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo",
+   "quote": "Growth hormone, for example, is produced during sleep, and it is essential for growth and development.",
+   "id": "gh-growth"
+  },
+  {
+   "claim": "Some sleep stages help learning and forming memories.",
+   "source": "NICHD (NIH), About Sleep",
+   "url": "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo",
+   "quote": "other stages help you learn information and form memories",
+   "id": "sleep-memory"
+  },
+  {
+   "claim": "Sleep may help clear toxins from the brain.",
+   "source": "NICHD (NIH), About Sleep",
+   "url": "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo",
+   "quote": "Sleep may also help your body clear toxins from your brain that build up while you were awake.",
+   "id": "sleep-toxins"
+  },
+  {
+   "claim": "Children 6-12 should sleep 9-12 hours per 24 hours.",
+   "source": "Paruthi S et al., AASM consensus, J Clin Sleep Med 2016;12(6):785-786",
+   "url": "https://jcsm.aasm.org/doi/10.5664/jcsm.5866",
+   "quote": "Children 6 to 12 years of age should sleep 9 to 12 hours per 24 hours on a regular basis to promote optimal health.",
+   "id": "aasm"
+  },
+  {
+   "claim": "Screens off 1 hour before bedtime.",
+   "source": "IAP Guidelines on Screen Time and Digital Wellness, Indian Pediatr 2022",
+   "url": "https://www.indianpediatrics.net/mar2022/235.pdf",
+   "quote": "Screens should be switched off 1 hour before bedtime",
+   "id": "iap-screen"
+  }
+ ],
+ "caption": {
+  "text": "Bachche raat ko lambi neend kyun lete hain? 🌙\n\nBecause night is the body's night shift. In deep sleep the body releases the most growth hormone, which is essential for growth and development. Sleep also helps the brain form memories and may help clear out waste. Kids 6–12 need 9–12 hours a night (American Academy of Sleep Medicine).\n\nAaj ki 2 cheezein:\n1. Sone ka fix time\n2. Sone se 1 ghanta pehle screen band\n\nComment WORKER and we'll DM you the full 'workers inside the body' chart. 👇\n\nSources: NIH NICHD; Zaffanello et al., Front Endocrinol 2024; AASM 2016; IAP 2022.\n\n[kids sleep, growth hormone sleep, how many hours should kids sleep, sleep for children, parenting tips india, science for kids]",
+  "hashtags": [
+   "#kidsnutrition",
+   "#parentingindia",
+   "#hindiparenting",
+   "#kidsbodyclub",
+   "#kidssleep"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
