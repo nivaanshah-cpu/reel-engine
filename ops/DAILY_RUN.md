@@ -4,6 +4,7 @@ Runs in a Claude Code cloud session on a daily schedule (no laptop needed). One 
 
 ```
 git checkout main && git pull
+sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 ffmpeg   # skia (2D scenes) needs these in cloud containers
 pip install -r requirements.txt && ./scripts/setup_vendor.sh
 python -m engine status
 ```
@@ -12,7 +13,10 @@ For each enabled page (`niches/*/niche.yaml` with `enabled: true`):
    `python -m engine scout-ingest inbox/<file>.json --niche <page>` and delete the inbox file.
 2. Read the comments on reel PRs closed without merging in the last 7 days (rejections) and the
    page's `data/<page>/LEARNINGS.md`. Treat rejection reasons as rules for today.
-3. `python -m engine plan --niche <page>` → follow `engine/writer/GUIDE.md` to write the episode JSON.
+3. `python -m engine plan --niche <page>` → follow `engine/writer/GUIDE.md` to write the episode JSON for
+   tomorrow. If `niches/<page>/episodes/<tomorrow>-*.json` already exists (pre-written arc, e.g. Kids Body
+   Club week 1), don't write a new one: use that file (re-check sources if it is older than 30 days).
+   Skip tomorrow if an open or merged `reel/<page>/<tomorrow>-*` PR already exists.
 4. `python -m engine check <episode> --online` until it PASSES (fix, don't argue with the checker).
 5. `python -m engine build <episode> --stills`, look at the stills (hook legible? chart readable? nothing
    under the Instagram buttons?), fix, then `python -m engine build <episode>`.

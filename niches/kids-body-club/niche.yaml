@@ -20,6 +20,8 @@ templates: [story_2d]
 # Not a Kazoom page (Nivaan, 2026-12-19): Kazoom's claim rules don't apply, Kazoom is never mentioned (rules.yaml),
 # and growth topics are fine as long as every claim is true and sourced (no "makes kids taller", no invented effect sizes).
 brand_link: null
+enabled: true      # the daily run makes a reel for this page
+publish: false     # flip to true once IG_USER_ID_KBC + IG_TOKEN_KBC secrets exist (merging a reel PR still = approval)
 # Default content arc: the planner puts the day's arc topic first until it has an episode. Mon = start date.
 arc:
   name: week-1

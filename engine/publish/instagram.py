@@ -60,6 +60,8 @@ def publish_episode(niche, ep, dry=False):
 
 
 def publish_due(niche, episode_id=None, dry=False, only_due=True):
+    if not niche.get("publish", True) and not dry:   # page-level switch (niche.yaml publish: false)
+        print(f"{niche.slug}: publishing is off (niche.yaml publish: false); not posting"); return
     eps = [e for e in niche.episodes() if e.get("status") == "ready" and e.get("review", {}).get("release_tag")]
     if episode_id: eps = [e for e in eps if e["id"] == episode_id]
     if not eps:
