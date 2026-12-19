@@ -1,6 +1,7 @@
 # Niche pack: Hindi "by age" charts for parents of kids 7-14 (page 1, locked 2026-12-18).
 # Everything page-specific lives in this folder; the engine code is shared by all pages.
 # Look: 2D cartoon family (code-drawn, toon2d) + a pinned chart sheet, in the spirit of @theparentproject.co.
+enabled: false                     # page 2 (2026-12-19): Kids Body Club goes first; set true when this account exists
 name: "उम्र के हिसाब से"          # working name, change freely
 handle: "@umarkehisaab"            # placeholder until the account exists
 secrets_prefix: UKH                # GitHub secrets IG_USER_ID_UKH, IG_TOKEN_UKH
