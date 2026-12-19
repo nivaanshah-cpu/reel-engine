@@ -30,14 +30,20 @@ arc:
 voice:
   provider: kokoro
   kokoro: {voice: hf_beta, speed: 1.0, lang: hi}
-  # Narrator gender is still open (Nivaan hasn't listened yet). Flip this one word, or run one render
-  # with REEL_NARRATOR=male to compare. Presets are Kokoro's Hindi voices (Apache-2.0).
-  narrator: female
+  # Narrator = one preset name below. Flip this one word, or try another for one run with
+  # REEL_NARRATOR=<preset>. Side-by-side samples: output/voice-compare/ (A = kokoro female ... F = eleven_male).
+  # veena_* are free (Apache-2.0) but CPU-heavy (~10 min of voice work per reel); eleven_* need ELEVENLABS_API_KEY.
+  narrator: veena_female
   presets:
-    female: {kokoro: {voice: hf_beta, speed: 1.04}}
-    female_alt: {kokoro: {voice: hf_alpha, speed: 1.0}}
-    male: {kokoro: {voice: hm_psi, speed: 1.06}}
-    male_alt: {kokoro: {voice: hm_omega, speed: 1.0}}
+    veena_female: {provider: veena, veena: {speaker: kavya, takes: 2}}          # B: warm
+    veena_female_clear: {provider: veena, veena: {speaker: maitri, takes: 2}}   # C: clear, higher
+    veena_male: {provider: veena, veena: {speaker: agastya, takes: 2}}          # D: deep
+    eleven_female: {provider: elevenlabs, elevenlabs: {voice_id: 1qEiC6qsybMkmnNdVMbK, label: monika}}  # E (paid)
+    eleven_male: {provider: elevenlabs, elevenlabs: {voice_id: zT03pEAEi0VHKciJODfn, label: raju}}      # F (paid)
+    female: {provider: kokoro, kokoro: {voice: hf_beta, speed: 1.04}}       # A: old voice, fast to render
+    female_alt: {provider: kokoro, kokoro: {voice: hf_alpha, speed: 1.0}}
+    male: {provider: kokoro, kokoro: {voice: hm_psi, speed: 1.06}}
+    male_alt: {provider: kokoro, kokoro: {voice: hm_omega, speed: 1.0}}
   pause_s: {after_hook: 0.3, between: 0.22, end: 1.4}
 music: {bpm: 104, gain: 0.16, style: playful}   # playful = bright marimba bed (engine/audio/music.py); lofi = old bed
 visuals:

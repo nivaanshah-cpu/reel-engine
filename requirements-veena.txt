@@ -1,0 +1,7 @@
+# Free natural Hindi voice (engine/voice/veena.py). ~3 GB of wheels + ~7 GB model download on first use.
+# torch from PyPI works on CPU (download.pytorch.org is blocked in the cloud container).
+torch>=2.4
+transformers>=4.46
+snac>=1.2
+faster-whisper>=1.0   # retake check (bad takes are re-generated)
+av<16                 # faster-whisper dependency pin

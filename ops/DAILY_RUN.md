@@ -6,6 +6,7 @@ Runs in a Claude Code cloud session on a daily schedule (no laptop needed). One 
 git checkout main && git pull
 sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 ffmpeg   # skia (2D scenes) needs these in cloud containers
 pip install -r requirements.txt && ./scripts/setup_vendor.sh
+pip install -r requirements-veena.txt   # only if a page's narrator is a veena_* preset (free natural voice)
 python -m engine status
 ```
 For each enabled page (`niches/*/niche.yaml` with `enabled: true`):

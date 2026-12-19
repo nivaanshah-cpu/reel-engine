@@ -2,9 +2,13 @@
 
 Each script line is synthesised separately, so line start/end times are exact. Word times inside a
 line are spread by spoken length (good enough for 1-3 word captions, and works for Hindi where
-Whisper alignment is unreliable). Providers are pluggable: kokoro (default, Apache-2.0, CPU),
-parler (AI4Bharat Indic Parler-TTS, Apache-2.0, heavier, more natural Hindi), file (pre-recorded
-clips at niches/<n>/episodes/<id>/voice/<key>.wav, e.g. a human or paid TTS later).
+Whisper alignment is unreliable). Captions never depend on the provider. Providers are pluggable:
+  kokoro      Apache-2.0, tiny, CPU, fast; robotic Hindi (old default)
+  veena       Maya Research Veena, Apache-2.0, free, natural Hindi/Hinglish; CPU-heavy (~10 min/reel)
+  elevenlabs  paid API (ELEVENLABS_API_KEY), most polished
+  parler      AI4Bharat Indic Parler-TTS, Apache-2.0, gated (HF_TOKEN)
+  file        pre-recorded clips at niches/<n>/episodes/<id>/voice/<key>.wav (a human, or any other TTS)
+Switch per page in niche.yaml (voice.narrator picks a preset) or per run with REEL_NARRATOR=<preset>.
 """
 import importlib, json, os, re
 import numpy as np
@@ -12,7 +16,8 @@ import soundfile as sf
 from .. import templates
 
 SR = 24000
-PROVIDERS = {"kokoro": "engine.voice.kokoro", "parler": "engine.voice.parler", "file": "engine.voice.file"}
+PROVIDERS = {"kokoro": "engine.voice.kokoro", "veena": "engine.voice.veena", "elevenlabs": "engine.voice.elevenlabs",
+             "parler": "engine.voice.parler", "file": "engine.voice.file"}
 
 _VOWEL_SIGNS = re.compile(r"[\u093e-\u094c\u0962\u0963]")
 
