@@ -1,0 +1,384 @@
+{
+ "id": "2026-12-26-raat-ka-doodh-night-shift-tiffin",
+ "niche": "kids-body-club",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "evening-milk-routine",
+ "features": {
+  "topic_cluster": "milk",
+  "hook_style": "myth_check",
+  "angle": "explainer",
+  "visual": "toon2d_workers_xray"
+ },
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "stage_dark",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.9
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "RAAT KA DOODH =",
+      "NIGHT SHIFT",
+      "KA TIFFIN?"
+     ],
+     "hi": [
+      "TIFFIN?",
+      "DOODH"
+     ],
+     "y": 560,
+     "t0": 0.05,
+     "word_step": 0.1
+    },
+    {
+     "type": "xray",
+     "x": 540,
+     "y": 1170,
+     "r": 210,
+     "inside": "milk",
+     "label": "X-RAY: NIGHT SHIFT",
+     "t0": 2.2,
+     "props": [
+      {
+       "type": "worker",
+       "role": "night",
+       "y": 1265,
+       "scale": 0.62,
+       "walk": [
+        [
+         380,
+         560
+        ],
+        [
+         2.4,
+         4.0
+        ]
+       ],
+       "label": ""
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "रात का दूध, नाइट शिफ़्ट का टिफ़िन?",
+     "caption": "Raat ka doodh, night shift ka tiffin?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "जवाब थोड़ा अलग है।",
+     "caption": "Jawab thoda alag hai.",
+     "highlight": [],
+     "no_caption": true
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "SACH"
+    },
+    {
+     "type": "worker",
+     "role": "night",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 300,
+     "action": "hammer"
+    },
+    {
+     "type": "icon",
+     "icon": "moon",
+     "label": "RAAT KA KAAM",
+     "x": 780,
+     "y": 880,
+     "ring": "#9B8CFF",
+     "r": 60,
+     "t0": 0.5
+    },
+    {
+     "type": "source",
+     "text": "NIH NICHD · About Sleep",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "सच ये है: रात को नींद में, बॉडी बढ़ने और रिपेयर वाले हॉर्मोन बनाती है।",
+     "caption": "Sach ye hai: raat ko neend mein body badhne aur repair wale hormone banati hai.",
+     "highlight": [
+      "hormone"
+     ],
+     "fact": [
+      "sleep-hormones",
+      "gh-growth"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "KAB YA ROZ?"
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 280,
+     "action": "carry"
+    },
+    {
+     "type": "worker",
+     "role": "protein",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 800,
+     "action": "carry"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "ROZ > KAB"
+     ],
+     "y": 900,
+     "angle": -5,
+     "t0": 2.0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पर दूध सुबह पियो या रात को, ज़्यादा ज़रूरी ये है कि रोज़ मिले।",
+     "caption": "Par doodh subah piyo ya raat ko, zyada zaroori ye hai ki roz mile.",
+     "highlight": [
+      "roz"
+     ]
+    }
+   ],
+   "bg": "stage_blue"
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 3,
+     "text": "ROUTINE"
+    },
+    {
+     "type": "worker",
+     "role": "night",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 300,
+     "action": "wave"
+    },
+    {
+     "type": "icon",
+     "icon": "clock",
+     "label": "FIX TIME",
+     "x": 780,
+     "y": 880,
+     "ring": "#C6F432",
+     "icon_color": "#C6F432",
+     "r": 60,
+     "t0": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "इसलिए रात के खाने के बाद दूध को रूटीन बनाइए, ताकि कोई दिन छूटे नहीं।",
+     "caption": "Isliye raat ke khane ke baad doodh ko routine banaiye, taaki koi din chhoote nahi.",
+     "highlight": [
+      "routine"
+     ]
+    }
+   ],
+   "bg": "stage_blue"
+  },
+  {
+   "bg": "sky_bright",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": "center",
+     "expr": "happy",
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "worker",
+     "role": "night",
+     "x": 200,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85,
+     "item": "none",
+     "phase": 1.1
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "x": 870,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85,
+     "item": "none"
+    },
+    {
+     "type": "pill",
+     "text": "1  KHANA + DOODH, FIX TIME",
+     "y": 600,
+     "color": "#2F4FD8",
+     "t0": 0.8
+    },
+    {
+     "type": "pill",
+     "text": "2  PHIR 9-12 GHANTE NEEND",
+     "y": 690,
+     "color": "#1F8A5B",
+     "t0": 2.6,
+     "fact": "aasm"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "ROUTINE =",
+      "TIFFIN READY"
+     ],
+     "y": 860,
+     "angle": -6,
+     "t0": 4.4
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "WORKER",
+     "y": 1610,
+     "t0": 5.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो दो चीज़ें: रात का खाना और दूध, एक फ़िक्स टाइम पर। फिर नौ से बारह घंटे की नींद।",
+     "caption": "To do cheezein: raat ka khana aur doodh, ek fix time par. Phir 9 se 12 ghante ki neend.",
+     "highlight": [
+      "fix",
+      "neend."
+     ],
+     "fact": "aasm"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें वर्कर, सारे वर्कर्स का चार्ट मिलेगा।",
+     "caption": "Comment karein WORKER, saare workers ka chart milega.",
+     "highlight": [
+      "WORKER,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "During sleep the body makes hormones that help it grow, build muscle and fight illness.",
+   "source": "NICHD (NIH), About Sleep",
+   "url": "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo",
+   "quote": "the body produces hormones that help the body grow and, throughout life, build muscle, fight illnesses",
+   "id": "sleep-hormones"
+  },
+  {
+   "claim": "Growth hormone is produced during sleep and is essential for growth and development.",
+   "source": "NICHD (NIH), About Sleep",
+   "url": "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo",
+   "quote": "Growth hormone, for example, is produced during sleep, and it is essential for growth and development.",
+   "id": "gh-growth"
+  },
+  {
+   "claim": "Children 6-12 should sleep 9-12 hours per 24 hours.",
+   "source": "Paruthi S et al., AASM consensus, J Clin Sleep Med 2016;12(6):785-786",
+   "url": "https://jcsm.aasm.org/doi/10.5664/jcsm.5866",
+   "quote": "Children 6 to 12 years of age should sleep 9 to 12 hours per 24 hours on a regular basis to promote optimal health.",
+   "id": "aasm"
+  }
+ ],
+ "caption": {
+  "text": "Raat ka doodh = night shift ka tiffin? 🌙🥛\n\nHonest answer: at night, during sleep, the body makes hormones that help it grow and repair. But whether milk comes in the morning or at night, what matters most is that it's there every day. So make it a routine: dinner, then milk, at a fixed time, then 9–12 hours of sleep (AASM).\n\nAaj ki 2 cheezein:\n1. Raat ka khana + doodh, fix time par\n2. Phir 9–12 ghante neend\n\nComment WORKER and we'll DM you the full 'workers inside the body' chart. 👇\n\nSources: NIH NICHD, About Sleep; AASM 2016.\n\n[kids routine, milk at night for kids, kids sleep, bedtime routine india, kids nutrition, science for kids]",
+  "hashtags": [
+   "#kidsnutrition",
+   "#parentingindia",
+   "#hindiparenting",
+   "#kidsbodyclub",
+   "#bedtimeroutine"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

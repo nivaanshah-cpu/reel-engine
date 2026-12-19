@@ -1,0 +1,429 @@
+{
+ "id": "2026-12-27-haddiyan-kab-tak-banti-hain",
+ "niche": "kids-body-club",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "bone-bank",
+ "features": {
+  "topic_cluster": "bones",
+  "hook_style": "question",
+  "angle": "explainer",
+  "visual": "toon2d_workers_xray"
+ },
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "stage_dark",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.9
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "HADDIYAN KAB TAK",
+      "BANTI HAIN?"
+     ],
+     "hi": [
+      "HADDIYAN"
+     ],
+     "y": 560,
+     "t0": 0.05,
+     "word_step": 0.1
+    },
+    {
+     "type": "xray",
+     "x": 540,
+     "y": 1170,
+     "r": 210,
+     "inside": "bone",
+     "label": "X-RAY: HADDI",
+     "t0": 2.2,
+     "props": [
+      {
+       "type": "worker",
+       "role": "calcium",
+       "y": 1265,
+       "scale": 0.62,
+       "walk": [
+        [
+         380,
+         560
+        ],
+        [
+         2.4,
+         4.0
+        ]
+       ],
+       "label": ""
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हड्डियाँ कब तक बनती हैं?",
+     "caption": "Haddiyan kab tak banti hain?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "जवाब, आपके बच्चे की उम्र में छिपा है।",
+     "caption": "Jawab aapke bachche ki umar mein chhipa hai.",
+     "highlight": [],
+     "no_caption": true
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "BONE BANK"
+    },
+    {
+     "type": "bone_site",
+     "x": 540,
+     "y": 1010,
+     "w": 860,
+     "v0": 0.1,
+     "v1": 0.6,
+     "ramp": [
+      0.4,
+      3.5
+     ],
+     "label": "BONE BANK"
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 250,
+     "action": "carry"
+    },
+    {
+     "type": "source",
+     "text": "NIH News in Health · 2010",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "बचपन, हड्डियाँ बनाने का सबसे अच्छा टाइम है।",
+     "caption": "Bachpan haddiyan banane ka sabse achha time hai.",
+     "highlight": [
+      "Bachpan"
+     ],
+     "fact": "bone-childhood"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "DEADLINE"
+    },
+    {
+     "type": "bone_site",
+     "x": 540,
+     "y": 1010,
+     "w": 860,
+     "v0": 0.6,
+     "v1": 0.9,
+     "ramp": [
+      0.4,
+      3.5
+     ]
+    },
+    {
+     "type": "stat",
+     "value": "18",
+     "label": "LADKIYAN",
+     "x": 300,
+     "y": 760,
+     "color": "#FF8FB1",
+     "t0": 1.0,
+     "fact": "bone-18-20"
+    },
+    {
+     "type": "stat",
+     "value": "20",
+     "label": "LADKE",
+     "x": 780,
+     "y": 760,
+     "color": "#8FD3FF",
+     "t0": 2.4,
+     "fact": "bone-18-20"
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 250,
+     "action": "hammer"
+    },
+    {
+     "type": "source",
+     "text": "NIH News in Health · 2010",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "ज़्यादातर हड्डी, लड़कियों में अठारह, और लड़कों में बीस साल तक बन जाती है।",
+     "caption": "Zyadatar haddi ladkiyon mein 18, aur ladkon mein 20 saal tak ban jaati hai.",
+     "highlight": [
+      "18,",
+      "20"
+     ],
+     "fact": "bone-18-20"
+    }
+   ],
+   "bg": "stage_blue"
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 3,
+     "text": "PHIR?"
+    },
+    {
+     "type": "bone_site",
+     "x": 540,
+     "y": 1010,
+     "w": 860,
+     "v0": 0.9,
+     "v1": 0.9,
+     "remodel": true,
+     "label": "PURANI OUT, NAYI IN"
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "y": 1370,
+     "scale": 1.15,
+     "x": 250,
+     "action": "hammer"
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS · Calcium fact sheet",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "उसके बाद, हड्डी बस पुरानी हटाकर नई लगाती रहती है।",
+     "caption": "Uske baad haddi bas purani hatakar nayi lagati rehti hai.",
+     "highlight": [
+      "purani",
+      "nayi"
+     ],
+     "fact": "remodel"
+    }
+   ],
+   "bg": "stage_blue"
+  },
+  {
+   "bg": "sky_bright",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": "center",
+     "expr": "happy",
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "x": 200,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85,
+     "item": "none",
+     "phase": 1.1
+    },
+    {
+     "type": "worker",
+     "role": "vitamin_d",
+     "x": 870,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85,
+     "item": "none"
+    },
+    {
+     "type": "pill",
+     "text": "1  ROZ CALCIUM WALA KHANA",
+     "y": 600,
+     "color": "#2F4FD8",
+     "t0": 0.8,
+     "fact": "ca-dairy"
+    },
+    {
+     "type": "pill",
+     "text": "2  ROZ DAUDNA, KOODNA, KHELNA",
+     "y": 690,
+     "color": "#1F8A5B",
+     "t0": 2.6,
+     "fact": "bone-activity"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "BACHPAN =",
+      "BONE BANK"
+     ],
+     "y": 860,
+     "angle": -6,
+     "t0": 4.4
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "WORKER",
+     "y": 1610,
+     "t0": 5.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो दो चीज़ें: रोज़ कैल्शियम वाला खाना। और रोज़ दौड़ना, कूदना, खेलना, क्योंकि हड्डी जितना काम करे, उतनी मज़बूत।",
+     "caption": "To do cheezein: roz calcium wala khana. Aur roz daudna, koodna, khelna, kyunki haddi jitna kaam kare, utni mazboot.",
+     "highlight": [
+      "calcium",
+      "khelna,",
+      "mazboot."
+     ],
+     "fact": [
+      "ca-dairy",
+      "bone-activity"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें वर्कर, सारे वर्कर्स का चार्ट मिलेगा।",
+     "caption": "Comment karein WORKER, saare workers ka chart milega.",
+     "highlight": [
+      "WORKER,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Childhood is the best time to build bone.",
+   "source": "NIH News in Health, Keeping Bones Strong and Healthy (Feb 2010)",
+   "url": "https://newsinhealth.nih.gov/2010/02/keeping-bones-strong-healthy",
+   "quote": "NIH-funded research shows that childhood is the best time to build up bone tissue.",
+   "id": "bone-childhood"
+  },
+  {
+   "claim": "Most bone is built by age 18 in girls and 20 in boys.",
+   "source": "NIH News in Health, Keeping Bones Strong and Healthy (Feb 2010)",
+   "url": "https://newsinhealth.nih.gov/2010/02/keeping-bones-strong-healthy",
+   "quote": "Most bone is built by age 18 in girls and 20 in boys.",
+   "id": "bone-18-20"
+  },
+  {
+   "claim": "Bone is continuously remodelled: old bone is removed and new bone laid down.",
+   "source": "NIH ODS, Calcium Fact Sheet",
+   "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+   "quote": "Unlike teeth, bone undergoes continuous remodeling, with constant resorption and deposition of calcium into new bone.",
+   "id": "remodel"
+  },
+  {
+   "claim": "Milk, curd (yogurt) and paneer (cheese) are rich calcium sources.",
+   "source": "NIH ODS, Calcium Fact Sheet",
+   "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+   "quote": "Milk, yogurt, and cheese are rich natural sources of calcium",
+   "id": "ca-dairy"
+  },
+  {
+   "claim": "Bones get stronger the more work they do; kids should run and play.",
+   "source": "NIH News in Health, Keeping Bones Strong and Healthy (Feb 2010)",
+   "url": "https://newsinhealth.nih.gov/2010/02/keeping-bones-strong-healthy",
+   "quote": "The more work bones do, the stronger they get.",
+   "id": "bone-activity"
+  }
+ ],
+ "caption": {
+  "text": "Haddiyan kab tak banti hain? 🦴\n\nChildhood is the best time to build bone. Most bone is built by age 18 in girls and 20 in boys (NIH). After that, bone keeps swapping old for new. And the more work bones do, the stronger they get, so let them run and play.\n\nAaj ki 2 cheezein:\n1. Roz calcium wala khana\n2. Roz daudna, koodna, khelna\n\nComment WORKER and we'll DM you the full 'workers inside the body' chart. 👇\n\nSources: NIH News in Health, Keeping Bones Strong and Healthy; NIH ODS Calcium fact sheet.\n\n[bone health kids, calcium for kids, peak bone mass, kids exercise, kids nutrition india, science for kids]",
+  "hashtags": [
+   "#kidsnutrition",
+   "#parentingindia",
+   "#hindiparenting",
+   "#kidsbodyclub",
+   "#bonehealth"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

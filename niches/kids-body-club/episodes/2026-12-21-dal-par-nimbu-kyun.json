@@ -1,0 +1,473 @@
+{
+ "id": "2026-12-21-dal-par-nimbu-kyun",
+ "niche": "kids-body-club",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "vitamin-c-iron-helper",
+ "features": {
+  "topic_cluster": "blood",
+  "hook_style": "question",
+  "angle": "explainer",
+  "visual": "toon2d_workers_xray"
+ },
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "stage_dark",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.9
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "DAL PAR NIMBU",
+      "KYUN NICHODTE",
+      "HAIN?"
+     ],
+     "hi": [
+      "NIMBU"
+     ],
+     "y": 560,
+     "t0": 0.05,
+     "word_step": 0.1
+    },
+    {
+     "type": "xray",
+     "x": 540,
+     "y": 1170,
+     "r": 210,
+     "inside": "blood",
+     "label": "X-RAY: KHOON KE ANDAR",
+     "t0": 2.2,
+     "props": [
+      {
+       "type": "worker",
+       "role": "iron",
+       "y": 1265,
+       "scale": 0.62,
+       "walk": [
+        [
+         380,
+         560
+        ],
+        [
+         2.4,
+         4.0
+        ]
+       ],
+       "label": ""
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दाल पर नींबू क्यों निचोड़ते हैं?",
+     "caption": "Dal par nimbu kyun nichodte hain?",
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "जवाब, बच्चे के खून के अंदर है।",
+     "caption": "Jawab bachche ke khoon ke andar hai.",
+     "highlight": [
+      "khoon"
+     ],
+     "no_caption": true
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "OXYGEN TRUCK"
+    },
+    {
+     "type": "icon",
+     "icon": "heart",
+     "label": "PHEPHDE",
+     "x": 200,
+     "y": 900,
+     "ring": "#8FD3FF",
+     "icon_color": "#8FD3FF",
+     "r": 62,
+     "t0": 0.3
+    },
+    {
+     "type": "icon",
+     "icon": "ball",
+     "label": "POORI BODY",
+     "x": 880,
+     "y": 900,
+     "ring": "#C6F432",
+     "icon_color": "#C6F432",
+     "r": 62,
+     "t0": 2.4
+    },
+    {
+     "type": "worker",
+     "role": "iron",
+     "y": 1370,
+     "scale": 1.15,
+     "walk": [
+      [
+       160,
+       900
+      ],
+      [
+       0.6,
+       4.4
+      ]
+     ],
+     "action": "carry",
+     "t0": 0.2
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS · Iron fact sheet",
+     "t0": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "ये है आयरन। फेफड़ों से ऑक्सीजन उठाकर, पूरे शरीर तक यही पहुँचाता है।",
+     "caption": "Ye hai Iron. Phephdon se oxygen uthakar poore body tak yahi pahunchata hai.",
+     "highlight": [
+      "Iron.",
+      "oxygen"
+     ],
+     "fact": "iron-hb"
+    }
+   ]
+  },
+  {
+   "bg": "stage_blue",
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "PROBLEM"
+    },
+    {
+     "type": "icon",
+     "icon": "plate",
+     "label": "DAL · CHANA · SABZI",
+     "x": 540,
+     "y": 820,
+     "ring": "#FFB224",
+     "icon_color": "#FFB224",
+     "r": 62,
+     "t0": 0.2
+    },
+    {
+     "type": "meter",
+     "label": "IRON IN",
+     "x": 800,
+     "y": 1130,
+     "w": 230,
+     "h": 300,
+     "v0": 0.5,
+     "v1": 0.22,
+     "warn_below": 0.3,
+     "ramp": [
+      1.4,
+      3.6
+     ],
+     "show_pct": false,
+     "t0": 0.2
+    },
+    {
+     "type": "worker",
+     "role": "iron",
+     "x": 300,
+     "y": 1370,
+     "scale": 1.15,
+     "mood": "worried",
+     "t0": 0.2
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS · Iron fact sheet",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दाल, चने, सब्ज़ी वाला आयरन, मीट वाले आयरन जितना आसानी से नहीं सोखा जाता।",
+     "caption": "Dal, chane, sabzi wala iron, meat wale iron jitna aasani se nahi sokha jaata.",
+     "highlight": [
+      "aasani"
+     ],
+     "fact": [
+      "nonheme-plants",
+      "heme-better"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "stage_blue",
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 3,
+     "text": "HELPER"
+    },
+    {
+     "type": "meter",
+     "label": "IRON IN",
+     "x": 800,
+     "y": 1130,
+     "w": 230,
+     "h": 300,
+     "v0": 0.22,
+     "v1": 0.82,
+     "ramp": [
+      2.0,
+      4.2
+     ],
+     "show_pct": false
+    },
+    {
+     "type": "worker",
+     "role": "iron",
+     "x": 420,
+     "y": 1370,
+     "scale": 1.15,
+     "action": "carry",
+     "t0": 0.0
+    },
+    {
+     "type": "worker",
+     "role": "vitamin_c",
+     "y": 1370,
+     "scale": 1.0,
+     "walk": [
+      [
+       -150,
+       170
+      ],
+      [
+       0.4,
+       1.8
+      ]
+     ],
+     "action": "wave",
+     "t0": 0.3
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS · Iron & Vitamin C fact sheets",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "यहाँ आता है विटामिन सी, आयरन का हेल्पर। ये पौधों वाले आयरन को सोखना आसान बना देता है।",
+     "caption": "Yahan aata hai Vitamin C, iron ka helper. Ye paudhon wale iron ko sokhna aasaan bana deta hai.",
+     "highlight": [
+      "Vitamin",
+      "C,",
+      "helper."
+     ],
+     "fact": "vitc-nonheme"
+    }
+   ]
+  },
+  {
+   "bg": "sky_bright",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": "center",
+     "expr": "happy",
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "worker",
+     "role": "iron",
+     "x": 200,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85,
+     "item": "none",
+     "phase": 1.1
+    },
+    {
+     "type": "worker",
+     "role": "vitamin_c",
+     "x": 870,
+     "y": 1400,
+     "action": "wave",
+     "scale": 0.85
+    },
+    {
+     "type": "pill",
+     "text": "1  DAL · CHANA · RAJMA PAR NIMBU",
+     "y": 600,
+     "color": "#2F4FD8",
+     "t0": 0.8
+    },
+    {
+     "type": "pill",
+     "text": "2  SAATH MEIN SANTRA YA TAMATAR",
+     "y": 690,
+     "color": "#1F8A5B",
+     "t0": 2.6,
+     "fact": "vitc-foods"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "ISLIYE NIMBU!",
+      "IRON + C = TEAM"
+     ],
+     "y": 860,
+     "angle": -6,
+     "t0": 4.4
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "WORKER",
+     "y": 1610,
+     "t0": 5.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो दो चीज़ें: दाल, चना, राजमा पर नींबू। और साथ में संतरा या टमाटर।",
+     "caption": "To do cheezein: dal, chana, rajma par nimbu. Aur saath mein santra ya tamatar.",
+     "highlight": [
+      "nimbu.",
+      "santra",
+      "tamatar."
+     ],
+     "fact": [
+      "vitc-nonheme",
+      "vitc-foods"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें वर्कर, सारे वर्कर्स का चार्ट मिलेगा।",
+     "caption": "Comment karein WORKER, saare workers ka chart milega.",
+     "highlight": [
+      "WORKER,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "iron-hb",
+   "claim": "Iron is part of haemoglobin, which carries oxygen from the lungs to the rest of the body.",
+   "source": "NIH Office of Dietary Supplements, Iron Fact Sheet for Health Professionals",
+   "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+   "quote": "Iron is an essential component of hemoglobin, an erythrocyte protein that transfers oxygen from the lungs to the tissues"
+  },
+  {
+   "id": "nonheme-plants",
+   "claim": "Dal, chana and vegetables contain nonheme iron (plant iron).",
+   "source": "NIH ODS, Iron Fact Sheet",
+   "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+   "quote": "Dietary sources of nonheme iron include nuts, beans, vegetables, and fortified grain products."
+  },
+  {
+   "id": "heme-better",
+   "claim": "Heme iron (from meat) is absorbed more easily than nonheme (plant) iron.",
+   "source": "NIH ODS, Iron Fact Sheet",
+   "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+   "quote": "Heme iron has higher bioavailability than nonheme iron"
+  },
+  {
+   "id": "vitc-nonheme",
+   "claim": "Vitamin C makes plant (nonheme) iron easier to absorb.",
+   "source": "NIH ODS, Iron Fact Sheet",
+   "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+   "quote": "ascorbic acid, which enhances the bioavailability of nonheme iron"
+  },
+  {
+   "id": "vitc-foods",
+   "claim": "Citrus fruits (nimbu, santra) and tomatoes are vitamin C sources.",
+   "source": "NIH ODS, Vitamin C Fact Sheet for Health Professionals",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+   "quote": "Citrus fruits, tomatoes and tomato juice, and potatoes are major contributors of vitamin C to the American diet"
+  }
+ ],
+ "caption": {
+  "text": "Dal par nimbu kyun nichodte hain? 🍋\n\nIron is the body's oxygen truck: it carries oxygen from the lungs to every part of the body. But the iron in dal, chana and sabzi (plant iron) is absorbed less easily than iron from meat. Vitamin C is iron's helper: it makes plant iron easier to absorb.\n\nAaj ki 2 cheezein:\n1. Dal, chana, rajma par nimbu\n2. Saath mein santra ya tamatar\n\nComment WORKER and we'll DM you the full 'workers inside the body' chart. 👇\n\nSource: US National Institutes of Health (NIH ODS), Iron and Vitamin C fact sheets.\n\n[iron for kids, vitamin c and iron, dal nimbu, kids nutrition, vegetarian kids iron, parenting tips india, science for kids]",
+  "hashtags": [
+   "#kidsnutrition",
+   "#parentingindia",
+   "#hindiparenting",
+   "#kidsbodyclub",
+   "#scienceforkids"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

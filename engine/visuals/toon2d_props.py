@@ -11,7 +11,14 @@ A scene lists them in "props":
   {"type": "grid", "n": 10, "hi": 6, "x": 540, "y": 900, "color": "#E5484D"}
   {"type": "ruler", "x": 760, "y0": 1420, "y1": 900, "mark": 0.45, "text": "137 cm"}
   {"type": "slider", "from": 6, "to": 24, "v0": 9, "v1": 9, "y": 1560}
-  {"type": "badge", "text": "SAVE"}
+  {"type": "badge", "text": "SAVE"}  or  {"type": "badge", "lines": ["2 CHEEZEIN", "LAST MEIN"], "unlock_at": 3.0}
+  {"type": "chapter", "n": 2, "text": "DELIVERY", "y": 560}           numbered chapter pill
+  {"type": "source", "text": "NIH ODS, Calcium fact sheet"}            on-screen source tag (bottom-left)
+  {"type": "stamp", "lines": ["CALCIUM + DHOOP", "= TEAM HADDI"], "angle": -6}   tilted lime payoff stamp
+  {"type": "cta", "text": "COMMENT KAREIN", "keyword": "WORKER"}       auto-DM comment call to action
+  {"type": "question", "lines": ["DAL PAR NIMBU", "KYUN?"], "hi": ["NIMBU"], "y": 520}   big bold question hook
+  {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood|bone|milk", "props": [...]}   x-ray lens with workers inside
+  {"type": "worker", "role": "calcium", ...} / {"type": "bone_site", ...}   see toon2d_workers.py
 Times are scene-relative. x/y are in the 1080x1920 frame (props are drawn after the camera, so they
 stay put while the camera moves).
 """
@@ -241,27 +248,167 @@ def _slider(cv, p, t, sc, W, H):
 
 
 def _badge(cv, p, t, sc, W, H):
-    f = font(26); txt = p.get("text", "SAVE"); w = max(96, text_w(txt, f) + 36)
-    x, y = p.get("x", W - 120), p.get("y", 300)
-    c = col(p.get("color", "#B8F03C"))
-    rrect(cv, x - w / 2, y - 52, x + w / 2, y + 52, 10, fill(col("#0D1410")))
-    rrect(cv, x - w / 2, y - 52, x + w / 2, y + 52, 10, stroke(c, 4))
-    cv.save(); cv.translate(x, y - 14); cv.scale(0.6, 0.6); icon(cv, p.get("icon", "lock"), c); cv.restore()
-    draw_text(cv, txt, x, y + 40, f, c)
+    """Corner lock/save badge. "lines": ["2 CHEEZEIN", "LAST MEIN"] gives the open-loop version; with
+    "unlock_at" (scene seconds) the lock pops open when the promised payoff starts."""
+    f = font(p.get("size", 26)); lines = p.get("lines") or [p.get("text", "SAVE")]
+    w = max(96, max(text_w(s, f) for s in lines) + 36); lh = p.get("size", 26) * 1.2
+    x, y = p.get("x", W - 30 - w / 2), p.get("y", 300)
+    c = col(p.get("color", "#B8F03C")); h2 = 40 + lh * len(lines) / 2
+    wob = 3 * math.sin(t * 2.2) if p.get("wobble", True) else 0
+    cv.save(); cv.rotate(0); cv.translate(0, wob)
+    rrect(cv, x - w / 2, y - h2 - 10, x + w / 2, y + h2, 12, fill(col("#0D1410", 235)))
+    rrect(cv, x - w / 2, y - h2 - 10, x + w / 2, y + h2, 12, stroke(c, 4))
+    opened = p.get("unlock_at") is not None and t >= p["unlock_at"]
+    cv.save(); cv.translate(x, y - h2 + 26); cv.scale(0.6, 0.6)
+    if p.get("unlock_at") is not None and t >= p["unlock_at"]:
+        from .toon2d import ease_out_back
+        k = ease_out_back(clamp((t - p["unlock_at"]) / 0.35), 3.0); cv.translate(0, -10 * k); cv.rotate(-18 * k)
+    icon(cv, p.get("icon", "lock"), c); cv.restore()
+    for i, s in enumerate(lines):
+        draw_text(cv, s, x, y - h2 + 74 + i * lh, f, c)
+    cv.restore()
+
+
+def _chapter(cv, p, t, sc, W, H):
+    """Numbered chapter pill ("1  BUILDER"), left-aligned like the reference reels."""
+    n = str(p.get("n", 1)); txt = p.get("text", ""); f = font(p.get("size", 40)); fn = font(p.get("size", 40), "Poppins-Black.ttf")
+    h = p.get("size", 40) * 1.6; x, y = p.get("x", 70), p.get("y", 560)
+    wn = h; wt = text_w(txt, f) + 44
+    def d():
+        rrect(cv, 0, -h / 2, wn + wt, h / 2, 14, fill(col(p.get("color", "#2F4FD8"))))
+        rrect(cv, 0, -h / 2, wn, h / 2, 14, fill(col(p.get("num_color", "#C6F432"))))
+        draw_text(cv, n, wn / 2, h * 0.2 + 2, fn, col("#10151F"))
+        draw_text(cv, txt, wn + 22, h * 0.2 + 2, f, col("#FFFFFF"), anchor="l")
+    _with(cv, x, y, sc, d)
+
+
+def _source(cv, p, t, sc, W, H):
+    """Small on-screen source tag, bottom-left above Instagram's caption area."""
+    f = font(p.get("size", 26), "Poppins-SemiBold.ttf"); txt = "Source: " + p["text"] if not p["text"].lower().startswith("source") else p["text"]
+    w = text_w(txt, f) + 40; x, y = p.get("x", 70), p.get("y", H - 440)
+    rrect(cv, x, y - 24, x + w, y + 22, 10, fill(col("#000000", 120)))
+    draw_text(cv, txt, x + 20, y + 9, f, col("#C9D1E0"), anchor="l")
+
+
+def _stamp(cv, p, t, sc, W, H):
+    """Tilted lime stamp line for the payoff ("Thoda zor = strong haddi"): slams in from big to size."""
+    t0 = p.get("t0", 0); k = clamp((t - t0) / 0.22); z = 1.9 - 0.9 * smooth(k)
+    shake = 6 * math.sin((t - t0) * 60) * (1 - clamp((t - t0 - 0.22) / 0.25)) if k >= 1 else 0
+    lines = p.get("lines") or [p.get("text", "")]; f = font(p.get("size", 64), "Poppins-Black.ttf"); lh = p.get("size", 64) * 1.12
+    w = max(text_w(s, f) for s in lines) + 70; h = lh * len(lines) + 40
+    x, y = p.get("x", W / 2), p.get("y", 760)
+    cv.save(); cv.translate(x + shake, y); cv.rotate(p.get("angle", -6)); cv.scale(z, z)
+    rrect(cv, -w / 2 + 8, -h / 2 + 10, w / 2 + 8, h / 2 + 10, 12, fill(col("#000000", 90)))
+    rrect(cv, -w / 2, -h / 2, w / 2, h / 2, 12, fill(col(p.get("color", "#C6F432"))))
+    rrect(cv, -w / 2 + 10, -h / 2 + 10, w / 2 - 10, h / 2 - 10, 8, stroke(col(p.get("ink", "#10151F"), 120), 3))
+    for i, s in enumerate(lines):
+        draw_text(cv, s, 0, -h / 2 + 20 + lh * (i + 0.78), f, col(p.get("ink", "#10151F")))
+    cv.restore()
+
+
+def _cta(cv, p, t, sc, W, H):
+    """'COMMENT KAREIN: WORKER' auto-DM call to action: red pill with a pulsing speech bubble."""
+    f = font(p.get("size", 46)); txt = p.get("text", "COMMENT"); kw = p.get("keyword", "")
+    fk = font(p.get("size", 46), "Poppins-Black.ttf")
+    w = text_w(txt, f) + (text_w(kw, fk) + 50 if kw else 0) + 150; h = p.get("size", 46) * 1.9
+    x, y = p.get("x", W / 2), p.get("y", 1640); pulse = 1 + 0.035 * math.sin(t * 6)
+    def d():
+        rrect(cv, -w / 2, -h / 2, w / 2, h / 2, h / 2, fill(col(p.get("color", "#E0303F"))))
+        bx = -w / 2 + 62
+        rrect(cv, bx - 30, -24, bx + 30, 18, 10, fill(col("#FFFFFF")))
+        q = skia.Path(); q.moveTo(bx - 14, 16); q.lineTo(bx - 22, 34); q.lineTo(bx + 2, 16); q.close(); cv.drawPath(q, fill(col("#FFFFFF")))
+        xx = bx + 50; draw_text(cv, txt, xx, h * 0.17, f, col("#FFFFFF"), anchor="l"); xx += text_w(txt, f) + 16
+        if kw:
+            kwW = text_w(kw, fk) + 30
+            rrect(cv, xx, -h / 2 + 14, xx + kwW, h / 2 - 14, 12, fill(col("#FFFFFF")))
+            draw_text(cv, kw, xx + 15, h * 0.17, fk, col(p.get("color", "#E0303F")), anchor="l")
+    _with(cv, x, y, sc * pulse, d)
 
 
 PROPS = {"pill": _pill, "big": _big, "meter": _meter, "icon": _icon, "stat": _stat, "grid": _grid,
-         "ruler": _ruler, "slider": _slider, "badge": _badge}
+         "ruler": _ruler, "slider": _slider, "badge": _badge, "chapter": _chapter, "source": _source,
+         "stamp": _stamp, "cta": _cta}
+
+def _question(cv, p, t, sc, W, H):
+    """Big bold question hook (science-explainer style): words drop in one by one, key words in yellow,
+    then the block holds. "lines": ["DAL PAR NIMBU", "KYUN NICHODTE", "HAIN?"], "hi": ["NIMBU"]."""
+    lines = p.get("lines") or [p.get("text", "")]; size = p.get("size", 104)
+    f = font(size, "Poppins-Black.ttf")
+    widest = max(text_w(ln, f) + size * 0.3 for ln in lines)
+    if widest > W - 140:   # auto-fit: keep every line inside the frame with a margin
+        size = size * (W - 140) / widest; f = font(size, "Poppins-Black.ttf")
+    lh = size * 1.08; y0 = p.get("y", 520); t0 = p.get("t0", 0)
+    step = p.get("word_step", 0.12); hi = {w.upper().strip("?!.,") for w in p.get("hi", [])}
+    k = 0
+    for i, ln in enumerate(lines):
+        words = ln.split(); sp = size * 0.28
+        total = sum(text_w(w, f) for w in words) + sp * (len(words) - 1)
+        x = W / 2 - total / 2; y = y0 + i * lh
+        for w in words:
+            a = clamp((t - t0 - k * step) / 0.16); k += 1
+            if a > 0:
+                ww = text_w(w, f); z = 1.35 - 0.35 * smooth(a)
+                cv.save(); cv.translate(x + ww / 2, y - size * 0.35); cv.scale(z, z); cv.translate(-(x + ww / 2), -(y - size * 0.35))
+                c = col(p.get("hi_color", "#FFD23F")) if w.upper().strip("?!.,") in hi else col(p.get("color", "#FFFFFF"))
+                sh = stroke(col("#000000", int(200 * a)), size * 0.16); sh.setStrokeJoin(skia.Paint.kRound_Join)
+                cv.drawString(w, x, y, f, sh)
+                cv.drawString(w, x, y, f, fill(skia.ColorSetA(c, int(255 * a))))
+                cv.restore()
+            x += text_w(w, f) + sp
+
+
+def _xray(cv, p, t, sc, W, H):
+    """X-ray lens over the character's body: a glowing ring, a cut-away inside ("blood" vessel with
+    flowing cells, or "bone"), a scan line, and its own props (e.g. workers) drawn clipped inside.
+    {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood", "props": [{worker...}]}"""
+    x, y, r = p.get("x", W / 2), p.get("y", 1180), p.get("r", 230) * sc
+    ring = col(p.get("ring", "#5CF2C8"))
+    oval(cv, x, y, r * 1.25, r * 1.25, fill(skia.ColorSetA(ring, 50), blur=40))
+    cv.save(); clip = skia.Path(); clip.addCircle(x, y, r); cv.clipPath(clip, doAntiAlias=True)
+    kind = p.get("inside", "blood")
+    if kind == "blood":
+        cv.drawRect(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), fill(col("#3A0E18")))
+        rrect(cv, x - r - 20, y - r * 0.55, x + r + 20, y + r * 0.55, r * 0.5, fill(col("#8E1B2C")))
+        rrect(cv, x - r - 20, y - r * 0.42, x + r + 20, y + r * 0.42, r * 0.4, fill(col("#B3263A")))
+        for i in range(9):   # red cells drifting along the vessel
+            cx = x - r + ((t * 90 + i * 70) % (2 * r + 80)) - 40; cy = y + ((i * 37) % 120 - 60) * r / 230
+            oval(cv, cx, cy, 26 * r / 230, 18 * r / 230, fill(col("#E5484D"))); oval(cv, cx, cy, 11 * r / 230, 7 * r / 230, fill(col("#B3263A")))
+    elif kind == "milk":   # inside a glass of milk: creamy white with rising bubbles
+        cv.drawRect(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), fill(col("#F6F1E7")))
+        for i in range(10):
+            bx = x - r + (i * 53) % (2 * r); by = y + r - ((t * 60 + i * 41) % (2 * r))
+            oval(cv, bx, by, 9 * r / 230, 9 * r / 230, stroke(col("#D9CDB6"), 3))
+    elif kind == "bone":
+        cv.drawRect(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), fill(col("#0E1A2B")))
+        rrect(cv, x - r - 20, y - r * 0.32, x + r + 20, y + r * 0.32, r * 0.2, fill(col("#E9DFC9")))
+    else:
+        cv.drawRect(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), fill(col("#0E1A2B")))
+    draw_props(cv, p.get("props"), t, W, H)
+    sy = y - r + ((t * 0.7) % 1.0) * 2 * r   # scan line
+    cv.drawRect(skia.Rect.MakeLTRB(x - r, sy - 3, x + r, sy + 3), fill(skia.ColorSetA(ring, 120), blur=4))
+    cv.restore()
+    oval(cv, x, y, r, r, stroke(ring, 8)); oval(cv, x, y, r + 14, r + 14, stroke(skia.ColorSetA(ring, 90), 3))
+    if p.get("label"):
+        f = font(30); w = text_w(p["label"], f) + 34
+        rrect(cv, x - w / 2, y + r - 4, x + w / 2, y + r + 42, 12, fill(col("#0E1322")))
+        draw_text(cv, p["label"], x, y + r + 30, f, ring)
+
+PROPS.update({"question": _question, "xray": _xray})
+
+from .toon2d_workers import draw_worker as _worker, draw_bone_site as _bone_site  # noqa: E402
+PROPS.update({"worker": _worker, "bone_site": _bone_site})
 
 
 # ------------------------------------------------------------- top word captions (Parent Project style)
 
-def top_captions(cv, lines, t, W, y=300, size=54, max_words=3):
+def top_captions(cv, lines, t, W, y=300, size=54, max_words=3, backing=False):
     """Shows 1-3 words at a time near the top; the word being spoken is bold white, the rest grey.
     Uses line['caption'] (e.g. Roman Hinglish) if given, spread across the line, else the words list."""
     for ln in lines:
         if not (ln["t0"] - 0.05 <= t <= ln["t1"] + 0.15):
             continue
+        if ln.get("no_caption"):   # e.g. the question hook is already on screen in big type
+            return
         cap = ln.get("caption")
         if cap:
             ws = cap.split(); n = len(ws); span = (ln["t1"] - ln["t0"]) / max(1, n)
@@ -277,6 +424,8 @@ def top_captions(cv, lines, t, W, y=300, size=54, max_words=3):
         ws = [(w["w"], fb if start + i == idx else fr) for i, w in enumerate(chunk)]
         total = sum(text_w(w, f) for w, f in ws) + sp * (len(ws) - 1)
         x = W / 2 - total / 2
+        if backing:   # light backgrounds (sky): dark plate behind the words
+            rrect(cv, x - 26, y - size * 1.15, x + total + 26, y + size * 0.5, 16, fill(col("#0E1322", 190)))
         for i, (w, f) in enumerate(ws):
             on = start + i == idx
             hl = ln.get("highlight") and w.strip(".,!?").lower() in [h.lower() for h in ln["highlight"]]
@@ -284,6 +433,51 @@ def top_captions(cv, lines, t, W, y=300, size=54, max_words=3):
             if hl:
                 rrect(cv, x - 8, y - size * 0.95, x + ww + 8, y + size * 0.3, 6, fill(col("#2F4FD8")))
                 rrect(cv, x - 8, y - size * 0.95, x + ww + 8, y + size * 0.3, 6, stroke(col("#FFFFFF"), 2))
-            cv.drawString(w, x, y, f, fill(col("#FFFFFF") if on or hl else col("#B9BEC9")))
+            if on:   # the spoken word pops (quick scale settle) so the eye follows the voice
+                kk = clamp((t - (words[idx]["t0"])) / 0.14); z = 1.0 + 0.14 * math.sin(kk * math.pi)
+                cv.save(); cv.translate(x + ww / 2, y - size * 0.3); cv.scale(z, z); cv.translate(-(x + ww / 2), -(y - size * 0.3))
+                sh = stroke(col("#000000", 110), size * 0.12); sh.setStrokeJoin(skia.Paint.kRound_Join)
+                if not hl: cv.drawString(w, x, y, f, sh)
+                cv.drawString(w, x, y, f, fill(col("#FFFFFF")))
+                cv.restore()
+            else:
+                cv.drawString(w, x, y, f, fill(col("#FFFFFF") if hl else col("#B9BEC9")))
             x += ww + sp
         return
+
+
+# ------------------------------------------------------------- sound cues (quality pass)
+
+EVENT_KIND = {"pill": "pop", "icon": "pop", "stat": "pop_big", "big": "stamp", "chapter": "swish", "meter": "riser",
+              "grid": "pop", "ruler": "swish", "slider": "swish", "stamp": "stamp", "cta": "ding", "question": "word",
+              "xray": "scan", "source": None, "badge": None}
+
+
+def prop_events(props, dur, _depth=0):
+    """[(t, kind, x)] in scene seconds for every prop that enters, so the audio lands on the visual beat."""
+    from .toon2d_workers import worker_events, bone_site_events
+    ev = []
+    for p in props or []:
+        k = p.get("type"); t0 = p.get("t0", 0.0); x = p.get("x", 540)
+        if k == "worker": ev += worker_events(p, dur)
+        elif k == "bone_site": ev += [(t0, "pop", x)] + bone_site_events(p, dur)
+        elif k == "question":
+            n = sum(len(l.split()) for l in (p.get("lines") or [p.get("text", "")]))
+            ev += [(t0 + i * p.get("word_step", 0.12), "word", 540) for i in range(n)]
+        elif k == "badge":
+            if p.get("unlock_at") is not None: ev.append((p["unlock_at"] + 0.05, "unlock", W_DEFAULT - 120))
+        elif k == "meter":
+            r0, r1 = p.get("ramp", [t0 + 0.3, t0 + 1.5]); ev += [(t0, "pop", x), (r0, "riser", x)]
+        elif EVENT_KIND.get(k):
+            ev.append((t0 + (0.0 if k != "stamp" else 0.2), EVENT_KIND[k], x))
+        if k == "xray" and _depth < 2:
+            ev += prop_events(p.get("props"), dur, _depth + 1)
+    # props that share a beat get one cue
+    ev.sort(); out = []
+    for e in ev:
+        if out and e[1] == out[-1][1] and e[0] - out[-1][0] < 0.06: continue
+        out.append(e)
+    return out
+
+
+W_DEFAULT = 1080

@@ -6,7 +6,7 @@ Whisper alignment is unreliable). Providers are pluggable: kokoro (default, Apac
 parler (AI4Bharat Indic Parler-TTS, Apache-2.0, heavier, more natural Hindi), file (pre-recorded
 clips at niches/<n>/episodes/<id>/voice/<key>.wav, e.g. a human or paid TTS later).
 """
-import importlib, json, re
+import importlib, json, os, re
 import numpy as np
 import soundfile as sf
 from .. import templates
@@ -59,6 +59,14 @@ class Voices:
     def __init__(self, vcfg, ep, niche):
         self.ep, self.niche, self.cache = ep, niche, {}
         sp = dict(vcfg.get("speakers") or {})
+        # narrator gender/voice switch: voice.narrator = "female" | "male" picks voice.presets.<name>;
+        # REEL_NARRATOR=male (env) overrides it for one run, e.g. to render both and listen.
+        pick = os.environ.get("REEL_NARRATOR") or vcfg.get("narrator")
+        if pick:
+            preset = (vcfg.get("presets") or {}).get(pick)
+            if preset is None:
+                raise SystemExit(f"voice.narrator={pick!r} but no voice.presets.{pick} in niche.yaml")
+            sp["narrator"] = {**sp.get("narrator", {}), **preset}
         for who, o in (ep.get("voices") or {}).items():  # per-episode overrides
             sp[who] = {**sp.get(who, {}), **o}
         self.vcfg = {**vcfg, "speakers": sp}

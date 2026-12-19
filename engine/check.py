@@ -5,7 +5,8 @@ Checks: template schema, every number/claim backed by a sourced fact (url + quot
 """
 import difflib, re
 import requests
-from . import templates
+from . import templates, BUILD, HARD_MAX_S
+import json
 from .voice import spoken
 
 SKIP_KEYS = {"facts", "_path", "features", "source_signal", "visual", "status", "id", "niche", "template", "assets"}
@@ -22,6 +23,12 @@ def texts(obj, path=""):
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
             yield from texts(v, f"{path}[{i}]")
+
+
+def _mtime(p):
+    import os
+    try: return os.path.getmtime(p)
+    except Exception: return 0
 
 
 def est_seconds(text, lang):
@@ -95,8 +102,17 @@ def check(ep, niche, online=False):
     # --- length / format ---
     lang = niche.get("language", "hi")
     secs = sum(est_seconds(t, lang) for t in tpl.voice_lines(ep)) + 3
-    if secs > niche["max_duration_s"] + 3:
-        errors.append(f"script too long: ~{secs:.0f}s (max {niche['max_duration_s']}s)")
+    tl_path = BUILD / niche.slug / str(ep.get("id")) / "timeline.json"
+    if tl_path.exists() and tl_path.stat().st_mtime >= max(_mtime(ep.get("_path")), 0):
+        secs, how = json.load(open(tl_path, encoding="utf-8"))["duration"], "rendered voice"   # real length beats the estimate
+    else:
+        how = "estimate"
+    if secs >= HARD_MAX_S:
+        errors.append(f"reel is {secs:.1f}s ({how}); every reel must be under {HARD_MAX_S:.0f}s. Cut lines or a scene")
+    elif secs > min(niche["max_duration_s"], HARD_MAX_S):
+        errors.append(f"script too long: ~{secs:.0f}s ({how}; this page's max is {niche['max_duration_s']}s)")
+    if niche["max_duration_s"] >= HARD_MAX_S:
+        errors.append(f"niche max_duration_s is {niche['max_duration_s']}; it must be under {HARD_MAX_S:.0f}")
     hook_s = est_seconds(tpl.hook_voice(ep), lang)
     if hook_s > 4.5:
         warns.append(f"hook voice ~{hook_s:.1f}s; aim for <= 3.5s")

@@ -61,7 +61,8 @@
      "caption": "aapka 9 saal ka bachcha raat ko kitne ghante sota hai?",
      "highlight": [
       "ghante"
-     ]
+     ],
+     "number_ok": "age callout, not a claim"
     }
    ]
   },
@@ -114,7 +115,8 @@
       "ghante"
      ]
     }
-   ]
+   ],
+   "fact": "aasm"
   },
   {
    "bg": "stage_dark",

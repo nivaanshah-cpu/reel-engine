@@ -82,6 +82,55 @@ def rgrad(cx, cy, r, c0, c1):
     return skia.GradientShader.MakeRadial(skia.Point(cx, cy), r, [c0, c1])
 
 
+# ------------------------------------------------------------------ lighting (quality pass)
+# Key light from the top-left, a warm/cool rim from the back-right. Everything stays flat-graphic
+# (no outlines, Parent Project look) but gets a cel shadow, a soft top light and a rim, which is what
+# makes flat characters read as "finished" instead of "clip-art".
+
+RIM = {"warm": "#FFE3B3", "cool": "#A9D4FF", "day": "#FFFFFF"}
+
+
+def cel(cv, path, base, rim="warm", shadow=0.74, rim_w=None, spec=True, cool_shadow="#2A2350"):
+    """Paint `path` (already drawn flat or not) with: top-lit gradient, a cel-shadow crescent on the
+    lower-right, a rim light on the right edge and a specular dot top-left. base = hex colour."""
+    b = path.getBounds(); w, h = b.width(), b.height()
+    g = fill(col("#000000")); g.setShader(vgrad(b.top(), b.bottom(), col(base, k=1.07), col(base, k=0.9)))
+    cv.drawPath(path, g)
+    cv.save(); cv.clipPath(path, doAntiAlias=True)
+    # cel shadow: the shape minus itself shifted up-left
+    off = skia.Path(path); off.offset(-0.16 * w, -0.12 * h)
+    cres = skia.Op(path, off, skia.PathOp.kDifference_PathOp)
+    if cres is not None:
+        sp = fill(col(base, 255, shadow)); cv.drawPath(cres, sp)
+        cv.drawPath(cres, fill(col(cool_shadow, 40)))
+    # rim light: thin crescent on the right/top-right edge
+    rw = rim_w or max(3.0, 0.045 * w)
+    off2 = skia.Path(path); off2.offset(-rw, rw * 0.35)
+    rimp = skia.Op(path, off2, skia.PathOp.kDifference_PathOp)
+    if rimp is not None and rim:
+        cv.drawPath(rimp, fill(col(RIM.get(rim, rim), 190)))
+    # soft top-left key light
+    if spec:
+        oval(cv, b.left() + 0.3 * w, b.top() + 0.22 * h, 0.2 * w, 0.12 * h, fill(col("#FFFFFF", 70), blur=max(2, 0.05 * w)))
+        oval(cv, b.left() + 0.26 * w, b.top() + 0.17 * h, 0.05 * w, 0.03 * h, fill(col("#FFFFFF", 170)))
+    cv.restore()
+
+
+def squash(t, t0, amt=0.22, freq=22.0, damp=7.0):
+    """Damped squash/stretch after an impact at t0: returns (sx, sy) about the feet (volume kept)."""
+    d = t - t0
+    if d < 0 or d > 1.2: return 1.0, 1.0
+    sy = 1 - amt * math.exp(-d * damp) * math.cos(d * freq)
+    return 1 / math.sqrt(sy), sy
+
+
+def ease_out_back(k, s=1.70158):
+    k = clamp(k) - 1; return 1 + (s + 1) * k ** 3 + s * k ** 2
+
+
+def ease_out_cubic(k): k = clamp(k); return 1 - (1 - k) ** 3
+
+
 # ------------------------------------------------------------------ cast
 
 DEFAULT_CAST = {
@@ -164,6 +213,9 @@ class Character:
         self.mouth = 0.0
         self.snap = False
         self.outline = True
+        self.lit = False          # quality pass: cel shadow + rim light on face/torso
+        self.rim = "warm"
+        self.enter = None         # scene time the character drops in (squash on landing)
         self.phase = (hash(who) % 100) / 17.0
         self.rng = np.random.default_rng(abs(hash(who)) % 2 ** 32)
         self.blinks = self._blink_times(120)
@@ -253,6 +305,16 @@ class Character:
         cv.scale(self.scale, self.scale)
         # ground shadow
         oval(cv, 0, 0, 1.25 * u, 0.16 * u, fill(col("#000000", 55), blur=10))
+        if self.lit:
+            oval(cv, 0, 0, 0.8 * u, 0.07 * u, fill(col("#000000", 70), blur=4))
+        if self.enter is not None and not self.snap:   # drop in + squash/stretch on landing
+            d = t - self.enter
+            if d < 0.2:
+                cv.translate(0, -2.2 * u * (1 - max(0, d) / 0.2) ** 2); cv.scale(0.92, 1.1)
+            else:
+                sx_, sy_ = squash(t, self.enter + 0.2, 0.14, 20, 7); cv.scale(sx_, sy_)
+        if self.lit and talk_pulse:
+            cv.scale(1 - 0.012 * talk_pulse, 1 + 0.02 * talk_pulse)
         hair = s.get("hair", {})
         hc = sk["head_cy"] + bob
         # back hair layers (behind body)
@@ -311,6 +373,8 @@ class Character:
         top = s.get("top", {}); c = top.get("color", "#888888")
         p, hem = self._torso_path(sk)
         cv.drawPath(p, fill(col(c)))
+        if self.lit:
+            cel(cv, p, c, self.rim, shadow=0.8, spec=False)
         self._torso_p = p
         cv.save(); cv.clipPath(p, doAntiAlias=True)
         pat, pc = top.get("pattern"), top.get("pattern_color", "#FFFFFF")
@@ -436,6 +500,9 @@ class Character:
         face.cubicTo(-0.5 * u, hc + 1.18 * u, -0.98 * u, hc + 0.85 * u, -1.0 * u, hc)
         face.close()
         cv.drawPath(face, fill(col(skin)))
+        if self.lit:
+            cel(cv, face, skin, self.rim, shadow=0.86, spec=False, rim_w=0.07 * u)
+            oval(cv, -0.45 * u + fx, hc - 0.55 * u, 0.32 * u, 0.16 * u, fill(col("#FFFFFF", 40), blur=0.08 * u))
         if self.outline: cv.drawPath(face, stroke(col(skin, k=0.6), 0.045 * u))
         cv.save(); cv.clipPath(face, doAntiAlias=True)
         oval(cv, -turn * 1.6 * u - 0.9 * u * (1 if self.facing >= 0 else -1) * (abs(self.facing) > 0), hc + 0.2 * u, 0.5 * u, 1.4 * u,
@@ -760,7 +827,39 @@ def bg_stage(cv, W, H, tint="#2B2620", floor_y=1440, **k):
         oval(cv, rng.uniform(0, W), rng.uniform(150, floor_y), 2.2, 2.2, fill(col("#FFFFFF", 70)))
 
 
+def bg_sky(cv, W, H, floor_y=1440, **k):
+    """Bright payoff scene: day sky, sun, clouds, grass. The reference reels cut from the dark stage
+    to this when the answer lands."""
+    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#4FB3F2"), col("#CFEFFF")))
+    cv.drawRect(skia.Rect.MakeWH(W, H), p)
+    oval(cv, W - 190, 380, 210, 210, fill(col("#FFF3B0", 90), blur=50))
+    oval(cv, W - 190, 380, 92, 92, fill(col("#FFE066")))
+    for i in range(12):
+        a = i * math.pi / 6
+        lin(cv, W - 190 + 118 * math.cos(a), 380 + 118 * math.sin(a), W - 190 + 150 * math.cos(a), 380 + 150 * math.sin(a),
+            stroke(col("#FFE066"), 10))
+    for (cx, cy, s) in [(210, 560, 1.0), (560, 330, 0.7), (380, 860, 0.8)]:
+        for dx, dy, r in [(-60, 10, 52), (0, -18, 66), (64, 8, 50), (0, 22, 56)]:
+            oval(cv, cx + dx * s, cy + dy * s, r * s, r * s, fill(col("#FFFFFF", 235)))
+    hp = skia.Path(); hp.moveTo(0, floor_y - 40); hp.quadTo(W * 0.3, floor_y - 170, W * 0.62, floor_y - 60)
+    hp.quadTo(W * 0.85, floor_y - 10, W, floor_y - 110); hp.lineTo(W, H); hp.lineTo(0, H); hp.close()
+    cv.drawPath(hp, fill(col("#7BCB5A")))
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#5DB548")))
+    lin(cv, 0, floor_y, W, floor_y, stroke(col("#4A9A3A"), 4))
+    rng = np.random.default_rng(9)
+    for _ in range(40):
+        x, y = rng.uniform(0, W), rng.uniform(floor_y + 20, H - 40)
+        lin(cv, x, y, x - 6, y - 22, stroke(col("#3F8F34"), 4)); lin(cv, x, y, x + 6, y - 20, stroke(col("#3F8F34"), 4))
+    for _ in range(9):
+        x, y = rng.uniform(40, W - 40), rng.uniform(floor_y + 40, H - 120)
+        for j in range(5):
+            a = j * 2 * math.pi / 5
+            oval(cv, x + 10 * math.cos(a), y + 10 * math.sin(a), 8, 8, fill(col(["#FFFFFF", "#FFD23F", "#FF8FB1"][_ % 3])))
+        oval(cv, x, y, 6, 6, fill(col("#F59E0B")))
+
+
 BACKGROUNDS = {
+    "sky_bright": (bg_sky, None),
     "stage_dark": (bg_stage, None),
     "stage_blue": (lambda cv, W, H: bg_stage(cv, W, H, tint="#1C2740"), None),
     "stage_plum": (lambda cv, W, H: bg_stage(cv, W, H, tint="#2C1F33"), None),
@@ -829,8 +928,51 @@ def _camera(scene, chars, t, dur, W, H):
     return 1.0, W / 2, H * 0.55
 
 
-def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920)):
+def _camera_fx(scene, t, z, cx, cy, first):
+    """Quality pass: a slow hand-held float on every shot, plus a punch-in on the cut into each scene
+    (Parent Project / explainer reels cut on the beat with a quick scale settle)."""
+    fl = scene.get("float", 1.0)
+    z *= 1 + fl * (0.012 + 0.006 * math.sin(t * 0.7 + 0.3))
+    cx += fl * 7 * math.sin(t * 0.47); cy += fl * 5 * math.sin(t * 0.61 + 1.1)
+    intro = scene.get("intro", "none" if first else "punch")
+    if intro == "punch":
+        k = ease_out_cubic(t / 0.42); z *= 1 + 0.09 * (1 - k)
+    elif intro == "drop":
+        k = ease_out_back(t / 0.5); cy -= 120 * (1 - k)
+    return z, cx, cy
+
+
+DUST = np.random.default_rng(11).uniform(0, 1, (34, 4))
+
+
+def _dust(cv, t, W, H, day=False):
+    """Slow floating specks in the spotlight so the stage never sits perfectly still."""
+    for (u, v, sp, sz) in DUST:
+        x = (u * W + 18 * math.sin(t * 0.4 + v * 9)) % W
+        y = (v * H * 0.75 + 120 - t * (8 + 14 * sp)) % (H * 0.75) + 100
+        a = int((40 if day else 70) * (0.5 + 0.5 * math.sin(t * (0.8 + sp) + u * 7)))
+        oval(cv, x, y, 1.6 + 2.4 * sz, 1.6 + 2.4 * sz, fill(col("#FFFFFF" if day else "#FFE8C8", a)))
+
+
+def scene_events(scene, lines, duration):
+    """Sound-design cues for one scene, in scene seconds: [{t, kind, x}]. The audio stage
+    (engine/audio/sfx.py) turns these into pops, whooshes, steps, clanks, stamps and dings."""
+    from . import toon2d_props as P
+    ev = [] if scene.get("intro", "punch") == "none" else [(0.0, "whoosh", 540)]
+    ev += P.prop_events(scene.get("props"), duration)
+    out = [{"t": round(t, 3), "kind": k, "x": round(x)} for t, k, x in ev if 0 <= t < duration]
+    return sorted(out, key=lambda e: e["t"])
+
+
+def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920), stills=None, first=None):
+    """Writes out_path (mp4) and out_path + '.events.json' (sound cues). stills=[t, ...] writes PNGs
+    next to out_path instead of a video (quick look checks)."""
     W, H = size
+    if first is None:
+        first = scene.get("_index", 1) == 0
+    import json
+    if not stills:
+        Path(str(out_path) + ".events.json").write_text(json.dumps(scene_events({**scene, **({"intro": "none"} if first and "intro" not in scene else {})}, lines, duration)))
     cast = load_cast(assets_dir)
     bgname = scene.get("bg", "living_room_evening")
     bg_png = Path(assets_dir or ".") / "bg" / f"{bgname}.png"
@@ -839,8 +981,9 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920))
     bg_pic = None if bg_img else record(draw_bg, W, H)
     fg_pic = record(draw_fg, W, H) if draw_fg else None
     floor = H * 0.8 + 140 if bgname not in ("balcony_night",) else 1600
-    minimal = scene.get("style") == "minimal" or bgname.startswith("stage")
-    if bgname.startswith("stage"):
+    flat = bgname.startswith("stage") or bgname.startswith("sky")   # explainer look: small flat characters
+    minimal = scene.get("style") == "minimal" or flat
+    if flat:
         floor = 1440
     specs = scene.get("characters", [])
     chars = []
@@ -852,16 +995,24 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920))
         ch = Character(c["who"], cast[c["who"]], x, floor + (8 if cast[c["who"]].get("build") == "kid" else 0),
                        c.get("scale", 0.72 if minimal else 1.0), facing)
         ch.outline = not minimal
+        ch.lit = scene.get("lit", True)
+        ch.rim = "day" if bgname.startswith("sky") else ("cool" if bgname == "stage_blue" else "warm")
+        ch.enter = c.get("enter", 0.0 if minimal else None)
         chars.append((ch, c))
+    for p in scene.get("props") or []:   # rim colour of workers follows the stage light
+        if p.get("type") in ("worker",) and "rim" not in p:
+            p["rim"] = "day" if bgname.startswith("sky") else ("cool" if bgname == "stage_blue" else "warm")
     surf = skia.Surface(W, H)
     n = max(1, int(round(duration * FPS)))
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}",
+    frames = [round(x * FPS) for x in stills] if stills else range(n)
+    ff = None if stills else subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
                            "-pix_fmt", "yuv420p", str(out_path)], stdin=subprocess.PIPE)
-    for i in range(n):
+    for i in frames:
         t = i / FPS
         cv = surf.getCanvas(); cv.clear(skia.ColorWHITE)
         z, cx, cy = _camera(scene, [c for c, _ in chars], t, duration, W, H)
+        z, cx, cy = _camera_fx(scene, t, z, cx, cy, first)
         cx = clamp(cx, W / (2 * z), W - W / (2 * z)); cy = clamp(cy, H / (2 * z), H - H / (2 * z))
         cv.save()
         cv.translate(W / 2, H * 0.5); cv.scale(z, z); cv.translate(-cx, -cy)
@@ -881,17 +1032,25 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920))
             ch.draw(cv, t, pose, expr, speaking=ln is not None, mouth_open=m, look_dx=look_dx, talk_pulse=pulse)
         if fg_pic:
             cv.drawPicture(fg_pic)
+        if flat:
+            _dust(cv, t, W, H, day=bgname.startswith("sky"))
         cv.restore()
         if scene.get("props") or scene.get("captions") == "top":
             from . import toon2d_props as P
             P.draw_props(cv, scene.get("props"), t, W, H)
             if scene.get("captions") == "top":
-                P.top_captions(cv, lines, t, W, y=scene.get("caption_y", 300))
+                P.top_captions(cv, lines, t, W, y=scene.get("caption_y", 300),
+                               backing=scene.get("caption_backing", bgname.startswith("sky")))
         # soft vignette
-        vg = fill(col('#000000')); vg.setShader(rgrad(W / 2, H * 0.5, H * 0.75, col("#000000", 0), col("#000000", 70)))
+        vg = fill(col('#000000')); vg.setShader(rgrad(W / 2, H * 0.5, H * 0.75, col("#000000", 0), col("#000000", 30 if bgname.startswith("sky") else 70)))
         cv.drawRect(skia.Rect.MakeWH(W, H), vg)
-        ff.stdin.write(surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).tobytes())
-    ff.stdin.close(); ff.wait()
+        img = surf.makeImageSnapshot()
+        if stills:
+            img.save(f"{out_path}.{t:05.2f}.png", skia.kPNG)
+        else:
+            ff.stdin.write(img.toarray(colorType=skia.kRGBA_8888_ColorType).tobytes())
+    if ff:
+        ff.stdin.close(); ff.wait()
     return out_path
 
 
