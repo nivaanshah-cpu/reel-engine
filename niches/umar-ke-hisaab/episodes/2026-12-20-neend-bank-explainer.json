@@ -1,0 +1,309 @@
+{
+ "id": "2026-12-20-neend-bank-explainer",
+ "niche": "umar-ke-hisaab",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "sleep-bank-explainer",
+ "features": {
+  "topic_cluster": "sleep",
+  "hook_style": "age_callout",
+  "angle": "explainer",
+  "visual": "toon2d_stage"
+ },
+ "voices": {
+  "narrator": {
+   "kokoro": {
+    "voice": "hm_psi",
+    "speed": 1.12
+   }
+  }
+ },
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "stage_dark",
+   "camera": "push_in",
+   "captions": "top",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": "center",
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "text": "UMAR 9",
+     "y": 640,
+     "t0": 0.3
+    },
+    {
+     "type": "badge",
+     "text": "SAVE",
+     "t0": 0.1
+    },
+    {
+     "type": "icon",
+     "icon": "moon",
+     "label": "NEEND",
+     "x": 230,
+     "y": 900,
+     "t0": 1.4,
+     "ring": "#9B8CFF"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "आपका नौ साल का बच्चा, रात को कितने घंटे सोता है?",
+     "caption": "aapka 9 saal ka bachcha raat ko kitne ghante sota hai?",
+     "highlight": [
+      "ghante"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "stage_dark",
+   "camera": "static",
+   "captions": "top",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": "center",
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "text": "SAVE"
+    },
+    {
+     "type": "pill",
+     "text": "AASM · 2016",
+     "y": 560,
+     "color": "#2F6FEB",
+     "t0": 0.2
+    },
+    {
+     "type": "pill",
+     "text": "6-12 SAAL",
+     "y": 660,
+     "color": "#1F8A5B",
+     "t0": 2.2
+    },
+    {
+     "type": "big",
+     "text": "9-12 GHANTE",
+     "y": 1700,
+     "size": 118,
+     "t0": 4.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "अमेरिकन एकेडमी ऑफ़ स्लीप मेडिसिन के हिसाब से, छह से बारह साल के बच्चों को, रोज़ नौ से बारह घंटे की नींद चाहिए।",
+     "caption": "American Academy of Sleep Medicine ke hisaab se, 6 se 12 saal ke bachchon ko roz 9 se 12 ghante neend chahiye.",
+     "highlight": [
+      "12",
+      "ghante"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "stage_dark",
+   "camera": "static",
+   "captions": "top",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": 330,
+     "expr": "sleepy",
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "text": "SAVE"
+    },
+    {
+     "type": "meter",
+     "label": "NEEND BANK",
+     "x": 790,
+     "y": 1060,
+     "v0": 0.12,
+     "v1": 0.9,
+     "t0": 0.2,
+     "ramp": [
+      0.8,
+      3.6
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "NEEND = BANK ACCOUNT",
+     "y": 640,
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "नींद को एक बैंक समझिए। हर रात की नींद, शरीर के अकाउंट में जमा होती है।",
+     "caption": "neend ko ek bank samjho. har raat ki neend, body ke account mein jama hoti hai.",
+     "highlight": [
+      "bank"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "stage_dark",
+   "camera": "static",
+   "captions": "top",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "shrug",
+     "pos": 330,
+     "expr": "worried",
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "text": "SAVE"
+    },
+    {
+     "type": "meter",
+     "label": "NEEND BANK",
+     "x": 790,
+     "y": 1060,
+     "v0": 0.9,
+     "v1": 0.45,
+     "warn_below": 0.6,
+     "t0": 0,
+     "ramp": [
+      0.6,
+      3.2
+     ]
+    },
+    {
+     "type": "icon",
+     "icon": "bag",
+     "label": "SCHOOL",
+     "x": 170,
+     "y": 620,
+     "t0": 0.5,
+     "ring": "#5B8CFF"
+    },
+    {
+     "type": "icon",
+     "icon": "book",
+     "label": "TUITION",
+     "x": 400,
+     "y": 560,
+     "t0": 1.1,
+     "ring": "#5B8CFF"
+    },
+    {
+     "type": "icon",
+     "icon": "phone",
+     "label": "PHONE",
+     "x": 630,
+     "y": 620,
+     "t0": 1.8,
+     "ring": "#E5484D",
+     "icon_color": "#FF8A8A"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पर स्कूल, ट्यूशन, और फ़ोन... ये सब चुपके से घंटे खा जाते हैं।",
+     "caption": "par school, tuition aur phone... ye sab chupke se ghante kha jaate hain.",
+     "highlight": [
+      "phone"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "stage_dark",
+   "camera": "push_in",
+   "captions": "top",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": "center",
+     "expr": "happy",
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "text": "SAVE"
+    },
+    {
+     "type": "icon",
+     "icon": "clock",
+     "label": "SONE KA TIME",
+     "x": 540,
+     "y": 640,
+     "t0": 0.3,
+     "ring": "#B8F03C",
+     "icon_color": "#B8F03C"
+    },
+    {
+     "type": "pill",
+     "text": "COMMENT KAREIN: SONE KA TIME",
+     "y": 1700,
+     "color": "#E0303F",
+     "t0": 2.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "आज रात से सोने का टाइम फ़िक्स कीजिए। और कमेंट में लिखिए, आपका बच्चा कितने बजे सोता है?",
+     "caption": "aaj raat se sone ka time fix kijiye. aur comment mein likhiye, aapka bachcha kitne baje sota hai?",
+     "highlight": [
+      "comment"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "aasm",
+   "claim": "Children 6-12 years should sleep 9-12 hours per 24 hours (AASM consensus, endorsed by AAP).",
+   "source": "Paruthi S et al., American Academy of Sleep Medicine consensus, J Clin Sleep Med 2016;12(6):785-786",
+   "url": "https://jcsm.aasm.org/doi/10.5664/jcsm.5866",
+   "quote": "Children 6 to 12 years of age should sleep 9 to 12 hours per 24 hours on a regular basis to promote optimal health."
+  }
+ ],
+ "caption": {
+  "text": "आपका 9 साल का बच्चा रात को कितने घंटे सोता है? 😴\n\n6–12 साल: रोज़ 9–12 घंटे नींद (American Academy of Sleep Medicine, 2016)।\nस्कूल, ट्यूशन और फ़ोन चुपके से घंटे खा जाते हैं, इसलिए सोने का टाइम फ़िक्स कीजिए।\n\nकमेंट में लिखिए: आपका बच्चा कितने बजे सोता है? 👇",
+  "hashtags": [
+   "#parentingindia",
+   "#indianparents",
+   "#hindiparenting",
+   "#childsleep"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

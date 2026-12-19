@@ -8,7 +8,11 @@ Episode fields:
   scenes  [{id, bg, time?, camera?, characters: [{who, pose, pos, expr?, look?}],
             lines: [{speaker, text, voice?}]}]  voice = spoken form if different from text
   lesson  {text, voice, fact?, chip?}           optional; narrator, shown as a card over the last scene
-  outro   {save, comment, voice, speaker?}      speaker can be a character (e.g. the kid asks viewers to comment)
+  outro   {save, comment, voice, speaker?}      optional; speaker can be a character (e.g. the kid asks viewers to comment)
+  voices  {<speaker>: {kokoro: {voice, speed}, pitch}}   optional per-episode voice overrides
+  bottom_captions: false                        skip our captions everywhere (e.g. all scenes use top captions)
+Scene extras (toon2d): style "minimal" / bg "stage_*", props [...] (engine/visuals/toon2d_props.py),
+captions "top" with per-line caption (Roman Hinglish) + highlight [words].
 Scene lines may carry pose/expr; characters may carry expr/look (see engine/visuals/toon2d.py).
 """
 import importlib, subprocess
@@ -30,7 +34,6 @@ def validate(ep):
         for l in s.get("lines", []):
             if l.get("speaker") not in whos | {"narrator"}: e.append(f"scene {i}: speaker {l.get('speaker')!r} not in characters")
     if ep.get("lesson") and not ep["lesson"].get("text"): e.append("lesson needs text")
-    if not ep.get("outro", {}).get("voice"): e.append("needs outro.voice")
     return e
 
 
@@ -44,7 +47,10 @@ def voice_script(ep, pause):
         s[-1]["pause"] = pause["between"] + 0.25
     if ep.get("lesson"):
         s.append({"key": "lesson", "text": ep["lesson"]["voice"], "speaker": "narrator", "pause": pause["between"]})
-    s.append({"key": "outro", "text": ep["outro"]["voice"], "speaker": ep["outro"].get("speaker", "narrator"), "pause": pause["end"]})
+    if ep.get("outro", {}).get("voice"):
+        s.append({"key": "outro", "text": ep["outro"]["voice"], "speaker": ep["outro"].get("speaker", "narrator"), "pause": pause["end"]})
+    else:
+        s[-1]["pause"] = pause["end"]
     return s
 
 
@@ -65,7 +71,7 @@ def scene_windows(ep, tl):
         rel = []
         for j, l in enumerate(sc["lines"]):
             s = seg[f"s{i}l{j}"]
-            rel.append({"speaker": l["speaker"], "text": l["text"], **{k: l[k] for k in ("pose", "expr") if k in l}, "t0": round(s["t0"] - a, 3), "t1": round(s["t1"] - a, 3),
+            rel.append({"speaker": l["speaker"], "text": l["text"], **{k: l[k] for k in ("pose", "expr", "caption", "highlight") if k in l}, "t0": round(s["t0"] - a, 3), "t1": round(s["t1"] - a, 3),
                         "words": [{"w": w["w"], "t0": round(w["t0"] - a, 3), "t1": round(w["t1"] - a, 3)} for w in s["words"]]})
         out.append((sc, a, b, rel))
     return out
@@ -98,8 +104,11 @@ class Renderer:
         self.ep, self.n, self.tl, self.bg = ep, niche, tl, background
         self.th = Theme(niche); self.seg = {l["key"]: l for l in tl["lines"]}
         self.hook_end = (self.seg.get("hook") or self.seg["s0l0"])["t1"] + 0.2
+        # scenes with "captions": "top" get the renderer's word-by-word top captions instead of ours
+        top = [f"s{i}l{j}" for i, sc in enumerate(ep["scenes"]) if sc.get("captions") == "top" for j in range(len(sc["lines"]))]
+        if ep.get("bottom_captions") is False: top = [l["key"] for l in tl["lines"]]
         self.caps = Captions(tl, self.th.cap, self.th.P["highlight"], niche["captions"]["max_chars"], y=SAFE["bottom"] - 165,
-                             skip_keys=["hook", "lesson", "outro"])
+                             skip_keys=["hook", "lesson", "outro"] + top)
 
     def frame(self, t, cover=False):
         im = self.bg(t); th = self.th; ep = self.ep
@@ -107,7 +116,7 @@ class Renderer:
             out_p = 0 if cover else clamp((t - self.hook_end) / 0.4)
             if ep.get("hook", {}).get("lines"):
                 draw_hook(im, th, ep["hook"], self.seg.get("hook"), t, cover, y0=330, out_p=out_p)
-        les, o = self.seg.get("lesson"), self.seg["outro"]
+        les, o = self.seg.get("lesson"), self.seg.get("outro")
         p = prog(t, les["t0"] - 0.15, 0.4) if les else 0
         if p > 0:
             f = th.f("display", 62); lines = wrap(ep["lesson"]["text"], f, 820); hgt = 90 + 82 * len(lines)
@@ -117,7 +126,7 @@ class Renderer:
             ch = chip(th, ep["lesson"].get("chip", "सीख"))
             paste(im, card, (W - card.width) / 2, 520 - pad + 60 * (1 - ease_out(p)), clamp(p * 2), 0.9 + 0.1 * back_out(p))
             paste(im, ch, (W - ch.width) / 2, 470 + 60 * (1 - ease_out(p)), clamp(p * 2))
-        q = prog(t, o["t0"] - 0.1, 0.4)
+        q = prog(t, o["t0"] - 0.1, 0.4) if o else 0
         if q > 0:
             paste(im, save_button(th, ep["outro"].get("save", "सेव करें"), ep["outro"].get("comment", ""), t - o["t0"]), 0, 1050, clamp(q * 2))
         if not cover: self.caps.draw(im, t)
