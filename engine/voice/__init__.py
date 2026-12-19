@@ -2,9 +2,13 @@
 
 Each script line is synthesised separately, so line start/end times are exact. Word times inside a
 line are spread by spoken length (good enough for 1-3 word captions, and works for Hindi where
-Whisper alignment is unreliable). Providers are pluggable: kokoro (default, Apache-2.0, CPU),
-parler (AI4Bharat Indic Parler-TTS, Apache-2.0, heavier, more natural Hindi), file (pre-recorded
-clips at niches/<n>/episodes/<id>/voice/<key>.wav, e.g. a human or paid TTS later).
+Whisper alignment is unreliable). Captions never depend on the provider. Providers are pluggable:
+  kokoro      Apache-2.0, tiny, CPU, fast; robotic Hindi (old default)
+  veena       Maya Research Veena, Apache-2.0, free, natural Hindi/Hinglish; CPU-heavy (~10 min/reel)
+  elevenlabs  paid API (ELEVENLABS_API_KEY), most polished
+  parler      AI4Bharat Indic Parler-TTS, Apache-2.0, gated (HF_TOKEN)
+  file        pre-recorded clips at niches/<n>/episodes/<id>/voice/<key>.wav (a human, or any other TTS)
+Switch per page in niche.yaml (voice.narrator picks a preset) or per run with REEL_NARRATOR=<preset>.
 """
 import importlib, json, os, re
 import numpy as np
@@ -12,7 +16,8 @@ import soundfile as sf
 from .. import templates
 
 SR = 24000
-PROVIDERS = {"kokoro": "engine.voice.kokoro", "parler": "engine.voice.parler", "file": "engine.voice.file"}
+PROVIDERS = {"kokoro": "engine.voice.kokoro", "veena": "engine.voice.veena", "elevenlabs": "engine.voice.elevenlabs",
+             "parler": "engine.voice.parler", "file": "engine.voice.file"}
 
 _VOWEL_SIGNS = re.compile(r"[\u093e-\u094c\u0962\u0963]")
 
@@ -23,10 +28,33 @@ def _weight(w):
     return max(1.0, base - 0.5 * len(_VOWEL_SIGNS.findall(w))) + 1.2
 
 
-def word_times(text, t0, t1, lead=0.06, tail=0.1):
+def _voiced_clock(audio, hop=0.02, thr_db=-38.0):
+    """Cumulative voiced seconds per 20 ms frame, so word slots skip the pauses inside a line
+    (natural voices like Veena pause at commas; a straight split drifts by up to ~0.8 s)."""
+    n = int(hop * SR)
+    fr = audio[: len(audio) // n * n].reshape(-1, n)
+    db = 20 * np.log10(np.sqrt((fr ** 2).mean(1)) + 1e-9)
+    voiced = db > max(thr_db, db.max() - 32)
+    return np.concatenate([[0.0], np.cumsum(voiced) * hop]), hop
+
+
+def word_times(text, t0, t1, lead=0.06, tail=0.1, audio=None):
     words = text.split()
     if not words: return []
-    span = max(0.1, (t1 - tail) - (t0 + lead)); ws = [_weight(w) for w in words]; tot = sum(ws)
+    ws = [_weight(w) for w in words]; tot = sum(ws)
+    if audio is not None and len(audio) > SR // 10:
+        clock, hop = _voiced_clock(audio)
+        total = clock[-1]
+        if total > 0.2:
+            def at(v):  # voiced seconds -> line time
+                return t0 + float(np.searchsorted(clock, v, side="left")) * hop
+            out, acc = [], 0.0
+            for w, k in zip(words, ws):
+                a, b = acc / tot * total, (acc + k) / tot * total; acc += k
+                s0 = at(a + 1e-6) - (0.04 if not out else 0.0)
+                out.append({"w": w, "t0": round(max(t0, s0), 3), "t1": round(at(b), 3)})
+            return out
+    span = max(0.1, (t1 - tail) - (t0 + lead))
     out, t = [], t0 + lead
     for w, k in zip(words, ws):
         d = span * k / tot; out.append({"w": w, "t0": round(t, 3), "t1": round(t + d, 3)}); t += d
@@ -97,7 +125,7 @@ def build(ep, niche, out_dir):
         a = trim(a.astype(np.float32)); names.add(name)
         t0 = t; parts.append(a); t += len(a) / SR
         lines.append({"key": item["key"], "speaker": item.get("speaker"), "text": item["text"], "t0": round(t0, 3), "t1": round(t, 3),
-                      "words": word_times(_display(item["text"]), t0, t)})
+                      "words": word_times(_display(item["text"]), t0, t, audio=a)})
         parts.append(np.zeros(int(item["pause"] * SR), np.float32)); t += item["pause"]
     audio = np.concatenate(parts)
     sf.write(out_dir / "voice.wav", audio, SR)
