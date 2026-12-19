@@ -4,7 +4,7 @@ from engine import HARD_MAX_S, ROOT
 from engine.check import check
 from engine.config import Niche
 
-EP = ROOT / "niches/body-ke-andar/episodes/2026-12-21-calcium-builder-vitamin-d-delivery.json"
+EP = ROOT / "niches/kids-body-club/episodes/2026-12-21-calcium-builder-vitamin-d-delivery.json"
 
 
 def _ep():
@@ -12,14 +12,14 @@ def _ep():
 
 
 def test_sample_is_under_cap():
-    errors, _ = check(_ep(), Niche("body-ke-andar"))
+    errors, _ = check(_ep(), Niche("kids-body-club"))
     assert not [e for e in errors if "under 40" in e or "too long" in e], errors
 
 
 def test_long_script_fails():
     ep = _ep(); line = ep["scenes"][1]["lines"][0]
     ep["scenes"][1]["lines"] = [copy.deepcopy(line) for _ in range(6)]
-    errors, _ = check(ep, Niche("body-ke-andar"))
+    errors, _ = check(ep, Niche("kids-body-club"))
     assert any(f"under {HARD_MAX_S:.0f}s" in e for e in errors), errors
 
 

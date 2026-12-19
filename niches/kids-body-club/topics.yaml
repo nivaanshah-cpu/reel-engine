@@ -1,4 +1,4 @@
-# Topic bank for "Body ke Andar" (nutrients and body jobs as 2D workers; kids 7-12 + parents).
+# Topic bank for "Kids Body Club" (nutrients and body jobs as 2D workers; kids 7-12 + parents).
 # The daily planner picks from here when scouting finds nothing better; the learner groups by cluster.
 # status: ready         = claim + source checked 2026-12-19; quote is verbatim from the source page
 #         source_needed = good topic, but open a primary source and paste a verbatim quote before writing
@@ -15,7 +15,7 @@ topics:
       - {source: "NIH Office of Dietary Supplements, Calcium fact sheet for health professionals", url: "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/", quote: "Almost all (98%) calcium in the body is stored in the bones"}
       - {source: "NIH ODS, Vitamin D fact sheet", url: "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/", quote: "Vitamin D promotes calcium absorption in the gut"}
       - {source: "NIH ODS, Calcium fact sheet", url: "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/", quote: "Milk, yogurt, and cheese are rich natural sources of calcium"}
-    sample: niches/body-ke-andar/episodes/2026-12-21-calcium-builder-vitamin-d-delivery.json
+    sample: niches/kids-body-club/episodes/2026-12-21-calcium-builder-vitamin-d-delivery.json
 
   - id: bone-remodeling
     cluster: bones

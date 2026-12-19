@@ -1,4 +1,4 @@
-"""Nutrient 'workers' for toon2d explainers ("Body ke Andar"): small flat mascots with a role hat, a
+"""Nutrient 'workers' for toon2d explainers (Kids Body Club page): small flat mascots with a role hat, a
 symbol on the chest and a tool, that walk, bob, blink and talk. Plus the 'bone_site' prop (a big bone
 being built brick by brick, with optional remodelling: old bricks drop out, new ones go in).
 

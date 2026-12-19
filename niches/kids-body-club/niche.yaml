@@ -1,13 +1,13 @@
-# Niche pack: "Body ke Andar" (page 1, picked by Nivaan 2026-12-19).
+# Niche pack: "Kids Body Club" (page 1; concept "Body ke Andar" picked 2026-12-19, named Kids Body Club the same day).
 # Nutrients and body jobs explained as 2D workers inside a child's body (calcium = builder,
 # vitamin D = delivery, protein = bricks, iron = oxygen truck, sleep = night shift), for kids 7-12 and
 # their parents, in Hindi with Roman Hinglish captions. Format follows @theparentproject.co: dark
 # spotlight stage, word-by-word top captions, numbered chapter pills, "2 cheezein, last mein" lock
 # badge, on-screen source tag, cut to a bright sky for the payoff with a tilted lime stamp, under 40 s,
 # then a "Comment <KEYWORD>" auto-DM CTA.
-name: "Body ke Andar"
-handle: "@bodykeandar"             # placeholder until the account exists
-secrets_prefix: BKA                # GitHub secrets IG_USER_ID_BKA, IG_TOKEN_BKA
+name: "Kids Body Club"
+handle: "@kidsbodyclub"            # placeholder until availability is confirmed
+secrets_prefix: KBC                # GitHub secrets IG_USER_ID_KBC, IG_TOKEN_KBC
 language: hi
 audience: >-
   Kids 7-12 (the workers are the hook) and their parents (mostly moms 28-42, metros, Hindi/Hinglish),
@@ -55,4 +55,4 @@ cta:
   keyword: "WORKER"          # "Comment WORKER" -> auto-DM the full 'body ke workers' chart (needs DM automation + the PDF)
   comment: "COMMENT KAREIN"
   save: "SAVE"
-hashtags_pool: ["#kidsnutrition", "#parentingindia", "#hindiparenting", "#childhealth", "#bodykeandar", "#indianparents", "#scienceforkids"]
+hashtags_pool: ["#kidsnutrition", "#parentingindia", "#hindiparenting", "#childhealth", "#kidsbodyclub", "#indianparents", "#scienceforkids"]

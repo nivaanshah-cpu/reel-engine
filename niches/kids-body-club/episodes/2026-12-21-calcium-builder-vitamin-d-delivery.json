@@ -1,6 +1,6 @@
 {
  "id": "2026-12-21-calcium-builder-vitamin-d-delivery",
- "niche": "body-ke-andar",
+ "niche": "kids-body-club",
  "template": "story_2d",
  "status": "draft",
  "topic_id": "calcium-builder-vitd-delivery",
@@ -33,7 +33,7 @@
     },
     {
      "type": "pill",
-     "text": "BODY KE ANDAR",
+     "text": "KIDS BODY CLUB",
      "y": 640,
      "color": "#2F4FD8",
      "t0": 0.2
@@ -470,7 +470,7 @@
    "#kidsnutrition",
    "#parentingindia",
    "#hindiparenting",
-   "#bodykeandar",
+   "#kidsbodyclub",
    "#scienceforkids"
   ]
  },
