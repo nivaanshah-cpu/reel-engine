@@ -106,7 +106,7 @@ def scene_windows(ep, tl):
         rel = []
         for j, l in enumerate(sc["lines"]):
             s = seg[f"s{i}l{j}"]
-            rel.append({"speaker": l["speaker"], "text": l["text"], **{k: l[k] for k in ("pose", "expr", "caption", "highlight") if k in l}, "t0": round(s["t0"] - a, 3), "t1": round(s["t1"] - a, 3),
+            rel.append({"speaker": l["speaker"], "text": l["text"], **{k: l[k] for k in ("pose", "expr", "caption", "highlight", "no_caption") if k in l}, "t0": round(s["t0"] - a, 3), "t1": round(s["t1"] - a, 3),
                         "words": [{"w": w["w"], "t0": round(w["t0"] - a, 3), "t1": round(w["t1"] - a, 3)} for w in s["words"]]})
         out.append((sc, a, b, rel))
     return out

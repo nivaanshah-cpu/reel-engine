@@ -7,6 +7,11 @@ Copy the shape of the newest file in that folder. `python -m engine check <file>
 **Length: every reel must be under 40 seconds** (all pages, all templates; `engine check` and `engine build` fail
 at 40 s). Plan for 30-38 s: 3-5 scenes, short lines.
 
+**Kids Body Club opener:** scene 1 = a big bold Roman-Hindi question (`question` prop, key word in yellow,
+`no_caption` on its lines) + an `xray` circle over the kid showing the worker inside. Then numbered chapters,
+source tags, bright-sky payoff with the stamp answering the question, Comment WORKER. Copy
+`niches/kids-body-club/episodes/2026-12-22-dal-par-nimbu-kyun.json`.
+
 ## Order of work
 1. Read `python -m engine plan --niche <page>` (scout outliers, learnings, topic candidates, hook style).
 2. Pick one topic. Prefer a scout outlier topic that parents (not teens) engaged with; else a candidate.

@@ -16,6 +16,8 @@ A scene lists them in "props":
   {"type": "source", "text": "NIH ODS, Calcium fact sheet"}            on-screen source tag (bottom-left)
   {"type": "stamp", "lines": ["CALCIUM + DHOOP", "= TEAM HADDI"], "angle": -6}   tilted lime payoff stamp
   {"type": "cta", "text": "COMMENT KAREIN", "keyword": "WORKER"}       auto-DM comment call to action
+  {"type": "question", "lines": ["DAL PAR NIMBU", "KYUN?"], "hi": ["NIMBU"], "y": 520}   big bold question hook
+  {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood|bone", "props": [...]}   x-ray lens with workers inside
   {"type": "worker", "role": "calcium", ...} / {"type": "bone_site", ...}   see toon2d_workers.py
 Times are scene-relative. x/y are in the 1080x1920 frame (props are drawn after the camera, so they
 stay put while the camera moves).
@@ -325,6 +327,63 @@ PROPS = {"pill": _pill, "big": _big, "meter": _meter, "icon": _icon, "stat": _st
          "ruler": _ruler, "slider": _slider, "badge": _badge, "chapter": _chapter, "source": _source,
          "stamp": _stamp, "cta": _cta}
 
+def _question(cv, p, t, sc, W, H):
+    """Big bold question hook (science-explainer style): words drop in one by one, key words in yellow,
+    then the block holds. "lines": ["DAL PAR NIMBU", "KYUN NICHODTE", "HAIN?"], "hi": ["NIMBU"]."""
+    lines = p.get("lines") or [p.get("text", "")]; size = p.get("size", 104)
+    f = font(size, "Poppins-Black.ttf"); lh = size * 1.08; y0 = p.get("y", 520); t0 = p.get("t0", 0)
+    step = p.get("word_step", 0.12); hi = {w.upper().strip("?!.,") for w in p.get("hi", [])}
+    k = 0
+    for i, ln in enumerate(lines):
+        words = ln.split(); sp = size * 0.28
+        total = sum(text_w(w, f) for w in words) + sp * (len(words) - 1)
+        x = W / 2 - total / 2; y = y0 + i * lh
+        for w in words:
+            a = clamp((t - t0 - k * step) / 0.16); k += 1
+            if a > 0:
+                ww = text_w(w, f); z = 1.35 - 0.35 * smooth(a)
+                cv.save(); cv.translate(x + ww / 2, y - size * 0.35); cv.scale(z, z); cv.translate(-(x + ww / 2), -(y - size * 0.35))
+                c = col(p.get("hi_color", "#FFD23F")) if w.upper().strip("?!.,") in hi else col(p.get("color", "#FFFFFF"))
+                sh = stroke(col("#000000", int(200 * a)), size * 0.16); sh.setStrokeJoin(skia.Paint.kRound_Join)
+                cv.drawString(w, x, y, f, sh)
+                cv.drawString(w, x, y, f, fill(skia.ColorSetA(c, int(255 * a))))
+                cv.restore()
+            x += text_w(w, f) + sp
+
+
+def _xray(cv, p, t, sc, W, H):
+    """X-ray lens over the character's body: a glowing ring, a cut-away inside ("blood" vessel with
+    flowing cells, or "bone"), a scan line, and its own props (e.g. workers) drawn clipped inside.
+    {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood", "props": [{worker...}]}"""
+    x, y, r = p.get("x", W / 2), p.get("y", 1180), p.get("r", 230) * sc
+    ring = col(p.get("ring", "#5CF2C8"))
+    oval(cv, x, y, r * 1.25, r * 1.25, fill(skia.ColorSetA(ring, 50), blur=40))
+    cv.save(); clip = skia.Path(); clip.addCircle(x, y, r); cv.clipPath(clip, doAntiAlias=True)
+    kind = p.get("inside", "blood")
+    if kind == "blood":
+        cv.drawRect(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), fill(col("#3A0E18")))
+        rrect(cv, x - r - 20, y - r * 0.55, x + r + 20, y + r * 0.55, r * 0.5, fill(col("#8E1B2C")))
+        rrect(cv, x - r - 20, y - r * 0.42, x + r + 20, y + r * 0.42, r * 0.4, fill(col("#B3263A")))
+        for i in range(9):   # red cells drifting along the vessel
+            cx = x - r + ((t * 90 + i * 70) % (2 * r + 80)) - 40; cy = y + ((i * 37) % 120 - 60) * r / 230
+            oval(cv, cx, cy, 26 * r / 230, 18 * r / 230, fill(col("#E5484D"))); oval(cv, cx, cy, 11 * r / 230, 7 * r / 230, fill(col("#B3263A")))
+    elif kind == "bone":
+        cv.drawRect(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), fill(col("#0E1A2B")))
+        rrect(cv, x - r - 20, y - r * 0.32, x + r + 20, y + r * 0.32, r * 0.2, fill(col("#E9DFC9")))
+    else:
+        cv.drawRect(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), fill(col("#0E1A2B")))
+    draw_props(cv, p.get("props"), t, W, H)
+    sy = y - r + ((t * 0.7) % 1.0) * 2 * r   # scan line
+    cv.drawRect(skia.Rect.MakeLTRB(x - r, sy - 3, x + r, sy + 3), fill(skia.ColorSetA(ring, 120), blur=4))
+    cv.restore()
+    oval(cv, x, y, r, r, stroke(ring, 8)); oval(cv, x, y, r + 14, r + 14, stroke(skia.ColorSetA(ring, 90), 3))
+    if p.get("label"):
+        f = font(30); w = text_w(p["label"], f) + 34
+        rrect(cv, x - w / 2, y + r - 4, x + w / 2, y + r + 42, 12, fill(col("#0E1322")))
+        draw_text(cv, p["label"], x, y + r + 30, f, ring)
+
+PROPS.update({"question": _question, "xray": _xray})
+
 from .toon2d_workers import draw_worker as _worker, draw_bone_site as _bone_site  # noqa: E402
 PROPS.update({"worker": _worker, "bone_site": _bone_site})
 
@@ -337,6 +396,8 @@ def top_captions(cv, lines, t, W, y=300, size=54, max_words=3, backing=False):
     for ln in lines:
         if not (ln["t0"] - 0.05 <= t <= ln["t1"] + 0.15):
             continue
+        if ln.get("no_caption"):   # e.g. the question hook is already on screen in big type
+            return
         cap = ln.get("caption")
         if cap:
             ws = cap.split(); n = len(ws); span = (ln["t1"] - ln["t0"]) / max(1, n)

@@ -2,6 +2,8 @@
 # The daily planner picks from here when scouting finds nothing better; the learner groups by cluster.
 # status: ready         = claim + source checked 2026-12-19; quote is verbatim from the source page
 #         source_needed = good topic, but open a primary source and paste a verbatim quote before writing
+# Opening (from 2026-12-19): a big bold Hindi QUESTION as the hook + an x-ray circle showing the workers inside;
+# write every topic's hook as a question the parent/kid already wonders about.
 # Each topic names its workers (roles in engine/visuals/toon2d_workers.py) and the "2 cheezein" payoff.
 # Rules: food, play and sleep only (no supplements, no diagnosis). Never height/lambai/weight/looks.
 # Kazoom never appears in these episodes; night-shift/sleep topics are NEVER linked to Kazoom.
@@ -55,6 +57,10 @@ topics:
     sources:
       - {source: "NIH ODS, Iron fact sheet", url: "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/", quote: "vitamin C (ascorbic acid, which enhances the bioavailability of nonheme iron)"}
       - {source: "NIH ODS, Iron fact sheet", url: "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/", quote: "Heme iron has higher bioavailability than nonheme iron"}
+      - {source: "NIH ODS, Iron fact sheet", url: "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/", quote: "Dietary sources of nonheme iron include nuts, beans, vegetables, and fortified grain products."}
+      - {source: "NIH ODS, Vitamin C fact sheet", url: "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/", quote: "Citrus fruits, tomatoes and tomato juice, and potatoes are major contributors of vitamin C to the American diet"}
+    hook: "DAL PAR NIMBU KYUN NICHODTE HAIN?"
+    sample: niches/kids-body-club/episodes/2026-12-22-dal-par-nimbu-kyun.json
 
   - id: night-shift-sleep
     cluster: sleep
