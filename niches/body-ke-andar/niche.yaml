@@ -1,0 +1,58 @@
+# Niche pack: "Body ke Andar" (page 1, picked by Nivaan 2026-12-19).
+# Nutrients and body jobs explained as 2D workers inside a child's body (calcium = builder,
+# vitamin D = delivery, protein = bricks, iron = oxygen truck, sleep = night shift), for kids 7-12 and
+# their parents, in Hindi with Roman Hinglish captions. Format follows @theparentproject.co: dark
+# spotlight stage, word-by-word top captions, numbered chapter pills, "2 cheezein, last mein" lock
+# badge, on-screen source tag, cut to a bright sky for the payoff with a tilted lime stamp, 45-55 s,
+# then a "Comment <KEYWORD>" auto-DM CTA.
+name: "Body ke Andar"
+handle: "@bodykeandar"             # placeholder until the account exists
+secrets_prefix: BKA                # GitHub secrets IG_USER_ID_BKA, IG_TOKEN_BKA
+language: hi
+audience: >-
+  Kids 7-12 (the workers are the hook) and their parents (mostly moms 28-42, metros, Hindi/Hinglish),
+  who act on the payoff ("aaj ki 2 cheezein"). Talk about "aapke bachche ki body" or "tumhari body",
+  never the viewer's looks. Never: height, taller, lambai, weight, gym, glow-up, skin.
+promise: "Body ke andar kaun kya kaam karta hai, 50 second mein. Har fact ka source screen par."
+post_time_ist: "19:30"
+max_duration_s: 56
+templates: [story_2d]
+voice:
+  provider: kokoro
+  kokoro: {voice: hf_beta, speed: 1.0, lang: hi}
+  # Narrator gender is still open (Nivaan hasn't listened yet). Flip this one word, or run one render
+  # with REEL_NARRATOR=male to compare. Presets are Kokoro's Hindi voices (Apache-2.0).
+  narrator: female
+  presets:
+    female: {kokoro: {voice: hf_beta, speed: 1.04}}
+    female_alt: {kokoro: {voice: hf_alpha, speed: 1.0}}
+    male: {kokoro: {voice: hm_psi, speed: 1.06}}
+    male_alt: {kokoro: {voice: hm_omega, speed: 1.0}}
+  pause_s: {after_hook: 0.3, between: 0.22, end: 1.4}
+music: {bpm: 100, gain: 0.16}
+visuals:
+  scene_renderer: engine.visuals.toon2d
+  scene_defaults: {bg: stage_dark, captions: top, caption_y: 470}
+captions: {style: top_words, max_chars: 18}
+format:   # what every episode carries (the writer guide + check rely on these)
+  length_s: [45, 55]
+  chapters: true             # numbered chapter pills, 3-4 per episode
+  open_loop: ["2 CHEEZEIN", "LAST MEIN"]   # lock badge from the first second until the payoff
+  payoff_bg: sky_bright      # dark stage -> bright sky when the answer lands
+  stamp: true                # tilted lime stamp line on the payoff
+  source_tag: true           # every fact shows its source on screen while it is spoken
+brand:
+  palette:
+    accent: "#C6F432"      # lime: stamp, lock badge, chapter numbers
+    header: "#2F4FD8"      # blue: chapter pills, caption highlight
+    card: "#FFF8EA"
+    ink: "#10151F"
+    muted: "#7A6F63"
+    highlight: "#FFC531"
+    board: "#2B2620"
+  fonts: {display: Poppins-Black.ttf, bold: Poppins-ExtraBold.ttf, body: Mukta-Bold.ttf}
+cta:
+  keyword: "WORKER"          # "Comment WORKER" -> auto-DM the full 'body ke workers' chart (needs DM automation + the PDF)
+  comment: "COMMENT KAREIN"
+  save: "SAVE"
+hashtags_pool: ["#kidsnutrition", "#parentingindia", "#hindiparenting", "#childhealth", "#bodykeandar", "#indianparents", "#scienceforkids"]

@@ -11,8 +11,11 @@ Episode fields:
   outro   {save, comment, voice, speaker?}      optional; speaker can be a character (e.g. the kid asks viewers to comment)
   voices  {<speaker>: {kokoro: {voice, speed}, pitch}}   optional per-episode voice overrides
   bottom_captions: false                        skip our captions everywhere (e.g. all scenes use top captions)
-Scene extras (toon2d): style "minimal" / bg "stage_*", props [...] (engine/visuals/toon2d_props.py),
-captions "top" with per-line caption (Roman Hinglish) + highlight [words].
+Scene extras (toon2d): style "minimal" / bg "stage_*" | "sky_bright", props [...] (engine/visuals/toon2d_props.py,
+nutrient workers + bone site in toon2d_workers.py), captions "top" with per-line caption (Roman Hinglish) + highlight [words].
+Facts: a line, scene or prop can carry "fact": "<id>" (or a list); numbers in lines/stat/big props need one
+(or "number_ok": "<why>" for numbers that are not claims, like "aapka 9 saal ka bachcha").
+A niche can set visuals.scene_defaults (e.g. {bg: stage_dark, captions: top, caption_y: 430}).
 Scene lines may carry pose/expr; characters may carry expr/look (see engine/visuals/toon2d.py).
 """
 import importlib, subprocess
@@ -56,9 +59,41 @@ def voice_script(ep, pause):
 
 def voice_lines(ep): return [x["text"] for x in voice_script(ep, {"after_hook": 0, "between": 0, "end": 0})]
 def hook_voice(ep): return ep.get("hook", {}).get("voice") or (ep.get("scenes") or [{}])[0].get("lines", [{}])[0].get("text", "")
-def fact_refs(ep): return [ep["lesson"]["fact"]] if ep.get("lesson", {}).get("fact") else []
-def number_lines(ep): yield "lesson", ep.get("lesson", {}).get("text", "") + " " + ep.get("lesson", {}).get("voice", "")
-def line_fact(ep, where): return ep.get("lesson", {}).get("fact")
+def _facts_of(x):
+    f = x.get("fact") or x.get("facts") or []
+    return [f] if isinstance(f, str) else list(f)
+
+
+def fact_refs(ep):
+    """Fact ids used by the lesson, by scene lines ("fact": id or [ids]) and by props (e.g. a stat or source tag)."""
+    out = _facts_of(ep.get("lesson", {}))
+    for sc in ep.get("scenes", []):
+        out += _facts_of(sc)
+        for l in sc.get("lines", []): out += _facts_of(l)
+        for p in sc.get("props", []): out += _facts_of(p)
+    return list(dict.fromkeys(out))
+
+
+def number_lines(ep):
+    """Every spoken/shown text that may carry a number: lesson, scene lines (+ captions) and number props."""
+    yield "lesson", ep.get("lesson", {}).get("text", "") + " " + ep.get("lesson", {}).get("voice", "")
+    for i, sc in enumerate(ep.get("scenes", [])):
+        for j, l in enumerate(sc.get("lines", [])):
+            yield f"scenes[{i}].lines[{j}]", " ".join(l.get(k, "") for k in ("text", "voice", "caption"))
+        for k, p in enumerate(sc.get("props", [])):
+            if p.get("type") in ("stat", "big"):
+                yield f"scenes[{i}].props[{k}]", f"{p.get('value', '')} {p.get('text', '')}"
+
+
+def line_fact(ep, where):
+    """A number is backed if its line/prop, or the scene it sits in, names a fact."""
+    if where == "lesson": return ep.get("lesson", {}).get("fact")
+    import re
+    m = re.match(r"scenes\[(\d+)\]\.(lines|props)\[(\d+)\]", where)
+    if not m: return None
+    sc = ep["scenes"][int(m.group(1))]; item = sc[m.group(2)][int(m.group(3))]
+    if item.get("number_ok"): return item["number_ok"]   # e.g. "age callout, not a claim"
+    return (_facts_of(item) or _facts_of(sc) or [None])[0]
 
 
 def scene_windows(ep, tl):
@@ -89,7 +124,9 @@ def scene_renderer(niche):
 
 def build_background(ep, niche, tl, work):
     r = scene_renderer(niche); assets = niche.dir / "assets"; parts = []
+    defaults = niche["visuals"].get("scene_defaults") or {}   # e.g. bg, captions "top", caption_y per page
     for i, (sc, a, b, rel) in enumerate(scene_windows(ep, tl)):
+        sc = {**defaults, **sc}
         out = work / f"scene_{i}.mp4"
         r.render(sc, rel, b - a, str(out), str(assets), size=(W, H)); parts.append(out)
     lst = work / "scenes.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
@@ -105,7 +142,8 @@ class Renderer:
         self.th = Theme(niche); self.seg = {l["key"]: l for l in tl["lines"]}
         self.hook_end = (self.seg.get("hook") or self.seg["s0l0"])["t1"] + 0.2
         # scenes with "captions": "top" get the renderer's word-by-word top captions instead of ours
-        top = [f"s{i}l{j}" for i, sc in enumerate(ep["scenes"]) if sc.get("captions") == "top" for j in range(len(sc["lines"]))]
+        dflt = niche["visuals"].get("scene_defaults") or {}
+        top = [f"s{i}l{j}" for i, sc in enumerate(ep["scenes"]) if sc.get("captions", dflt.get("captions")) == "top" for j in range(len(sc["lines"]))]
         if ep.get("bottom_captions") is False: top = [l["key"] for l in tl["lines"]]
         self.caps = Captions(tl, self.th.cap, self.th.P["highlight"], niche["captions"]["max_chars"], y=SAFE["bottom"] - 165,
                              skip_keys=["hook", "lesson", "outro"] + top)

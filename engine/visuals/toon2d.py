@@ -760,7 +760,39 @@ def bg_stage(cv, W, H, tint="#2B2620", floor_y=1440, **k):
         oval(cv, rng.uniform(0, W), rng.uniform(150, floor_y), 2.2, 2.2, fill(col("#FFFFFF", 70)))
 
 
+def bg_sky(cv, W, H, floor_y=1440, **k):
+    """Bright payoff scene: day sky, sun, clouds, grass. The reference reels cut from the dark stage
+    to this when the answer lands."""
+    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#4FB3F2"), col("#CFEFFF")))
+    cv.drawRect(skia.Rect.MakeWH(W, H), p)
+    oval(cv, W - 190, 380, 210, 210, fill(col("#FFF3B0", 90), blur=50))
+    oval(cv, W - 190, 380, 92, 92, fill(col("#FFE066")))
+    for i in range(12):
+        a = i * math.pi / 6
+        lin(cv, W - 190 + 118 * math.cos(a), 380 + 118 * math.sin(a), W - 190 + 150 * math.cos(a), 380 + 150 * math.sin(a),
+            stroke(col("#FFE066"), 10))
+    for (cx, cy, s) in [(210, 560, 1.0), (560, 330, 0.7), (380, 860, 0.8)]:
+        for dx, dy, r in [(-60, 10, 52), (0, -18, 66), (64, 8, 50), (0, 22, 56)]:
+            oval(cv, cx + dx * s, cy + dy * s, r * s, r * s, fill(col("#FFFFFF", 235)))
+    hp = skia.Path(); hp.moveTo(0, floor_y - 40); hp.quadTo(W * 0.3, floor_y - 170, W * 0.62, floor_y - 60)
+    hp.quadTo(W * 0.85, floor_y - 10, W, floor_y - 110); hp.lineTo(W, H); hp.lineTo(0, H); hp.close()
+    cv.drawPath(hp, fill(col("#7BCB5A")))
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#5DB548")))
+    lin(cv, 0, floor_y, W, floor_y, stroke(col("#4A9A3A"), 4))
+    rng = np.random.default_rng(9)
+    for _ in range(40):
+        x, y = rng.uniform(0, W), rng.uniform(floor_y + 20, H - 40)
+        lin(cv, x, y, x - 6, y - 22, stroke(col("#3F8F34"), 4)); lin(cv, x, y, x + 6, y - 20, stroke(col("#3F8F34"), 4))
+    for _ in range(9):
+        x, y = rng.uniform(40, W - 40), rng.uniform(floor_y + 40, H - 120)
+        for j in range(5):
+            a = j * 2 * math.pi / 5
+            oval(cv, x + 10 * math.cos(a), y + 10 * math.sin(a), 8, 8, fill(col(["#FFFFFF", "#FFD23F", "#FF8FB1"][_ % 3])))
+        oval(cv, x, y, 6, 6, fill(col("#F59E0B")))
+
+
 BACKGROUNDS = {
+    "sky_bright": (bg_sky, None),
     "stage_dark": (bg_stage, None),
     "stage_blue": (lambda cv, W, H: bg_stage(cv, W, H, tint="#1C2740"), None),
     "stage_plum": (lambda cv, W, H: bg_stage(cv, W, H, tint="#2C1F33"), None),
@@ -839,8 +871,9 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920))
     bg_pic = None if bg_img else record(draw_bg, W, H)
     fg_pic = record(draw_fg, W, H) if draw_fg else None
     floor = H * 0.8 + 140 if bgname not in ("balcony_night",) else 1600
-    minimal = scene.get("style") == "minimal" or bgname.startswith("stage")
-    if bgname.startswith("stage"):
+    flat = bgname.startswith("stage") or bgname.startswith("sky")   # explainer look: small flat characters
+    minimal = scene.get("style") == "minimal" or flat
+    if flat:
         floor = 1440
     specs = scene.get("characters", [])
     chars = []
@@ -886,9 +919,10 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920))
             from . import toon2d_props as P
             P.draw_props(cv, scene.get("props"), t, W, H)
             if scene.get("captions") == "top":
-                P.top_captions(cv, lines, t, W, y=scene.get("caption_y", 300))
+                P.top_captions(cv, lines, t, W, y=scene.get("caption_y", 300),
+                               backing=scene.get("caption_backing", bgname.startswith("sky")))
         # soft vignette
-        vg = fill(col('#000000')); vg.setShader(rgrad(W / 2, H * 0.5, H * 0.75, col("#000000", 0), col("#000000", 70)))
+        vg = fill(col('#000000')); vg.setShader(rgrad(W / 2, H * 0.5, H * 0.75, col("#000000", 0), col("#000000", 30 if bgname.startswith("sky") else 70)))
         cv.drawRect(skia.Rect.MakeWH(W, H), vg)
         ff.stdin.write(surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).tobytes())
     ff.stdin.close(); ff.wait()

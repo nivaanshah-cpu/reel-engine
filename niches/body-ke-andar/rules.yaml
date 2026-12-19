@@ -1,0 +1,9 @@
+# Page rules on top of engine/rules/global.yaml + kazoom.yaml.
+banned:
+  # Night shift / sleep / growth ideas must never be tied to Kazoom (brief: no "grow while sleeping", no sleep claims).
+  - {pattern: 'kazoom.{0,120}(night|raat|neend|sleep|नींद|रात|grow|badh|बढ़)|(night|raat|neend|sleep|नींद|रात|grow|badh|बढ़).{0,120}kazoom', why: "night shift / growth must never be linked to Kazoom"}
+  - {pattern: 'lambai|lamba|लंबाई|लंबा|\btaller\b|\bheight\b', why: "height hooks pull teens and break the Kazoom brief"}
+  - {pattern: 'deficien|कमी से (बीमार|रोग)', why: "no diagnosis talk; say 'kam ho to' and point to a doctor for checks"}
+warn:
+  - {pattern: 'grow|badh|बढ़|growth', why: "growth wording: keep it about how the body works, never a promise"}
+  - {pattern: 'supplement|tablet|goli|गोली|सप्लीमेंट', why: "no supplement advice; food + play + sleep only"}
