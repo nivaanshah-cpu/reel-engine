@@ -70,8 +70,8 @@
     },
     {
      "speaker": "narrator",
-     "text": "और एक वर्कर न आए, तो काम धीमा पड़ जाता है।",
-     "caption": "Aur ek worker na aaye, to kaam dheema pad jaata hai.",
+     "text": "और एक वर्कर न आए, तो काम धीमा।",
+     "caption": "Aur ek worker na aaye, to kaam dheema.",
      "highlight": [
       "worker"
      ],
@@ -105,8 +105,8 @@
      "v0": 0.12,
      "v1": 0.72,
      "ramp": [
-      0.6,
-      5.5
+      0.5,
+      4.0
      ],
      "label": "HADDI SITE",
      "t0": 0.1
@@ -137,89 +137,25 @@
      "x": 760,
      "y": 1300,
      "color": "#C6F432",
-     "t0": 2.6,
+     "t0": 2.2,
      "fact": "ca-98"
     },
     {
      "type": "source",
      "text": "NIH ODS · Calcium fact sheet",
-     "t0": 2.6
+     "t0": 2.2
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "ये है कैल्शियम, बिल्डर। शरीर का लगभग अट्ठानवे प्रतिशत कैल्शियम, हड्डियों में ही रखा होता है।",
-     "caption": "Ye hai Calcium, builder. Body ka lagbhag 98% calcium haddiyon mein hi rakha hota hai.",
+     "text": "ये है कैल्शियम, बिल्डर। शरीर का अट्ठानवे प्रतिशत कैल्शियम, हड्डियों में है।",
+     "caption": "Ye hai Calcium, builder. Body ka 98% calcium haddiyon mein hai.",
      "highlight": [
       "Calcium,",
       "98%"
      ],
      "fact": "ca-98"
-    }
-   ]
-  },
-  {
-   "camera": "static",
-   "characters": [],
-   "props": [
-    {
-     "type": "badge",
-     "lines": [
-      "2 CHEEZEIN",
-      "LAST MEIN"
-     ]
-    },
-    {
-     "type": "chapter",
-     "n": 2,
-     "text": "KAAM KABHI BAND NAHI"
-    },
-    {
-     "type": "bone_site",
-     "x": 540,
-     "y": 1010,
-     "w": 860,
-     "v0": 0.72,
-     "v1": 0.72,
-     "remodel": true,
-     "label": "PURANI OUT, NAYI IN"
-    },
-    {
-     "type": "worker",
-     "role": "calcium",
-     "x": 250,
-     "y": 1370,
-     "action": "hammer",
-     "scale": 1.15
-    },
-    {
-     "type": "icon",
-     "icon": "clock",
-     "label": "ZINDAGI BHAR",
-     "x": 820,
-     "y": 1290,
-     "ring": "#C6F432",
-     "icon_color": "#C6F432",
-     "r": 60,
-     "t0": 2.4
-    },
-    {
-     "type": "source",
-     "text": "NIH ODS · Calcium fact sheet",
-     "t0": 0.4
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "और ये बिल्डिंग कभी पूरी नहीं होती। पुरानी हड्डी हटती है, नई जुड़ती है, पूरी ज़िंदगी।",
-     "caption": "Aur ye building kabhi poori nahi hoti. Purani haddi hatti hai, nayi judti hai, poori zindagi.",
-     "highlight": [
-      "purani",
-      "nayi"
-     ],
-     "fact": "remodel"
     }
    ]
   },
@@ -237,7 +173,7 @@
     },
     {
      "type": "chapter",
-     "n": 3,
+     "n": 2,
      "text": "DELIVERY"
     },
     {
@@ -260,13 +196,13 @@
        720
       ],
       [
-       1.0,
-       3.2
+       0.3,
+       2.0
       ]
      ],
      "action": "carry",
      "item_text": "Ca",
-     "t0": 0.9,
+     "t0": 0.2,
      "scale": 1.15
     },
     {
@@ -279,8 +215,8 @@
      "v0": 0.18,
      "v1": 0.82,
      "ramp": [
-      3.4,
-      6.0
+      2.2,
+      4.6
      ],
      "t0": 0.3,
      "show_pct": false
@@ -294,31 +230,24 @@
      "ring": "#FFB224",
      "icon_color": "#FFB224",
      "r": 60,
-     "t0": 4.0
+     "t0": 2.6
     },
     {
      "type": "source",
      "text": "NIH ODS · Vitamin D fact sheet",
-     "t0": 4.0
+     "t0": 2.6
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "पर बिल्डर तक कैल्शियम पहुँचाता कौन है? विटामिन डी, डिलीवरी वाला।",
-     "caption": "Par builder tak calcium pahunchata kaun hai? Vitamin D, delivery wala.",
+     "text": "और ये है विटामिन डी, डिलीवरी वाला। ये पेट में कैल्शियम सोखने में मदद करता है। ये कम, तो कैल्शियम भी कम।",
+     "caption": "Aur ye hai Vitamin D, delivery wala. Ye pet mein calcium sokhne mein madad karta hai. Ye kam, to calcium bhi kam.",
      "highlight": [
       "Vitamin",
-      "D,"
-     ]
-    },
-    {
-     "speaker": "narrator",
-     "text": "ये पेट में, खाने से कैल्शियम सोखने में मदद करता है। विटामिन डी कम हो, तो कैल्शियम भी कम सोखा जाता है।",
-     "caption": "Ye pet mein khane se calcium sokhne mein madad karta hai. Vitamin D kam ho, to calcium bhi kam sokha jaata hai.",
-     "highlight": [
+      "D,",
       "sokhne",
-      "kam"
+      "kam,"
      ],
      "fact": [
       "vitd-absorb",
@@ -341,7 +270,7 @@
     },
     {
      "type": "chapter",
-     "n": 4,
+     "n": 3,
      "text": "TWIST"
     },
     {
@@ -362,7 +291,7 @@
      "y": 880,
      "ring": "#C6F432",
      "icon_color": "#FFE066",
-     "t0": 2.4
+     "t0": 1.8
     },
     {
      "type": "worker",
@@ -370,7 +299,7 @@
      "x": 540,
      "y": 1370,
      "action": "wave",
-     "t0": 2.4,
+     "t0": 1.8,
      "scale": 1.15
     },
     {
@@ -382,8 +311,8 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "ट्विस्ट ये है: बहुत कम खानों में विटामिन डी होता है। शरीर इसे खुद बनाता है, जब धूप सीधे बदन पर पड़ती है।",
-     "caption": "Twist ye hai: bahut kam khaane mein Vitamin D hota hai. Body ise khud banati hai, jab dhoop seedhe badan par padti hai.",
+     "text": "ट्विस्ट: बहुत कम खानों में विटामिन डी होता है। शरीर इसे धूप से खुद बनाता है।",
+     "caption": "Twist: bahut kam khaane mein Vitamin D hota hai. Body ise dhoop se khud banati hai.",
      "highlight": [
       "khud",
       "dhoop"
@@ -439,7 +368,7 @@
      "text": "1  DOODH · DAHI · PANEER",
      "y": 600,
      "color": "#2F4FD8",
-     "t0": 1.6,
+     "t0": 0.9,
      "fact": "ca-dairy"
     },
     {
@@ -447,7 +376,7 @@
      "text": "2  ROZ BAHAR KHELO, DHOOP MEIN",
      "y": 690,
      "color": "#1F8A5B",
-     "t0": 5.0
+     "t0": 2.6
     },
     {
      "type": "stamp",
@@ -457,21 +386,21 @@
      ],
      "y": 850,
      "angle": -6,
-     "t0": 7.6
+     "t0": 4.4
     },
     {
      "type": "cta",
      "text": "COMMENT KAREIN",
      "keyword": "WORKER",
      "y": 1610,
-     "t0": 9.0
+     "t0": 5.4
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "तो आज की दो चीज़ें। एक: थाली में कैल्शियम, दूध, दही, पनीर। दो: रोज़ थोड़ी देर बाहर खेलना, धूप में।",
-     "caption": "To aaj ki do cheezein. Ek: thaali mein calcium, doodh, dahi, paneer. Do: roz thodi der bahar khelna, dhoop mein.",
+     "text": "तो दो चीज़ें: दूध, दही, पनीर। और रोज़ थोड़ी देर, धूप में खेलना।",
+     "caption": "To do cheezein: doodh, dahi, paneer. Aur roz thodi der dhoop mein khelna.",
      "highlight": [
       "doodh,",
       "dahi,",
@@ -482,8 +411,8 @@
     },
     {
      "speaker": "narrator",
-     "text": "कमेंट करें, वर्कर। और हम भेजेंगे, शरीर के सारे वर्कर्स का चार्ट।",
-     "caption": "Comment karein WORKER, aur hum bhejenge body ke saare workers ka chart.",
+     "text": "कमेंट करें वर्कर, सारे वर्कर्स का चार्ट मिलेगा।",
+     "caption": "Comment karein WORKER, saare workers ka chart milega.",
      "highlight": [
       "WORKER,"
      ]
@@ -498,13 +427,6 @@
    "source": "NIH Office of Dietary Supplements, Calcium Fact Sheet for Health Professionals",
    "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
    "quote": "Almost all (98%) calcium in the body is stored in the bones"
-  },
-  {
-   "id": "remodel",
-   "claim": "Bone is continuously remodelled: old bone calcium is removed and new bone is laid down.",
-   "source": "NIH ODS, Calcium Fact Sheet for Health Professionals",
-   "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
-   "quote": "Unlike teeth, bone undergoes continuous remodeling, with constant resorption and deposition of calcium into new bone."
   },
   {
    "id": "vitd-absorb",
@@ -543,7 +465,7 @@
   }
  ],
  "caption": {
-  "text": "Calcium is the builder, Vitamin D is the delivery guy. 🦴📦\n\nAlmost all (98%) of the calcium in your child's body sits in their bones, and bone is never 'finished': old bone is cleared and new bone is laid down all through life. But calcium needs Vitamin D to get absorbed from food in the gut, and very few foods have Vitamin D. The body makes it itself when sunlight falls on it.\n\nAaj ki 2 cheezein:\n1. Thaali mein calcium: doodh, dahi, paneer\n2. Roz thodi der bahar khelna, dhoop mein\n\nComment WORKER and we'll DM you the full 'workers inside the body' chart. 👇\n\nSource: US National Institutes of Health (NIH ODS), Calcium and Vitamin D fact sheets.\n\n[calcium for kids, vitamin d for kids, bones, kids nutrition, healthy food for kids, parenting tips india, body ke andar, science for kids]",
+  "text": "Calcium is the builder, Vitamin D is the delivery guy. 🦴📦\n\nAlmost all (98%) of the calcium in your child's body sits in their bones. But calcium needs Vitamin D to get absorbed from food in the gut, and very few foods have Vitamin D. The body makes it itself when sunlight falls on it.\n\nAaj ki 2 cheezein:\n1. Thaali mein calcium: doodh, dahi, paneer\n2. Roz thodi der bahar khelna, dhoop mein\n\nComment WORKER and we'll DM you the full 'workers inside the body' chart. 👇\n\nSource: US National Institutes of Health (NIH ODS), Calcium and Vitamin D fact sheets.\n\n[calcium for kids, vitamin d for kids, bones, kids nutrition, healthy food for kids, parenting tips india, body ke andar, science for kids]",
   "hashtags": [
    "#kidsnutrition",
    "#parentingindia",

@@ -64,7 +64,7 @@ Setup steps: [docs/SETUP.md](docs/SETUP.md). Running it from your phone: [ops/PH
 ## Pages in this repo
 - `body-ke-andar` (page 1): nutrients as 2D workers inside the body (calcium builder, Vitamin D delivery,
   iron oxygen truck, night shift), Parent Project-style explainer: chapters, "2 cheezein, last mein" lock,
-  source tags, dark stage to bright-sky payoff with a lime stamp, "Comment WORKER" CTA. Narrator voice:
+  source tags, under 40 s, dark stage to bright-sky payoff with a lime stamp, "Comment WORKER" CTA. Narrator voice:
   `voice.narrator: female|male` in its niche.yaml, or `REEL_NARRATOR=male python -m engine build ...`.
 - `umar-ke-hisaab` (page 2): Hindi "by age" charts.
 - `after6` (concept, disabled): evening moments as 2D scenes, swap cards, lists.

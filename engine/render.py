@@ -4,6 +4,7 @@ Outputs to output/<niche>/<episode id>/: reel.mp4, cover.jpg, caption.txt, meta.
 """
 import hashlib, json, math, multiprocessing as mp, os, shutil, subprocess, time
 from pathlib import Path
+from . import HARD_MAX_S
 from . import BUILD, ROOT, templates, voice, visuals
 from .audio import music, sfx
 from .templates.base import W, H, FPS
@@ -29,6 +30,9 @@ def build(ep_path, workers=None, stills_only=False):
     out = ROOT / "output" / niche.slug / ep["id"]; out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     tl = voice.build(ep, niche, work); print(f"voice {tl['duration']:.1f}s ({time.time()-t0:.0f}s)")
+    if tl["duration"] >= HARD_MAX_S:   # hard rule for every page: stop before spending minutes on frames
+        raise SystemExit(f"voice track is {tl['duration']:.1f}s; every reel must be under {HARD_MAX_S:.0f}s. "
+                         "Cut lines or a scene and re-run (python -m engine check shows the length too).")
     bg = visuals.build(ep, niche, tl, work); print(f"visuals ({time.time()-t0:.0f}s)")
     tpl = templates.get(ep["template"])
     seed = int(hashlib.md5(ep["id"].encode()).hexdigest(), 16) % 1000

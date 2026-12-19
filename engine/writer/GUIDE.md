@@ -4,6 +4,9 @@ You (Claude, in the daily run) write ONE episode JSON per page per day:
 `niches/<page>/episodes/<YYYY-MM-DD>-<slug>.json` (date = the day it should post).
 Copy the shape of the newest file in that folder. `python -m engine check <file>` must PASS.
 
+**Length: every reel must be under 40 seconds** (all pages, all templates; `engine check` and `engine build` fail
+at 40 s). Plan for 30-38 s: 3-5 scenes, short lines.
+
 ## Order of work
 1. Read `python -m engine plan --niche <page>` (scout outliers, learnings, topic candidates, hook style).
 2. Pick one topic. Prefer a scout outlier topic that parents (not teens) engaged with; else a candidate.
