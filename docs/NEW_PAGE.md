@@ -140,6 +140,9 @@ a file in the repo, or a chat that others can read. This repo is public.
 | Secrets | The owner adds them | You add them in your fork |
 | Improvements | Everyone gets every fix and learning automatically | You pull updates from the original yourself |
 | Good for | A team running 3–4 pages together | Someone running their own pages independently |
+| Turning pages on | `enabled: true` in the page's `niche.yaml` | a `pages.yaml` in the fork (see `pages.example.yaml`), no niche edits |
+
+A worked example of the fork route: [PARENT_PROJECT_HANDOFF.md](PARENT_PROJECT_HANDOFF.md).
 
 ## Checklist
 

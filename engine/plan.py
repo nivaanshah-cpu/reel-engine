@@ -94,9 +94,15 @@ def brief(niche, today=None):
 def arc_topics(niche, day, used=()):
     """Default content arc from niche.yaml arc: {start, days: [...]}, one entry per day from start. An entry
     is a topic id, or a list of ids for pages with reels_per_day > 1. Returns the day's topics that exist in
-    the bank and have no episode yet."""
+    the bank and have no episode yet.
+    With no start date (e.g. a page that hasn't gone live yet), the arc runs in order: the first listed
+    topics without an episode are next, so the first week posts in the planned order whenever it starts."""
     arc = niche.get("arc") or {}
-    if not arc.get("days") or not arc.get("start"): return []
+    if not arc.get("days"): return []
+    if not arc.get("start"):
+        n = int(niche.get("reels_per_day") or 1)
+        flat = [x for d in arc["days"] for x in (d if isinstance(d, list) else [d])]
+        return [t for tid in flat for t in niche.topics if t["id"] == tid and tid not in used][:n]
     i = (day - dt.date.fromisoformat(arc["start"])).days
     if not 0 <= i < len(arc["days"]): return []
     ids = arc["days"][i] if isinstance(arc["days"][i], list) else [arc["days"][i]]

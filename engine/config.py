@@ -23,6 +23,7 @@ class Niche:
         if not (self.dir / "niche.yaml").exists():
             raise SystemExit(f"no niche pack at {self.dir}")
         self.cfg = _merge(_yaml(ROOT / "engine/defaults.yaml"), _yaml(self.dir / "niche.yaml"))
+        self.cfg.update(local_switches(slug))
         self.topics = _yaml(self.dir / "topics.yaml").get("topics", [])
         self.watch = _yaml(self.dir / "watch.yaml")
         self.data = DATA / slug
@@ -56,6 +57,18 @@ class Niche:
             return os.environ[key]
         js = json.loads(os.environ.get("SECRETS_JSON") or "{}")
         return js.get(key)
+
+
+def local_switches(slug):
+    """pages.yaml (repo root, optional) decides which pages THIS copy of the repo runs and posts.
+    The original repo has no pages.yaml, so each niche.yaml's own enabled/publish apply. A fork or
+    copy run by someone else adds one, e.g. {run: [the-parent-project], publish: [the-parent-project]},
+    and never has to edit (or conflict on) the shared niche.yaml files. See pages.example.yaml."""
+    pages = _yaml(ROOT / "pages.yaml")
+    out = {}
+    if "run" in pages: out["enabled"] = slug in (pages.get("run") or [])
+    if "publish" in pages: out["publish"] = slug in (pages.get("publish") or [])
+    return out
 
 
 def _merge_rules(a, b):

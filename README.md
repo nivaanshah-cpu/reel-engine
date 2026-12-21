@@ -162,6 +162,7 @@ Accounts and secrets for posting: [docs/SETUP.md](docs/SETUP.md).
 |---|---|---|
 | `kids-body-club` | "Kids Body Club": nutrients as 2D workers inside a child's body, Hindi, Parent Project-style explainer, every fact sourced on screen | page 1 |
 | `umar-ke-hisaab` | Hindi "by age" charts (sleep, screen time, protein by age) | page 2 |
+| `the-parent-project` | @theparentproject.co: growth and health "myth ya fact" for parents, 2D family on a dark stage, ElevenLabs voice. Runs from the page's own fork ([hand-off guide](docs/PARENT_PROJECT_HANDOFF.md)) | off here, on in its fork |
 | `after6`, `show-your-kid` | evening-moment scenes; dinner-table quizzes and myth vs fact | concepts, disabled |
 | `_template` | copy to start a new page | |
 

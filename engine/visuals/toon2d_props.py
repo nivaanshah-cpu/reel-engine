@@ -6,7 +6,7 @@ A scene lists them in "props":
   {"type": "pill", "text": "UMAR 9", "x": 540, "y": 520, "color": "#2F6FEB", "t0": 0.4, "t1": null}
   {"type": "big", "text": "9-12 GHANTE", "y": 1250, "color": "#FFC531", "size": 120}
   {"type": "meter", "label": "NEEND BANK", "x": 800, "y": 900, "v0": 0.2, "v1": 0.85, "ramp": [0.5, 2.0]}
-  {"type": "icon", "icon": "moon|phone|book|clock|plate|bone|drop|sun|bag|tv|ball|heart", "label": "NEEND", "x": 220, "y": 700, "ring": "#9B8CFF"}
+  {"type": "icon", "icon": "moon|phone|book|clock|plate|bone|drop|sun|bag|tv|ball|heart|eye|carrot", "label": "NEEND", "x": 220, "y": 700, "ring": "#9B8CFF"}
   {"type": "stat", "value": "80%", "label": "GENES", "x": 300, "y": 700, "color": "#FFFFFF"}
   {"type": "grid", "n": 10, "hi": 6, "x": 540, "y": 900, "color": "#E5484D"}
   {"type": "ruler", "x": 760, "y0": 1420, "y1": 900, "mark": 0.45, "text": "137 cm"}
@@ -127,6 +127,12 @@ def icon(cv, name, c):
         oval(cv, 0, 0, 28, 28, s); lin(cv, -28, 0, 28, 0, stroke(c, 5)); p = skia.Path(); p.addArc(skia.Rect.MakeLTRB(-14, -28, 14, 28), 90, 180); cv.drawPath(p, stroke(c, 5))
     elif name == "heart":
         p = skia.Path(); p.moveTo(0, 26); p.cubicTo(-40, -2, -18, -38, 0, -14); p.cubicTo(18, -38, 40, -2, 0, 26); cv.drawPath(p, f)
+    elif name == "eye":
+        p = skia.Path(); p.moveTo(-36, 0); p.quadTo(0, -34, 36, 0); p.quadTo(0, 34, -36, 0); p.close()
+        cv.drawPath(p, s); oval(cv, 0, 0, 12, 12, f)
+    elif name == "carrot":
+        p = skia.Path(); p.moveTo(-12, -14); p.lineTo(12, -14); p.lineTo(0, 32); p.close(); cv.drawPath(p, f)
+        for dx in (-8, 0, 8): lin(cv, 0, -16, dx, -32, stroke(c, 5))
     elif name == "lock":
         rrect(cv, -20, -4, 20, 26, 5, s); p = skia.Path(); p.addArc(skia.Rect.MakeLTRB(-12, -24, 12, 4), 180, 180); cv.drawPath(p, s)
     else:
