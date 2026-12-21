@@ -21,7 +21,7 @@
      "pose": "thinking",
      "pos": "center",
      "look": "camera",
-     "scale": 0.9
+     "scale": 0.78
     }
    ],
    "props": [
@@ -42,7 +42,7 @@
      "hi": [
       "LAMBI"
      ],
-     "y": 600,
+     "y": 610,
      "t0": 0.05,
      "word_step": 0.1
     }

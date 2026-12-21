@@ -37,7 +37,13 @@ def build(ep_path, workers=None, stills_only=False):
     work = BUILD / niche.slug / ep["id"]; work.mkdir(parents=True, exist_ok=True)
     out = ROOT / "output" / niche.slug / ep["id"]; out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    tl = voice.build(ep, niche, work); print(f"voice {tl['duration']:.1f}s ({time.time()-t0:.0f}s)")
+    import os, json as _json
+    if os.environ.get("REEL_REUSE_VOICE") and (work / "timeline.json").exists() and (work / "voice.wav").exists():
+        # visuals-only re-render (lines unchanged): skip the slow TTS and reuse the last voice track
+        tl = _json.load(open(work / "timeline.json", encoding="utf-8"))
+    else:
+        tl = voice.build(ep, niche, work)
+    print(f"voice {tl['duration']:.1f}s ({time.time()-t0:.0f}s)")
     if tl["duration"] >= HARD_MAX_S:   # hard rule for every page: stop before spending minutes on frames
         raise SystemExit(f"voice track is {tl['duration']:.1f}s; every reel must be under {HARD_MAX_S:.0f}s. "
                          "Cut lines or a scene and re-run (python -m engine check shows the length too).")
