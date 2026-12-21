@@ -3,9 +3,10 @@
 # vitamin/nutrient explainers, in Hindi with Roman Hinglish captions. Honest only: what really drives
 # growth (genes first, then food, play and sleep), myth busting, and what parents can actually do.
 # Never a promise that anything makes a child taller.
-# Look (kept apart from Kids Body Club's dark stage + lime and The Parent Project's rooms): royal-blue
-# night sky with a cream moon-swirl, rust-orange accents, a night clock and an upright bone with glowing
-# growth plates; the answer lands on a warm cream dawn. Male narrator (KBC is female).
+# Look (kept apart from Kids Body Club's dark stage + lime and The Parent Project's rooms): the official
+# logo's navy #000078 + cream #FFFCF6 (arc emblem + condensed wordmark tag on every reel), a navy night sky,
+# gold highlights, a night clock and an upright bone with glowing growth plates; the answer lands on a
+# cream dawn. Male narrator (KBC is female).
 # Independent page (Nivaan, 2026-12-21): not labelled as Kazoom, Kazoom is never mentioned (rules.yaml).
 name: "Growth Works"
 handle: "@growthworks"             # no profile there on 2026-12-21; confirm in Instagram's sign-up box
@@ -52,8 +53,9 @@ visuals:
     bg: sky_night
     captions: top
     caption_y: 470
-    theme: {accent: "#F2A65A", accent_ink: "#1A1440", chapter: "#D9622B", badge: "#F2A65A", badge_bg: "#0E1A5C",
-            cta: "#D9622B", question_hi: "#F2A65A", caption_hl: "#D9622B", source_ink: "#E9DCC3", panel: "#0E1A5C"}
+    theme: {accent: "#FFC857", accent_ink: "#000078", chapter: "#FFFCF6", chapter_ink: "#000078", badge: "#FFFCF6",
+            badge_bg: "#000050", cta: "#000078", question_hi: "#FFC857", caption_hl: "#2F3FE0", source_ink: "#E8E6F5",
+            panel: "#000050", plate: "#FFC857", clock_accent: "#000078"}
 captions: {style: top_words, max_chars: 18}
 format:
   length_s: [28, 38]
@@ -62,16 +64,16 @@ format:
   payoff_bg: sky_dawn        # night sky -> cream dawn when the answer lands
   stamp: true                # tilted apricot stamp on the payoff
   source_tag: true           # every fact shows its source while it is spoken
-  page_tag: {name: "GROWTH WORKS", by: ""}   # small top-left page tag (no brand line: independent page)
+  page_tag: {name: "GROWTH WORKS", by: "", emblem: arcs, font: BarlowCondensed-Bold.ttf, bg: "#FFFCF6", ink: "#000078"}   # logo-style tag, top-left
 brand:
   palette:
-    accent: "#F2A65A"      # apricot: stamp, badge, chapter numbers
-    header: "#D9622B"      # rust: chapter pills, caption highlight, CTA
-    card: "#FFF3DD"        # cream
-    ink: "#1A1440"
+    accent: "#FFC857"      # gold: chapter numbers, stamp (cream pills + navy ink carry the logo colours)
+    header: "#000078"      # logo navy: CTA, ink on cream
+    card: "#FFFCF6"
+    ink: "#000078"
     muted: "#8A7A66"
-    highlight: "#F2A65A"
-    board: "#0E1A5C"       # royal-blue night
+    highlight: "#FFC857"   # gold: key words, growth plates
+    board: "#000050"       # navy night
   fonts: {display: Poppins-Black.ttf, bold: Poppins-ExtraBold.ttf, body: Mukta-Bold.ttf}
 cta:
   keyword: "GROWTH"          # "Comment GROWTH" -> auto-DM the growth + bone chart (DM automation + PDF still to make)

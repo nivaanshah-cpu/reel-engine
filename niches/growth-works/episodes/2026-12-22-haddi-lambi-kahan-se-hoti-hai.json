@@ -205,7 +205,7 @@
      "type": "pill",
      "text": "1  DOODH, DAHI, PANEER",
      "y": 580,
-     "color": "#D9622B",
+     "color": "#000078",
      "t0": 0.8,
      "fact": "niams-dairy"
     },
@@ -213,7 +213,7 @@
      "type": "pill",
      "text": "2  ROZ KOODNA-KHELNA",
      "y": 665,
-     "color": "#2A3FB0",
+     "color": "#2F3FE0",
      "t0": 2.6,
      "fact": "niams-active"
     },
@@ -225,7 +225,9 @@
      ],
      "y": 800,
      "angle": -6,
-     "t0": 4.6
+     "t0": 4.6,
+     "color": "#000078",
+     "ink": "#FFFCF6"
     },
     {
      "type": "cta",

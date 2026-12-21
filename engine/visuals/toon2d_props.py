@@ -300,7 +300,7 @@ def _chapter(cv, p, t, sc, W, H):
         rrect(cv, 0, -h / 2, wn + wt, h / 2, 14, fill(col(p.get("color", THEME["chapter"]))))
         rrect(cv, 0, -h / 2, wn, h / 2, 14, fill(col(p.get("num_color", THEME["accent"]))))
         draw_text(cv, n, wn / 2, h * 0.2 + 2, fn, col(THEME["accent_ink"]))
-        draw_text(cv, txt, wn + 22, h * 0.2 + 2, f, col("#FFFFFF"), anchor="l")
+        draw_text(cv, txt, wn + 22, h * 0.2 + 2, f, col(p.get("ink", THEME.get("chapter_ink", "#FFFFFF"))), anchor="l")
     _with(cv, x, y, sc, d)
 
 
@@ -432,13 +432,26 @@ def moon_swirl(cv, x, y, r, c, glow=None, swirl=True):
     cv.drawPath(sw, stroke(c, max(3, r * 0.13)))
 
 
+def arcs_emblem(cv, x, y, s, c):
+    """Growth Works arc mark: three nested 'C' arcs with straight tails to the right. s = outer height."""
+    r_out = s / 2; th = s * 0.11; gap = s * 0.045
+    for k in range(3):
+        r = r_out - th / 2 - k * (th + gap)
+        if r <= th / 2: break
+        tail = s * 0.24
+        pth = skia.Path(); pth.moveTo(x + tail, y - r); pth.lineTo(x, y - r)
+        pth.arcTo(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), 270, -180, False)
+        pth.lineTo(x + tail, y + r)
+        cv.drawPath(pth, stroke(c, th, skia.Paint.kButt_Cap))
+
+
 def _clock(cv, p, t, sc, W, H):
     """Night clock: cream face, moon-swirl at 12, hands sweep from "from" to "to" (hours, 24h ok),
     a time label under it. {"type": "clock", "from": 20.5, "to": 21, "label": "9:00 PM", "x": 540, "y": 900, "r": 200}"""
     x, y, r = p.get("x", W / 2), p.get("y", 900), p.get("r", 200)
     t0 = p.get("t0", 0); k = smooth(clamp((t - t0 - 0.2) / p.get("sweep", 1.2)))
     hrs = p.get("from", p.get("to", 21)) + (p.get("to", 21) - p.get("from", p.get("to", 21))) * k
-    face, ink, acc = col(p.get("face", "#FFF3DD")), col(p.get("ink", "#1D2E8C")), col(p.get("accent", "#D9622B"))
+    face, ink, acc = col(p.get("face", "#FFF3DD")), col(p.get("ink", "#1D2E8C")), col(p.get("accent", THEME.get("clock_accent", "#D9622B")))
     def d():
         oval(cv, 0, 0, r * 1.25, r * 1.25, fill(skia.ColorSetA(face, 45), blur=r * 0.35))
         oval(cv, 0, 10, r, r, fill(col("#000000", 70), blur=12))
@@ -464,10 +477,14 @@ def _brand_tag(cv, p, t, sc, W, H):
     name = p.get("name", ""); by = p.get("by") or ""
     f = font(p.get("size", 28), "Poppins-Black.ttf"); fb = font(p.get("size", 28) - 4, "Poppins-SemiBold.ttf")
     x, y = p.get("x", 60), p.get("y", 236); acc = col(p.get("accent", THEME["accent"]))
+    if p.get("font"): f = font(p.get("size", 28) + 6, p["font"])
     w = 64 + text_w(name, f) + (20 + text_w(by, fb) if by else 0) + 28; h = 56
     rrect(cv, x, y - h / 2, x + w, y + h / 2, h / 2, fill(col(p.get("bg", THEME["panel"]), 215)))
-    moon_swirl(cv, x + 32, y, 14, acc)
-    xx = x + 64; draw_text(cv, name, xx, y + 10, f, col(p.get("ink", "#FFF3DD")), anchor="l")
+    if p.get("emblem") == "arcs":
+        arcs_emblem(cv, x + 26, y, 34, col(p.get("emblem_color", p.get("ink", "#FFF3DD"))))
+    else:
+        moon_swirl(cv, x + 32, y, 14, acc)
+    xx = x + 64; draw_text(cv, name, xx, y + 11, f, col(p.get("ink", "#FFF3DD")), anchor="l")
     if by:
         xx += text_w(name, f) + 20; draw_text(cv, by, xx, y + 9, fb, acc, anchor="l")
 
@@ -481,7 +498,7 @@ def _growth_bone(cv, p, t, sc, W, H):
     L = p.get("l0", 560) + (p.get("l1", p.get("l0", 560)) - p.get("l0", 560)) * smooth(clamp((t - r0) / max(0.01, r1 - r0)))
     shut = clamp((t - p["close_at"]) / 0.6) if p.get("close_at") is not None else 0.0
     bone, edge = col(p.get("color", "#FFF3DD")), col(p.get("edge", "#C9B48E"))
-    plate = col(p.get("plate", THEME["accent"]))
+    plate = col(p.get("plate", THEME.get("plate", THEME["accent"])))
     def d():
         top, bot = -L / 2, L / 2
         oval(cv, 0, 0, w * 1.6, L * 0.62, fill(skia.ColorSetA(bone, 26), blur=40))

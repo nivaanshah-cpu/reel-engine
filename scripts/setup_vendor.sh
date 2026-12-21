@@ -11,6 +11,7 @@ for f in poppins/Poppins-Black.ttf poppins/Poppins-ExtraBold.ttf poppins/Poppins
          mukta/Mukta-ExtraBold.ttf mukta/Mukta-Bold.ttf anton/Anton-Regular.ttf; do
   get "$G/$f" "vendor/fonts/$(basename "$f")"
 done
+get "$G/barlowcondensed/BarlowCondensed-Bold.ttf" vendor/fonts/BarlowCondensed-Bold.ttf
 get "$G/baloo2/Baloo2%5Bwght%5D.ttf" vendor/fonts/Baloo2.ttf
 python3 -c "import skia" 2>/dev/null || echo "NOTE: 2D scenes need: pip install skia-python && sudo apt install -y libegl1 libgl1"
 command -v ffmpeg >/dev/null || echo "WARNING: install ffmpeg (apt install ffmpeg / winget install ffmpeg)"
