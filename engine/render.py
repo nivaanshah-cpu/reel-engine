@@ -76,10 +76,11 @@ def package(ep, niche, tl, work, out):
     cap = ep["caption"]
     text = cap["text"].rstrip()
     vis = json.load(open(work / "visuals.json"))
-    if vis["credits"]:
-        text += "\n\n" + "\n".join(vis["credits"][:3])
+    credits = [c for c in vis["credits"] if not c.startswith("2D scenes:")]   # stock footage credits only, not our own renderer
+    if credits:
+        text += "\n\n" + "\n".join(credits[:3])
     srcs = [f"{f['source']}" for f in ep.get("facts", [])]
-    if srcs:
+    if srcs and "source" not in text.lower():   # the writer usually lists sources in the caption already
         text += "\n\nSource: " + "; ".join(dict.fromkeys(srcs))
     text += "\n\n" + " ".join(cap.get("hashtags", []))
     (out / "caption.txt").write_text(text, encoding="utf-8")
