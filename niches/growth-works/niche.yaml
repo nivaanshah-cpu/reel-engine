@@ -1,0 +1,80 @@
+# Niche pack: "Growth Works" (page created 2026-12-21).
+# Height, growth and bone science for kids in the growth years (about 10-15) and their moms, plus
+# vitamin/nutrient explainers, in Hindi with Roman Hinglish captions. Honest only: what really drives
+# growth (genes first, then food, play and sleep), myth busting, and what parents can actually do.
+# Never a promise that anything makes a child taller.
+# Look (kept apart from Kids Body Club's dark stage + lime and The Parent Project's rooms): royal-blue
+# night sky with a cream moon-swirl, rust-orange accents, a night clock and an upright bone with glowing
+# growth plates; the answer lands on a warm cream dawn. Male narrator (KBC is female).
+# Independent page (Nivaan, 2026-12-21): not labelled as Kazoom, Kazoom is never mentioned (rules.yaml).
+name: "Growth Works"
+handle: "@growthworks"             # no profile there on 2026-12-21; confirm in Instagram's sign-up box
+secrets_prefix: GW                 # GitHub secrets IG_USER_ID_GW, IG_TOKEN_GW
+language: hi
+audience: >-
+  Kids about 10-15 who wonder how tall they will be and how bones grow, and their parents (mostly moms
+  30-45, metros, Hindi/Hinglish) who act on the payoff. Speak to "aapke bachche" or "tumhari body";
+  never about looks, weight or comparing kids. Growth talk is honest: genes decide most of it.
+promise: "Height, haddi aur growth ka sach, 40 second se kam mein. Har fact ka source screen par."
+post_time_ist: "20:30"            # fallback single slot
+post_times_ist: ["17:00", "20:30"]   # 2 reels a day (Nivaan 2026-12-21): after school + after dinner
+reels_per_day: 2                     # the daily run writes and builds this many episodes for tomorrow
+max_duration_s: 38               # hard cap for every page is under 40 s (engine HARD_MAX_S)
+templates: [story_2d]
+brand_link: null                 # independent page: Kazoom claim/disclosure rules don't apply, Kazoom never named
+enabled: true      # the daily run makes reels for this page (only enabled page since 2026-12-21; KBC parked)
+publish: false     # flip to true once IG_USER_ID_GW + IG_TOKEN_GW secrets exist
+# Weekly mix (Nivaan 2026-12-21), per 7 reels (14 a week at 2/day: double it): ~4 height/growth, 2 bones, 1 nutrient.
+# Formats rotate by weekday; the second reel of the day takes a different cluster and format from the first.
+mix: {growth: 4, bones: 2, nutrients: 1}
+formats_by_day: {mon: myth_ya_fact, tue: two_things, wed: age_chart, thu: myth_ya_fact, fri: quiz, sat: two_things, sun: growth_week}
+arc:
+  name: week-1
+  start: "2026-12-22"
+  # 2 a day: first id = 17:00 reel, second = 20:30 reel. Week 1 uses the "ready" topics; source_needed ones
+  # get their quote first (the planner puts these first until each has an episode).
+  days: [[growth-plates, calcium-vs-vitd], [height-genes-80, jump-for-bones], [sleep-growth-hormone, body-borrows-calcium],
+         [well-nourished-active-child, bone-bank-peak], [vitamin-d-sunshine, teens-skip-dairy], [mid-parental-height, iron-vitamin-c],
+         [growth-spurt-timeline, growth-week-recap]]
+voice:
+  provider: veena
+  narrator: veena_male
+  presets:
+    veena_male: {provider: veena, veena: {speaker: agastya, takes: 2}}          # deep, calm (default here)
+    veena_female_clear: {provider: veena, veena: {speaker: maitri, takes: 2}}
+    eleven_male: {provider: elevenlabs, elevenlabs: {voice_id: zT03pEAEi0VHKciJODfn, label: raju}}   # paid
+    male: {provider: kokoro, kokoro: {voice: hm_psi, speed: 1.06}}                 # fast preview voice
+  pause_s: {after_hook: 0.3, between: 0.22, end: 1.4}
+music: {bpm: 92, gain: 0.15, style: lofi}       # calmer night bed (KBC uses playful marimba)
+visuals:
+  scene_renderer: engine.visuals.toon2d
+  scene_defaults:
+    bg: sky_night
+    captions: top
+    caption_y: 470
+    theme: {accent: "#F2A65A", accent_ink: "#1A1440", chapter: "#D9622B", badge: "#F2A65A", badge_bg: "#0E1A5C",
+            cta: "#D9622B", question_hi: "#F2A65A", caption_hl: "#D9622B", source_ink: "#E9DCC3", panel: "#0E1A5C"}
+captions: {style: top_words, max_chars: 18}
+format:
+  length_s: [28, 38]
+  chapters: true             # rust chapter pills, 2-3 per episode
+  open_loop: ["SACH", "LAST MEIN"]   # lock badge until the answer
+  payoff_bg: sky_dawn        # night sky -> cream dawn when the answer lands
+  stamp: true                # tilted apricot stamp on the payoff
+  source_tag: true           # every fact shows its source while it is spoken
+  page_tag: {name: "GROWTH WORKS", by: ""}   # small top-left page tag (no brand line: independent page)
+brand:
+  palette:
+    accent: "#F2A65A"      # apricot: stamp, badge, chapter numbers
+    header: "#D9622B"      # rust: chapter pills, caption highlight, CTA
+    card: "#FFF3DD"        # cream
+    ink: "#1A1440"
+    muted: "#8A7A66"
+    highlight: "#F2A65A"
+    board: "#0E1A5C"       # royal-blue night
+  fonts: {display: Poppins-Black.ttf, bold: Poppins-ExtraBold.ttf, body: Mukta-Bold.ttf}
+cta:
+  keyword: "GROWTH"          # "Comment GROWTH" -> auto-DM the growth + bone chart (DM automation + PDF still to make)
+  comment: "COMMENT KAREIN"
+  save: "SAVE"
+hashtags_pool: ["#growthworks", "#kidsgrowth", "#bonehealth", "#hindiparenting", "#parentingindia", "#growthplates", "#kidsnutrition", "#heightfacts"]

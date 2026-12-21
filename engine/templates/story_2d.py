@@ -128,6 +128,9 @@ def build_background(ep, niche, tl, work):
     events = []
     for i, (sc, a, b, rel) in enumerate(scene_windows(ep, tl)):
         sc = {**defaults, **sc, "_index": i}
+        tag = (niche.get("format") or {}).get("page_tag")   # small always-on page tag (e.g. GROWTH WORKS)
+        if tag and not any(p.get("type") == "brand_tag" for p in sc.get("props") or []):
+            sc["props"] = list(sc.get("props") or []) + [{"type": "brand_tag", **tag}]
         out = work / f"scene_{i}.mp4"
         r.render(sc, rel, b - a, str(out), str(assets), size=(W, H)); parts.append(out)
         ev = Path(str(out) + ".events.json")   # sound cues from the scene renderer (toon2d), made absolute

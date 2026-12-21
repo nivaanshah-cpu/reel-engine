@@ -858,8 +858,51 @@ def bg_sky(cv, W, H, floor_y=1440, **k):
         oval(cv, x, y, 6, 6, fill(col("#F59E0B")))
 
 
+def bg_night_sky(cv, W, H, floor_y=1440, **k):
+    """Growth Works night: royal-blue sky, cream moon-swirl, stars, two small planets, soft hills."""
+    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#0E1A5C"), col("#2A3FB0")))
+    cv.drawRect(skia.Rect.MakeWH(W, H), p)
+    rng = np.random.default_rng(21)
+    for _ in range(70):
+        r = rng.uniform(1.4, 3.6); oval(cv, rng.uniform(0, W), rng.uniform(120, floor_y - 200), r, r, fill(col("#FFF3DD", int(rng.uniform(90, 230)))))
+    for (x, y, s) in [(150, 330, 16), (930, 610, 12), (260, 1040, 10)]:   # 4-point twinkles
+        pth = skia.Path(); pth.moveTo(x, y - s * 2); pth.quadTo(x, y, x + s * 2, y); pth.quadTo(x, y, x, y + s * 2); pth.quadTo(x, y, x - s * 2, y); pth.quadTo(x, y, x, y - s * 2)
+        cv.drawPath(pth, fill(col("#FFF3DD")))
+    from .toon2d_props import moon_swirl
+    moon_swirl(cv, 200, 400, 74, col("#FFF3DD"), glow=col("#FFF3DD"))   # left: the lock badge sits top-right
+    oval(cv, 920, 760, 34, 34, fill(col("#D9622B"))); oval(cv, 920, 760, 58, 13, stroke(col("#F2A65A"), 5))   # rust ringed planet
+    oval(cv, 150, 1120, 18, 18, fill(col("#F2A65A")))
+    hp = skia.Path(); hp.moveTo(0, floor_y - 60); hp.quadTo(W * 0.35, floor_y - 190, W * 0.7, floor_y - 70)
+    hp.quadTo(W * 0.9, floor_y - 20, W, floor_y - 120); hp.lineTo(W, H); hp.lineTo(0, H); hp.close()
+    cv.drawPath(hp, fill(col("#16246E")))
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#0F1A52")))
+    lin(cv, 0, floor_y, W, floor_y, stroke(col("#3448B8"), 3))
+
+
+def bg_dawn(cv, W, H, floor_y=1440, **k):
+    """Growth Works payoff: warm cream-peach morning, rising sun, the moon fading out."""
+    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#FFE7C2"), col("#FFF6E6")))
+    cv.drawRect(skia.Rect.MakeWH(W, H), p)
+    oval(cv, W / 2, floor_y - 40, 330, 330, fill(col("#F6A25B", 80), blur=60))
+    oval(cv, W / 2, floor_y - 40, 170, 170, fill(col("#F28A3C")))
+    for i in range(9):
+        a = math.pi + i * math.pi / 8
+        lin(cv, W / 2 + 205 * math.cos(a), floor_y - 40 + 205 * math.sin(a), W / 2 + 250 * math.cos(a), floor_y - 40 + 250 * math.sin(a), stroke(col("#F28A3C"), 10))
+    from .toon2d_props import moon_swirl
+    moon_swirl(cv, 200, 400, 50, col("#2A3FB0", 70))
+    hp = skia.Path(); hp.moveTo(0, floor_y - 30); hp.quadTo(W * 0.3, floor_y - 120, W * 0.6, floor_y - 40)
+    hp.quadTo(W * 0.85, floor_y + 10, W, floor_y - 80); hp.lineTo(W, H); hp.lineTo(0, H); hp.close()
+    cv.drawPath(hp, fill(col("#E9C79B")))
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#DDB485")))
+    lin(cv, 0, floor_y, W, floor_y, stroke(col("#C99A68"), 4))
+
+
+DAY_BGS = ("sky_bright", "sky_dawn")
+
 BACKGROUNDS = {
     "sky_bright": (bg_sky, None),
+    "sky_night": (bg_night_sky, None),
+    "sky_dawn": (bg_dawn, None),
     "stage_dark": (bg_stage, None),
     "stage_blue": (lambda cv, W, H: bg_stage(cv, W, H, tint="#1C2740"), None),
     "stage_plum": (lambda cv, W, H: bg_stage(cv, W, H, tint="#2C1F33"), None),
@@ -982,6 +1025,10 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920),
     fg_pic = record(draw_fg, W, H) if draw_fg else None
     floor = H * 0.8 + 140 if bgname not in ("balcony_night",) else 1600
     flat = bgname.startswith("stage") or bgname.startswith("sky")   # explainer look: small flat characters
+    day = bgname in DAY_BGS
+    rim = "day" if day else ("cool" if bgname in ("stage_blue", "sky_night") else "warm")
+    from . import toon2d_props as P
+    P.set_theme(scene.get("theme"))   # per-page prop colours (niche visuals.scene_defaults.theme)
     minimal = scene.get("style") == "minimal" or flat
     if flat:
         floor = 1440
@@ -996,12 +1043,12 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920),
                        c.get("scale", 0.72 if minimal else 1.0), facing)
         ch.outline = not minimal
         ch.lit = scene.get("lit", True)
-        ch.rim = "day" if bgname.startswith("sky") else ("cool" if bgname == "stage_blue" else "warm")
+        ch.rim = rim
         ch.enter = c.get("enter", 0.0 if minimal else None)
         chars.append((ch, c))
     for p in scene.get("props") or []:   # rim colour of workers follows the stage light
         if p.get("type") in ("worker",) and "rim" not in p:
-            p["rim"] = "day" if bgname.startswith("sky") else ("cool" if bgname == "stage_blue" else "warm")
+            p["rim"] = rim
     surf = skia.Surface(W, H)
     n = max(1, int(round(duration * FPS)))
     frames = [round(x * FPS) for x in stills] if stills else range(n)
@@ -1033,16 +1080,16 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920),
         if fg_pic:
             cv.drawPicture(fg_pic)
         if flat:
-            _dust(cv, t, W, H, day=bgname.startswith("sky"))
+            _dust(cv, t, W, H, day=day)
         cv.restore()
         if scene.get("props") or scene.get("captions") == "top":
             from . import toon2d_props as P
             P.draw_props(cv, scene.get("props"), t, W, H)
             if scene.get("captions") == "top":
                 P.top_captions(cv, lines, t, W, y=scene.get("caption_y", 300),
-                               backing=scene.get("caption_backing", bgname.startswith("sky")))
+                               backing=scene.get("caption_backing", day))
         # soft vignette
-        vg = fill(col('#000000')); vg.setShader(rgrad(W / 2, H * 0.5, H * 0.75, col("#000000", 0), col("#000000", 30 if bgname.startswith("sky") else 70)))
+        vg = fill(col('#000000')); vg.setShader(rgrad(W / 2, H * 0.5, H * 0.75, col("#000000", 0), col("#000000", 30 if day else 70)))
         cv.drawRect(skia.Rect.MakeWH(W, H), vg)
         img = surf.makeImageSnapshot()
         if stills:

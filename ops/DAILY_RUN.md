@@ -1,6 +1,7 @@
 # Daily run (what the scheduled Claude session does every morning)
 
-Runs in a Claude Code cloud session on a daily schedule (no laptop needed). One reel per enabled page.
+Runs in a Claude Code cloud session on a daily schedule (no laptop needed). `reels_per_day` reels per enabled
+page (default 1; Growth Works = 2, posted at its two `post_times_ist` slots).
 
 ```
 git checkout main && git pull
@@ -14,9 +15,9 @@ For each enabled page (`niches/*/niche.yaml` with `enabled: true`):
 2. Read the comments on reel PRs closed without merging in the last 7 days (rejections) and the
    page's `data/<page>/LEARNINGS.md`. Treat rejection reasons as rules for today.
 3. `python -m engine plan --niche <page>` → follow `engine/writer/GUIDE.md` to write the episode JSON for
-   tomorrow. If `niches/<page>/episodes/<tomorrow>-*.json` already exists (pre-written arc, e.g. Kids Body
+   tomorrow (`reels_per_day` of them: each a different topic cluster and format; the brief lists the arc picks). If `niches/<page>/episodes/<tomorrow>-*.json` already exists (pre-written arc, e.g. Kids Body
    Club week 1), don't write a new one: use that file (re-check sources if it is older than 30 days).
-   Skip tomorrow if an open or merged `reel/<page>/<tomorrow>-*` PR already exists.
+   Skip tomorrow once open or merged `reel/<page>/<tomorrow>-*` PRs already cover `reels_per_day`.
 4. `python -m engine check <episode> --online` until it PASSES (fix, don't argue with the checker).
 5. `python -m engine build <episode> --stills`, look at the stills (hook legible? chart readable? nothing
    under the Instagram buttons?), fix, then `python -m engine build <episode>`.

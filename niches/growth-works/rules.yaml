@@ -1,0 +1,13 @@
+# Page rules on top of engine/rules/global.yaml. Growth Works is independent (brand_link null), but its
+# name matches a Kazoom pack line, so the riskiest Kazoom claims are banned here too.
+banned:
+  - {pattern: 'kazoom|wondermilk', why: "independent page: never mention Kazoom"}
+  - {pattern: 'make[s]? (kids|children|your child|you)? ?taller|grow while (they )?sleep|lamba (bana|kar)|लंबा बना|लंबे हो जा|height badha|हाइट बढ़ा', why: "no 'makes you taller' promises: show what drives growth, never promise inches"}
+  - {pattern: '\b\d+(\.\d+)?\s?(cm|inch|inches|इंच)\s?(badh|बढ़|taller|more)', why: "no promised growth amounts"}
+  - {pattern: '\b(2x|3x|twice as|guna|गुना)\b', why: "no invented effect sizes"}
+  - {pattern: 'helps? (kids )?sleep|better sleep|अच्छी नींद (लाए|देता|देती)', why: "no sleep-aid claims"}
+  - {pattern: 'deficien|कमी से (बीमार|रोग)', why: "no diagnosis talk; point to a doctor for checks"}
+warn:
+  - {pattern: 'supplement|tablet|goli|गोली|सप्लीमेंट|injection|इंजेक्शन', why: "no supplements or hormone advice; food + play + sleep only, doctor for anything else"}
+  - {pattern: 'short|chhota|छोटा|naata|नाटा', why: "never shame a child's height"}
+  - {pattern: 'gym|जिम|body ?build|weight', why: "keep it about growing bodies, not gym/weight"}
