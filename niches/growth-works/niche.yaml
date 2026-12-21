@@ -31,7 +31,7 @@ publish: false     # flip to true once IG_USER_ID_GW + IG_TOKEN_GW secrets exist
 # Weekly mix (Nivaan 2026-12-21), per 7 reels (14 a week at 2/day: double it): ~4 height/growth, 2 bones, 1 nutrient.
 # Formats rotate by weekday; the second reel of the day takes a different cluster and format from the first.
 mix: {growth: 4, bones: 2, nutrients: 1}
-formats_by_day: {mon: myth_ya_fact, tue: two_things, wed: age_chart, thu: myth_ya_fact, fri: quiz, sat: two_things, sun: growth_week}
+formats_by_day: {mon: myth_ya_fact, tue: two_things, wed: age_chart, thu: myth_ya_fact, fri: quiz, sat: two_things, sun: two_things}
 arc:
   name: week-1
   start: "2026-12-22"
@@ -39,7 +39,7 @@ arc:
   # get their quote first (the planner puts these first until each has an episode).
   days: [[growth-plates, calcium-vs-vitd], [height-genes-80, jump-for-bones], [sleep-growth-hormone, body-borrows-calcium],
          [well-nourished-active-child, bone-bank-peak], [vitamin-d-sunshine, teens-skip-dairy], [mid-parental-height, iron-vitamin-c],
-         [growth-spurt-timeline, growth-week-recap]]
+         [growth-spurt-timeline, next-generation-taller]]   # Nivaan 2026-12-21: weekly recap dropped
 # How every Growth Works script is written (Nivaan 2026-12-21: "too scientific", make it simple).
 # The planner prints these in each day's brief; rules.yaml warns on jargon words.
 writing:

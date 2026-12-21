@@ -1,6 +1,6 @@
 # Topic bank for "Growth Works" (height, growth and bones for kids ~10-15 + their moms; nutrients too).
 # Weekly mix (Nivaan 2026-12-21): ~4 growth/height, 2 bones, 1 nutrient. Formats rotate (niche.yaml formats_by_day):
-#   myth_ya_fact | two_things ("2 cheezein, last mein") | age_chart | quiz | growth_week (Sunday series recap)
+#   myth_ya_fact | two_things ("2 cheezein, last mein") | age_chart | quiz
 # status: ready         = claim + verbatim quote checked on the source page 2026-12-19/21
 #         source_needed = good topic; open a primary source and paste a verbatim quote before writing
 # Honesty rules: genes decide most of adult height (MedlinePlus: about 80 percent); food, play and sleep
@@ -293,9 +293,3 @@ topics:
     format: age_chart
     idea: "Paani kitna? By-age water chart (EFSA 2010 quote exists in umar-ke-hisaab pack; reuse)."
 
-  # ---------------------------------------------------------------- Sunday series
-  - id: growth-week-recap
-    cluster: series
-    status: source_needed
-    format: growth_week
-    idea: "'Growth Week' Sunday recap: is hafte ke 3 facts ek reel mein + quiz sticker idea for stories. Uses that week's sources."
