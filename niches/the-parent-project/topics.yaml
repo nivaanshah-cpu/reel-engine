@@ -2,7 +2,7 @@
 # The daily planner takes the arc (niche.yaml) first, then the best of these, unless the scout finds a better outlier.
 # status: ready         = claim + source checked 2026-12-21 (or earlier where noted); quote is verbatim from the page
 #         source_needed = good topic, but open a primary source and paste a verbatim quote before writing
-# pillar: myth_ya_fact | bank | by_age | food_science | growth   (niche.yaml mix says how many of each per week)
+# pillar: growth | myth_ya_fact | bank | by_age | food_science   (niche.yaml mix: height-led, ~5 growth a week)
 # Every topic: a hook question a parent already wonders about, 2-3 numbered chapters, "2 cheezein" payoff,
 # send line. Food, play, sleep and screens only: no supplements, no diagnosis, no "makes taller".
 topics:
@@ -18,7 +18,7 @@ topics:
       - {source: "American Academy of Ophthalmology, Five vision myths", url: "https://www.aao.org/eye-health/tips-prevention/five-vision-myths", quote: "it won't improve your vision or keep you from needing glasses or contacts"}
       - {source: "American Academy of Ophthalmology, Five vision myths", url: "https://www.aao.org/eye-health/tips-prevention/five-vision-myths", quote: "It does not harm your eyes to read in dim light."}
       - {source: "Johns Hopkins Medicine, Children's eye health misconceptions (2026)", url: "https://www.hopkinsmedicine.org/news/articles/2026/06/childrens-eye-health-misconceptions", quote: "it is the lack of outdoor time and a decrease in reading distance causing the progression, and not the dim lighting"}
-    sample: niches/the-parent-project/episodes/2026-12-22-tv-paas-se-aankh-kharab.json
+    sample: niches/the-parent-project/episodes/2026-12-24-tv-paas-se-aankh-kharab.json
     note: "Never say outdoor time cures specs. 'Bahar khelna aankhon ke liye achha' + 'chashma lage to doctor se check'."
 
   - id: sugar-myth-ya-fact
@@ -160,7 +160,62 @@ topics:
     idea: "Poora phal vs juice: fibre aur free sugar ka farak. Payoff: tiffin mein kata hua phal."
     lead: "WHO healthy diet fact sheet: paste its verbatim definition of free sugars (it names fruit juices) before writing."
 
-  # ------------------------------------------------------------------ growth (honest, max 1 a week)
+  # ------------------------------------------------------------------ growth + height (the lead pillar, ~5 a week)
+  - id: height-formula
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "BACHCHE KI HEIGHT KITNI HOGI?"
+    idea: "Midparental (target) height: beta = (mummy + 13 cm + papa) / 2, beti = (papa - 13 cm + mummy) / 2, +/- 8.5 cm range. Twist: where in the range depends on childhood food + health. Payoff: protein har khaane mein + 9-12 h neend. The page's own 133k topic, new script."
+    sources:
+      - {source: "MSD Manual, Height Potential (midparental height)", url: "https://www.msdmanuals.com/medical-calculators/heightpotential.htm", quote: "For boys: add 13 cm (5.12 inches) to the mother's height and average with the father's height."}
+      - {source: "MSD Manual, Height Potential", url: "https://www.msdmanuals.com/medical-calculators/heightpotential.htm", quote: "For girls: subtract 13 cm (5.12 inches) from the father's height and average with the mother's height."}
+      - {source: "MSD Manual, Height Potential", url: "https://www.msdmanuals.com/medical-calculators/heightpotential.htm", quote: "For both girls and boys, 8.5 cm (3.35 inches) on either side of this calculated value (target height)"}
+      - {source: "NCD-RisC, eLife 2016", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961475/", quote: "nutrition and infections during childhood and adolescence are particularly important determinants of height"}
+    sample: niches/the-parent-project/episodes/2026-12-22-bachche-ki-height-kitni-hogi.json
+
+  - id: growth-plates
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "HEIGHT KAB TAK BADHTI HAI?"
+    idea: "Growth plates = haddi ke 'growing ends'. Puberty ke end par band: ladkiyan ~13-15, ladke ~15-17. Band hone ke baad haddi lambi nahi hoti. Isliye bachpan + teenage = khana, neend, khel ka time. No tricks after that."
+    sources:
+      - {source: "KidsHealth (Nemours), Growth plates", url: "https://kidshealth.org/CHOC/en/parents/growth-plates.html", quote: "Growth plates are the areas of new bone growth in children and teens."}
+      - {source: "KidsHealth (Nemours), Growth plates", url: "https://kidshealth.org/CHOC/en/parents/growth-plates.html", quote: "Growth plates usually close near the end of puberty. For girls, this usually is when they're 13–15; for boys, it's when they're 15–17."}
+      - {source: "KidsHealth (Nemours), Growth plates", url: "https://kidshealth.org/CHOC/en/parents/growth-plates.html", quote: "After a growth plate closes, the bones are no longer growing."}
+
+  - id: growth-spurt-2-years
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "GROWTH SPURT KE BAAD KITNA?"
+    idea: "Sabse tez puberty wale growth spurt ke baad bachche average lagbhag 2 saal aur badhte hain; puberty ki age har bachche mein alag (genes, ladka/ladki, body). Payoff: compare mat karo, khana + neend steady rakho."
+    sources:
+      - {source: "Duke Health, Growth plates: what you need to know", url: "https://www.dukehealth.org/blog/growth-plates-what-you-need-know", quote: "Most children grow an average of two years after they have completed their most rapid pubertal growth spurt."}
+      - {source: "Duke Health", url: "https://www.dukehealth.org/blog/growth-plates-what-you-need-know", quote: "The age at which puberty starts is quite variable depending on many factors including race, gender, physique, and genetics."}
+    note: "Comparison anxiety angle ('padosi ka beta lamba kyun?'); no promises."
+
+  - id: india-height-plateau
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "KYA INDIANS AB LAMBE HO RAHE HAIN?"
+    idea: "100 saal ka data: kai deshon mein log kaafi lambe hue; India/Bangladesh jaise South Asia mein badhat ruk si gayi. Genes thoda, par zyaadatar farak bachpan ke khane aur sehat ka. Payoff: thali + bimari mein dhyan."
+    sources:
+      - {source: "NCD-RisC, A century of trends in adult human height, eLife 2016", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961475/", quote: "seems to have plateaued in South Asian countries like Bangladesh and India"}
+      - {source: "NCD-RisC, eLife 2016 (digest)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961475/", quote: "This may be partly due to genetics, but most differences in height between countries have other causes."}
+    note: "Re-open the paper for exact India cm values before putting any number on screen."
+
+  - id: height-nutrition-illness
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "BAAR BAAR BIMAAR BACHCHA, GROWTH PE ASAR?"
+    idea: "Bachpan mein kuposhan ya serious bimariyan = adult height par asar. Parents ka control: bharpoor thali, bimari mein khana-paani, doctor ka checkup, growth chart. No fear: 'dhyan rakhiye', not 'nuksaan ho gaya'."
+    sources:
+      - {source: "NCD-RisC, eLife 2016 (digest)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961475/", quote: "children and adolescents who are malnourished, or who suffer from serious diseases, will generally be shorter as adults"}
+
   - id: height-genes-myth
     pillar: growth
     cluster: growth

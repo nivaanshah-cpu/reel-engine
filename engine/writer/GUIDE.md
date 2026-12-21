@@ -18,8 +18,9 @@ a big Roman-Hindi `question` at y ~430 (key words in yellow, `no_caption`), a bl
 "<X> BANK" `meter`. Payoff on `sky_bright`, small characters at the edges (`scale` 0.6), 2 numbered pills, lime
 stamp, and a blue `cta` "KISI PARENT KO / BHEJIYE" (the page grows by sends, not comment keywords).
 Caption in the page's own style: opens "What if ...?", 2-3 short English paragraphs, "In this video, we ...",
-"Aaj ki 2 cheezein", [bracketed keywords], 5 CamelCase hashtags. Respect `mix` in its niche.yaml (height max
-1 a week, myth-bust only). Copy `niches/the-parent-project/episodes/2026-12-22-tv-paas-se-aankh-kharab.json`.
+"Aaj ki 2 cheezein", [bracketed keywords], 5 CamelCase hashtags. Respect `mix` in its niche.yaml: height-led (~5
+growth reels a week), always honest (estimates with ranges, myth-busts, what parents control; never "taller"
+promises). Copy `niches/the-parent-project/episodes/2026-12-22-bachche-ki-height-kitni-hogi.json`.
 
 ## Order of work
 1. Read `python -m engine plan --niche <page>` (scout outliers, learnings, topic candidates, hook style).
@@ -48,7 +49,8 @@ parent, never preachy. No fear, no shame, no "you are doing it wrong". Respect t
 `engine/rules/*.yaml` (Kazoom-linked pages: never imply height, smarter, sleep, sugar-free, cure).
 
 ## Don't
-- Height / weight / looks topics (they pull teens, see scouting notes).
+- Height / weight / looks topics (they pull teens, see scouting notes), except on pages whose niche.yaml `mix`
+  makes height a pillar (The Parent Project): there, honest height science only.
 - Real children's photos or names. Competitor brand names. Unsourced stats. Kazoom product mentions
   (until launch, and then only with on-screen disclosure + allowed claims word for word).
 - Re-use an opening from "Don't repeat these openings" in the brief.

@@ -147,6 +147,7 @@ When Nivaan improves the engine (new looks, better voices), open your fork on gi
 - Under 40 seconds. Hindi voice, Hinglish captions, dark stage → bright payoff, sources on screen.
 - Every number and claim has a source with an exact quote; the checker blocks anything without one.
 - No "makes your child taller", no supplements, no diagnosis, no body/weight talk, no fear or shame.
-- Height topics at most once a week, as honest myth-busts.
+- Height-led: about 5 of 7 reels a week are height and growth science (formula, growth plates, sleep,
+  bones, myths), always honest: estimates with their range, never "this makes your child taller".
 - No real children's photos or names; the family on screen is drawn in code.
 - No Kazoom or any other brand.
