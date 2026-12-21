@@ -4,7 +4,8 @@
 # growth (genes first, then food, play and sleep), myth busting, and what parents can actually do.
 # Never a promise that anything makes a child taller.
 # Look (kept apart from Kids Body Club's dark stage + lime and The Parent Project's rooms): like the
-# real pack, silver on navy (Nivaan 2026-12-21: "navy and silver"). Navy night sky, silver chapter pills,
+# real pack, navy and silver (Nivaan 2026-12-21). The logo is the exact cut-out of the supplied file
+# (assets/logo-navy.png), navy on a brushed-silver strip, never redrawn. Navy night sky, silver chapter pills,
 # badge, stamp and arc-emblem logo tag, icy-blue highlights and growth plates, a night clock and an upright
 # bone; the answer lands on a clear blue morning with a silver sun. Male narrator (KBC is female).
 # Independent page (Nivaan, 2026-12-21): not labelled as Kazoom, Kazoom is never mentioned (rules.yaml).
@@ -64,7 +65,7 @@ format:
   payoff_bg: sky_dawn        # navy night -> clear blue morning when the answer lands
   stamp: true                # tilted apricot stamp on the payoff
   source_tag: true           # every fact shows its source while it is spoken
-  page_tag: {name: "GROWTH WORKS", by: "", emblem: arcs, font: BarlowCondensed-Bold.ttf, bg: "#00004F", ink: "#D5DAE3"}   # pack-style tag: silver on navy
+  page_tag: {image: niches/growth-works/assets/logo-navy.png, logo_h: 64, bg: silver}   # the official logo (cut from Nivaan's file), navy on a brushed-silver strip like the pack
 brand:
   palette:
     accent: "#D5DAE3"      # silver: chapter pills, badge, stamp, logo tag text

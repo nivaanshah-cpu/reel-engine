@@ -471,12 +471,28 @@ def _clock(cv, p, t, sc, W, H):
     _with(cv, x, y, sc, d)
 
 
+@functools.lru_cache(None)
+def _logo(path):
+    return skia.Image.open(str(Path(__file__).resolve().parents[2] / path))
+
+
 def _brand_tag(cv, p, t, sc, W, H):
     """Small always-on page tag, top-left ("GROWTH WORKS"), with an optional brand line ("by"). A page that
     is labelled as a brand's (ASCI) sets "by" so the disclosure stays on screen for the whole reel."""
     name = p.get("name", ""); by = p.get("by") or ""
     f = font(p.get("size", 28), "Poppins-Black.ttf"); fb = font(p.get("size", 28) - 4, "Poppins-SemiBold.ttf")
     x, y = p.get("x", 60), p.get("y", 236); acc = col(p.get("accent", THEME["accent"]))
+    if p.get("image"):   # the page's own logo file (repo-relative path), drawn as is inside the pill
+        img = _logo(p["image"]); lh = p.get("logo_h", 46); lw = img.width() * lh / img.height(); h = lh + 22
+        if p.get("bg") == "silver":   # brushed-silver panel, like the logo strip on the pack
+            from .toon2d import vgrad
+            pt = fill(col("#000000")); pt.setShader(vgrad(y - h / 2, y + h / 2, col("#EEF0F3"), col("#AEB3BB")))
+            rrect(cv, x, y - h / 2, x + lw + 44, y + h / 2, h / 2, pt)
+            rrect(cv, x, y - h / 2, x + lw + 44, y + h / 2, h / 2, stroke(col("#FFFFFF", 140), 2))
+        else:
+            rrect(cv, x, y - h / 2, x + lw + 44, y + h / 2, h / 2, fill(col(p.get("bg", THEME["panel"]), 225)))
+        cv.drawImageRect(img, skia.Rect.MakeXYWH(x + 22, y - lh / 2, lw, lh), skia.SamplingOptions(skia.FilterMode.kLinear))
+        return
     if p.get("font"): f = font(p.get("size", 28) + 6, p["font"])
     w = 64 + text_w(name, f) + (20 + text_w(by, fb) if by else 0) + 28; h = 56
     rrect(cv, x, y - h / 2, x + w, y + h / 2, h / 2, fill(col(p.get("bg", THEME["panel"]), 215)))

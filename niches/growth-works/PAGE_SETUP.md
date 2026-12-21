@@ -9,7 +9,7 @@ Independent page (not labelled as Kazoom, never mentions Kazoom). 2 reels a day,
 | Username | `growthworks` (no profile there on 21 Dec 2026). Backups, also free then: `growthworks.kids`, `growthworkskids`, `growthworksindia`, `growthworks_in`. Taken: `growth.works`, `growthworks.co`, `growthworks.in`, `thegrowthworks`. Only Instagram's sign-up box gives the final answer. |
 | Name (searchable, max 64) | `Growth Works · Height & Haddi Science` |
 | Category | Education |
-| Profile picture | [`profile/profile-picture.png`](profile/profile-picture.png): the official logo (arc emblem + GROWTH WORKS) in navy #000078 on cream #FFFCF6, redrawn as vector. Emblem-only option: `profile/profile-picture-emblem.png`. If you have the original high-res logo file, use that instead. |
+| Profile picture | [`profile/profile-picture.png`](profile/profile-picture.png): the official logo, cut out of the supplied file (not redrawn), navy on brushed silver like the pack. Cut-outs: `assets/logo-navy.png`, `assets/logo-silver.png`. Swap in a high-res original when available. |
 | Link | Leave empty until the free chart/WhatsApp link exists |
 
 **Bio (max 150 characters), pick one:**
