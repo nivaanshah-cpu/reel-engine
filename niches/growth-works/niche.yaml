@@ -53,9 +53,10 @@ writing:
   - "Captions in the reel stay simple; the post caption can add the proper term and the source."
 voice:
   provider: veena
-  narrator: veena_male
+  narrator: veena_guy          # Nivaan 2026-12-21 "use the guy's voice": agastya pitched down so it clearly sounds like a man
   presets:
-    veena_male: {provider: veena, veena: {speaker: agastya, takes: 2}}          # deep, calm (default here)
+    veena_guy: {provider: veena, veena: {speaker: agastya, takes: 2}, pitch: 0.74}   # default: deeper male (~158 Hz)
+    veena_male: {provider: veena, veena: {speaker: agastya, takes: 2}}          # agastya as-is (~213 Hz, sounds light)
     veena_female_clear: {provider: veena, veena: {speaker: maitri, takes: 2}}
     eleven_male: {provider: elevenlabs, elevenlabs: {voice_id: zT03pEAEi0VHKciJODfn, label: raju}}   # paid
     male: {provider: kokoro, kokoro: {voice: hm_psi, speed: 1.06}}                 # fast preview voice

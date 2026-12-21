@@ -83,6 +83,20 @@ def pitch_up(a, factor):
     return resample_poly(a, up, down).astype(np.float32)
 
 
+def pitch_shift(a, factor):
+    """Change pitch by `factor` (0.74 = deeper) keeping the exact duration, so word timings stay valid.
+    Uses FFmpeg's rubberband with formants moved too, which turns a light voice into a deeper, more
+    adult-male one (Growth Works narrator: Veena agastya at 0.74, about 213 Hz -> 158 Hz)."""
+    import subprocess, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        i, o = os.path.join(d, "i.wav"), os.path.join(d, "o.wav")
+        sf.write(i, a, SR)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", i, "-af",
+                        f"rubberband=pitch={factor}:formant=shifted:pitchq=quality", "-ar", str(SR), "-ac", "1", o], check=True)
+        b, _ = sf.read(o, dtype="float32")
+    return b[:len(a)] if len(b) >= len(a) else np.pad(b, (0, len(a) - len(b)))
+
+
 def _elevenlabs_unavailable():
     """Why the ElevenLabs narrator can't run here (no key / host blocked), or None if it can."""
     if not os.environ.get("ELEVENLABS_API_KEY"):
@@ -130,7 +144,10 @@ class Voices:
             self.cache[ck] = importlib.import_module(PROVIDERS[cfg["provider"]]).Provider(c2, self.ep, self.niche)
         prov = self.cache[ck]
         a = prov.say(text, key)
-        if pitch != 1.0: a = pitch_up(a, pitch)
+        if pitch != 1.0:
+            # kokoro was synthesised slower above, so resampling restores the pace; other providers (Veena)
+            # can't change speed, so shift pitch in place and keep the duration
+            a = pitch_up(a, pitch) if cfg["provider"] == "kokoro" else pitch_shift(a, pitch)
         return a, prov.name + (f"@{pitch}" if pitch != 1.0 else "")
 
 
