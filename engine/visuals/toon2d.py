@@ -333,8 +333,8 @@ class Character:
         cv.rotate(tilt)
         cv.translate(0, -(sk["sh_y"] - r.neck * u * 0.5))
         self._head(cv, hc, kind, mouth_open, look_dx, t, pose)
+        self._braids_front(cv, hair, hc, sk, tilt, t)   # with the head, so the roots stay behind the ears
         cv.restore()
-        self._braids_front(cv, hair, hc, sk, tilt)
         if arms_front_of_head:
             self._arms(cv, sx, sy, pose)
         cv.restore()
@@ -458,28 +458,48 @@ class Character:
             cv.drawPath(pth, fill(c))
         cv.restore()
 
-    def _braids_front(self, cv, hair, hc, sk, tilt):
+    def _braids_front(self, cv, hair, hc, sk, tilt, t=0.0):
+        """Two plaits that start behind the ears (under the side locks) and fall over the shoulders: one
+        tapered rope each with woven chevrons, a soft shine, a ribbon and a small tuft at the end."""
         if hair.get("style") != "braids":
             return
-        u = self.rig.u; c = col(hair.get("color", "#111111")); rib = col(hair.get("ribbon", "#E0303F"))
-        sway = math.radians(tilt) * 0.6
+        u = self.rig.u; base = hair.get("color", "#111111"); c = col(base); rib = col(hair.get("ribbon", "#E0303F"))
+        light, dark = col(base, k=2.3), col(base, k=0.6)
+        swing = 0.05 * u * math.sin(t * 1.3 + self.phase)
         for side in (-1, 1):
-            x0, y0 = side * 0.82 * u, hc + 0.55 * u
-            n = 7
-            for i in range(n):
-                f = i / (n - 1)
-                x = x0 + side * 0.18 * u * math.sin(f * 1.4) + sway * u * f * 1.5
-                y = y0 + f * 2.05 * u
-                rr = 0.2 * u * (1 - 0.25 * f)
-                oval(cv, x, y, rr * 1.05, rr * 1.2, fill(c))
-                lin(cv, x - rr * 0.6, y - rr * 0.2, x + rr * 0.5, y + rr * 0.5, stroke(col(hair.get("color", "#111111"), k=1.9), 0.03 * u))
-            bx, by = x0 + side * 0.18 * u * math.sin(1.4) + sway * u * 1.5, y0 + 2.05 * u + 0.18 * u
+            x0, y0, L = side * 1.04 * u, hc + 0.5 * u, 1.95 * u
+            def ctr(f):   # centre line: out over the shoulder, then straight down, tiny swing at the tip
+                return x0 + side * 0.16 * u * math.sin(min(1, f * 2.2) * math.pi / 2) + swing * f * f, y0 + f * L
+            def wid(f):
+                return 0.23 * u * (1 - 0.38 * f)
+            n = 24; left, right = [], []
+            for i in range(n + 1):
+                f = i / n; x, y = ctr(f); w = wid(f); left.append((x - w, y)); right.append((x + w, y))
+            rope = skia.Path(); rope.moveTo(*left[0])
+            for pt in left[1:]: rope.lineTo(*pt)
+            for pt in reversed(right): rope.lineTo(*pt)
+            rope.close(); cv.drawPath(rope, fill(c))
+            segs = 7
+            for i in range(segs):   # woven look: a lighter lobe per segment, alternating lean
+                f0, f1 = (i + 0.15) / segs, (i + 0.95) / segs
+                (xa, ya), (xb, yb) = ctr(f0), ctr(f1); w = wid((f0 + f1) / 2); lean = 1 if i % 2 else -1
+                lobe = skia.Path(); lobe.moveTo(xa - lean * w * 0.75, ya)
+                lobe.quadTo(xa + lean * w * 0.9, ya + (yb - ya) * 0.2, xb + lean * w * 0.55, yb)
+                lobe.quadTo(xa - lean * w * 0.2, ya + (yb - ya) * 0.75, xa - lean * w * 0.75, ya)
+                cv.drawPath(lobe, fill(skia.ColorSetA(light, 120)))
+                cv.drawPath(lobe, stroke(dark, 0.025 * u))
+            if self.outline: cv.drawPath(rope, stroke(dark, 0.035 * u))
+            bx, by = ctr(1.0); by += 0.04 * u
+            tuft = skia.Path(); tuft.moveTo(bx - 0.1 * u, by)   # little flared end below the tie
+            tuft.quadTo(bx - 0.17 * u, by + 0.2 * u, bx - 0.08 * u, by + 0.3 * u); tuft.lineTo(bx, by + 0.22 * u)
+            tuft.lineTo(bx + 0.08 * u, by + 0.3 * u); tuft.quadTo(bx + 0.17 * u, by + 0.2 * u, bx + 0.1 * u, by); tuft.close()
+            cv.drawPath(tuft, fill(c))
             for d in (-1, 1):
-                pth = skia.Path(); pth.moveTo(bx, by)
-                pth.lineTo(bx + d * 0.3 * u, by - 0.15 * u); pth.lineTo(bx + d * 0.3 * u, by + 0.15 * u); pth.close()
-                cv.drawPath(pth, fill(rib))
-            oval(cv, bx, by, 0.08 * u, 0.08 * u, fill(col(hair.get("ribbon", "#E0303F"), k=0.8)))
-            oval(cv, bx, by + 0.2 * u, 0.1 * u, 0.13 * u, fill(c))
+                bow = skia.Path(); bow.moveTo(bx, by)
+                bow.quadTo(bx + d * 0.2 * u, by - 0.2 * u, bx + d * 0.3 * u, by - 0.1 * u)
+                bow.lineTo(bx + d * 0.3 * u, by + 0.1 * u); bow.quadTo(bx + d * 0.2 * u, by + 0.2 * u, bx, by); bow.close()
+                cv.drawPath(bow, fill(rib))
+            oval(cv, bx, by, 0.075 * u, 0.075 * u, fill(col(hair.get("ribbon", "#E0303F"), k=0.8)))
 
     def _head(self, cv, hc, kind, mouth_open, look_dx, t, pose):
         s, r, u = self.s, self.rig, self.rig.u
@@ -659,7 +679,17 @@ class Character:
             p.quadTo(-0.1 * u + sh, hc - 0.72 * u, -0.45 * u + sh, hc - 0.52 * u)
             p.quadTo(-0.8 * u, hc - 0.45 * u, -0.92 * u, hc - 0.15 * u)
             p.close()
-        elif st in ("braids", "long", "ponytail", "bun"):
+        elif st in ("braids", "long"):   # crown + soft side-swept fringe + side locks over the ears down to the cheeks
+            p.moveTo(-1.15 * u, hc + 0.72 * u)
+            p.cubicTo(-1.36 * u, hc - 1.7 * u, 1.36 * u, hc - 1.7 * u, 1.15 * u, hc + 0.72 * u)
+            p.quadTo(1.04 * u, hc + 0.78 * u, 0.95 * u, hc + 0.64 * u)
+            p.quadTo(1.0 * u, hc + 0.1 * u, 0.88 * u, hc - 0.3 * u)
+            p.quadTo(0.78 * u, hc - 0.62 * u, 0.3 * u + sh, hc - 0.68 * u)   # side part on the right
+            p.cubicTo(-0.1 * u + sh, hc - 0.5 * u, -0.55 * u, hc - 0.5 * u, -0.86 * u, hc - 0.08 * u)   # fringe sweeps left
+            p.quadTo(-1.0 * u, hc + 0.2 * u, -0.95 * u, hc + 0.64 * u)
+            p.quadTo(-1.04 * u, hc + 0.78 * u, -1.15 * u, hc + 0.72 * u)
+            p.close()
+        elif st in ("ponytail", "bun"):
             p.moveTo(-1.06 * u, hc + 0.35 * u)
             p.cubicTo(-1.28 * u, hc - 1.6 * u, 1.28 * u, hc - 1.6 * u, 1.06 * u, hc + 0.35 * u)
             p.lineTo(0.9 * u, hc + 0.2 * u)

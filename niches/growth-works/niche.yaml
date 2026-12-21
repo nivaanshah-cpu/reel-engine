@@ -43,6 +43,7 @@ arc:
 # How every Growth Works script is written (Nivaan 2026-12-21: "too scientific", make it simple).
 # The planner prints these in each day's brief; rules.yaml warns on jargon words.
 writing:
+  - "Hooks are 'kaise karein / kya karein' questions people actually search (haddi lambi kaise karein), not 'kya hai / kahan se' trivia (Nivaan 2026-12-21). Answer honestly: genes first, then what they can do."
   - "Talk like a friendly big brother to a 12-year-old: short everyday Hindi, one idea per line, max ~12 words a line."
   - "Use ONE everyday comparison per reel (soft clay drying hard, a phone charging, a piggy bank, a construction site), and keep it true."
   - "At most one science word per reel, and say it in plain words right away (growth plate = 'growth zone', cartilage = 'naram hissa')."

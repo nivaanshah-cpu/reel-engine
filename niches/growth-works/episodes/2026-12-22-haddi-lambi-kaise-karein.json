@@ -1,5 +1,5 @@
 {
- "id": "2026-12-22-haddi-lambi-kahan-se-hoti-hai",
+ "id": "2026-12-22-haddi-lambi-kaise-karein",
  "niche": "growth-works",
  "template": "story_2d",
  "status": "draft",
@@ -7,7 +7,7 @@
  "features": {
   "topic_cluster": "growth",
   "hook_style": "question",
-  "angle": "explainer",
+  "angle": "how_to",
   "visual": "growth_bone_play"
  },
  "bottom_captions": false,
@@ -36,8 +36,8 @@
      "type": "question",
      "lines": [
       "HADDI LAMBI",
-      "KAHAN SE",
-      "HOTI HAI?"
+      "KAISE",
+      "KAREIN?"
      ],
      "hi": [
       "LAMBI"
@@ -50,17 +50,17 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "हड्डी लंबी कहाँ से होती है?",
-     "caption": "Haddi lambi kahan se hoti hai?",
+     "text": "हड्डी लंबी कैसे करें?",
+     "caption": "Haddi lambi kaise karein?",
      "highlight": [],
      "no_caption": true
     },
     {
      "speaker": "narrator",
-     "text": "बीच से? नहीं!",
-     "caption": "Beech se? Nahi!",
+     "text": "पहले जानो, हड्डी बढ़ती कहाँ से है।",
+     "caption": "Pehle jaano, haddi badhti kahan se hai.",
      "highlight": [
-      "Nahi!"
+      "kahan"
      ]
     }
    ]
@@ -147,7 +147,7 @@
     {
      "type": "chapter",
      "n": 2,
-     "text": "KAB BAND?"
+     "text": "KAB TAK?"
     },
     {
      "type": "growth_bone",
@@ -182,10 +182,11 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "बड़े होने पर ये नरम ज़ोन पक्की हड्डी बन जाते हैं, जैसे गीली मिट्टी सूखकर पक्की हो जाती है।",
-     "caption": "Bade hone par ye naram zone pakki haddi ban jaate hain, jaise geeli mitti sookhkar pakki ho jaati hai.",
+     "text": "बड़े होने पर ये ज़ोन, गीली मिट्टी की तरह, पक्की हड्डी बन जाते हैं। तो मौका अभी है।",
+     "caption": "Bade hone par ye zone, geeli mitti ki tarah, pakki haddi ban jaate hain. To mauka abhi hai.",
      "highlight": [
-      "pakki"
+      "pakki",
+      "abhi"
      ],
      "fact": "gp-harden"
     }
@@ -223,48 +224,64 @@
     },
     {
      "type": "pill",
-     "text": "1  DOODH, DAHI, PANEER",
+     "text": "1  ACHHA KHANA: DOODH, DAHI",
      "y": 580,
      "color": "#FF6B5B",
-     "t0": 0.8,
-     "fact": "niams-dairy"
+     "t0": 2.6,
+     "fact": [
+      "medline-nourished",
+      "niams-dairy"
+     ]
     },
     {
      "type": "pill",
      "text": "2  ROZ KOODO, KHELO",
      "y": 665,
      "color": "#00004F",
-     "t0": 2.8,
-     "fact": "niams-active"
+     "t0": 4.8,
+     "fact": [
+      "medline-nourished",
+      "niams-active"
+     ]
     },
     {
      "type": "stamp",
      "lines": [
-      "STRONG HADDI KA",
-      "TIME = ABHI"
+      "ZONE KHULE HAIN,",
+      "MAUKA ABHI!"
      ],
      "y": 810,
      "angle": -6,
-     "t0": 4.8
+     "t0": 7.0
     },
     {
      "type": "cta",
      "text": "COMMENT KAREIN",
      "keyword": "GROWTH",
      "y": 1610,
-     "t0": 5.8
+     "t0": 8.4
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "तो अभी, मज़बूत हड्डियों के लिए: दूध, दही, पनीर खाओ, और रोज़ कूदो, खेलो!",
-     "caption": "To abhi, mazboot haddiyon ke liye: doodh, dahi, paneer khao, aur roz koodo, khelo!",
+     "text": "कितनी लंबी, ये ज़्यादातर जीन्स तय करते हैं।",
+     "caption": "Kitni lambi, ye zyaadatar genes tay karte hain.",
      "highlight": [
-      "doodh,",
+      "genes"
+     ],
+     "fact": "medline-genes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "पर अपनी पूरी हाइट तक पहुँचने के लिए: अच्छा खाना, जैसे दूध, दही, पनीर, और रोज़ कूदो, खेलो!",
+     "caption": "Par apni poori height tak pahunchne ke liye: achha khana, jaise doodh, dahi, paneer, aur roz koodo, khelo!",
+     "highlight": [
+      "poori",
       "koodo,"
      ],
      "fact": [
+      "medline-nourished",
       "niams-dairy",
       "niams-active"
      ]
@@ -315,10 +332,24 @@
    "source": "NIAMS (NIH), Kids and Their Bones",
    "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
    "quote": "Physically active children gain more bone mass than less active children, and their bone mass typically stays high when they become adults."
+  },
+  {
+   "id": "medline-genes",
+   "claim": "About 80 percent of height is determined by inherited DNA variations.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "Scientists estimate that about 80 percent of an individual’s height is determined by the DNA sequence variations they have inherited"
+  },
+  {
+   "id": "medline-nourished",
+   "claim": "A well-nourished, healthy, active child is likely to be taller as an adult than a child with a poor diet.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "A well-nourished, healthy, and active child is likely to be taller as an adult than will be a child with a poor diet, infectious diseases, or inadequate health care."
   }
  ],
  "caption": {
-  "text": "Haddi lambi kahan se hoti hai? 🦴✨\n\nBeech se nahi! Bones grow longer at both ends, from a soft \"growth zone\" (doctors call it the growth plate, a layer of cartilage). When a child is fully grown, these zones harden into solid bone, like wet clay drying hard.\n\nSo right now, for strong bones:\n1. Doodh, dahi, paneer (calcium)\n2. Roz koodo, khelo (jumping, skipping, any play)\n\nHeight is mostly in the genes. Food, play and sleep help a child reach their own potential. Worried about growth? Ask your paediatrician to plot it on a growth chart.\n\nComment GROWTH and we'll DM you the full growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: OrthoInfo (AAOS), Growth Plate Fractures; NIAMS (NIH), Kids and Their Bones.\n\n[how bones grow, growth plates, kids growth, bone health for kids, height facts, calcium for kids]",
+  "text": "Haddi lambi kaise karein? 🦴✨\n\nFirst, where bones grow: at both ends, from a soft \"growth zone\" (doctors call it the growth plate). When a child is fully grown, these zones harden into solid bone, like wet clay drying hard. So the chance is now.\n\nHow tall? Mostly genes (about 80%). But a well-nourished, healthy, active child is more likely to reach their full height than a child with a poor diet. So while the zones are open:\n1. Achha khana: doodh, dahi, paneer\n2. Roz koodo, khelo (jumping, skipping, any play)\n\nNo food or exercise adds extra inches beyond the genes. Worried about growth? Ask your paediatrician to plot it on a growth chart.\n\nComment GROWTH and we'll DM you the full growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: OrthoInfo (AAOS), Growth Plate Fractures; MedlinePlus Genetics (NIH), Is height determined by genetics?; NIAMS (NIH), Kids and Their Bones.\n\n[haddi lambi kaise kare, height kaise badhti hai, growth plates, kids growth, bone health for kids, calcium for kids]",
   "hashtags": [
    "#growthworks",
    "#growthplates",
