@@ -451,7 +451,7 @@ def _clock(cv, p, t, sc, W, H):
     x, y, r = p.get("x", W / 2), p.get("y", 900), p.get("r", 200)
     t0 = p.get("t0", 0); k = smooth(clamp((t - t0 - 0.2) / p.get("sweep", 1.2)))
     hrs = p.get("from", p.get("to", 21)) + (p.get("to", 21) - p.get("from", p.get("to", 21))) * k
-    face, ink, acc = col(p.get("face", "#FFF3DD")), col(p.get("ink", "#1D2E8C")), col(p.get("accent", THEME.get("clock_accent", "#D9622B")))
+    face, ink, acc = col(p.get("face", THEME.get("clock_face", "#FFF3DD"))), col(p.get("ink", "#1D2E8C")), col(p.get("accent", THEME.get("clock_accent", "#D9622B")))
     def d():
         oval(cv, 0, 0, r * 1.25, r * 1.25, fill(skia.ColorSetA(face, 45), blur=r * 0.35))
         oval(cv, 0, 10, r, r, fill(col("#000000", 70), blur=12))
@@ -497,7 +497,7 @@ def _growth_bone(cv, p, t, sc, W, H):
     r0, r1 = p.get("ramp", [p.get("t0", 0) + 0.5, p.get("t0", 0) + 2.5])
     L = p.get("l0", 560) + (p.get("l1", p.get("l0", 560)) - p.get("l0", 560)) * smooth(clamp((t - r0) / max(0.01, r1 - r0)))
     shut = clamp((t - p["close_at"]) / 0.6) if p.get("close_at") is not None else 0.0
-    bone, edge = col(p.get("color", "#FFF3DD")), col(p.get("edge", "#C9B48E"))
+    bone, edge = col(p.get("color", THEME.get("bone", "#FFF3DD"))), col(p.get("edge", THEME.get("bone_edge", "#C9B48E")))
     plate = col(p.get("plate", THEME.get("plate", THEME["accent"])))
     def d():
         top, bot = -L / 2, L / 2

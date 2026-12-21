@@ -92,6 +92,76 @@ topics:
     idea: "Doosre bachchon se compare mat karo, apne bachche ke growth chart se karo. Payoff: saal mein ek baar doctor ke paas height-weight note."
     note: "Source: IAP growth charts or WHO growth reference page (quote)."
 
+
+  - id: height-after-plates-close
+    cluster: growth
+    status: ready
+    format: myth_ya_fact
+    idea: "18 ke baad height? Jab growth poori hoti hai, growth plates sakht haddi ban jaati hain; uske baad haddi lambi nahi hoti. No ages promised; 'doctor X-ray se plates dekh sakte hain' only if sourced."
+    source: "OrthoInfo (AAOS), Growth Plate Fractures"
+    url: https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/
+    quote: "When a child is fully grown, the growth plates harden into solid bone."
+
+  - id: illness-and-growth
+    cluster: growth
+    status: ready
+    format: two_things
+    idea: "Beemari aur growth: poor diet, baar-baar infection aur health care ki kami growth rok sakte hain. Payoff: thali + vaccination/doctor checkups (say 'doctor se milte rahein', no medical advice)."
+    source: "MedlinePlus Genetics (NIH), Is height determined by genetics?"
+    url: https://medlineplus.gov/genetics/understanding/traits/height/
+    quote: "A well-nourished, healthy, and active child is likely to be taller as an adult than will be a child with a poor diet, infectious diseases, or inadequate health care."
+
+  - id: next-generation-taller
+    cluster: growth
+    status: ready
+    format: explainer
+    idea: "Aaj ke bachche nana-nani se lambe kyun? Behtar khana aur health care agli generation ki height par asar daalte hain. Population fact, not a promise for one child."
+    source: "MedlinePlus Genetics (NIH), Is height determined by genetics?"
+    url: https://medlineplus.gov/genetics/understanding/traits/height/
+    quote: "moving to a country with better access to nutritious food, healthcare, and employment opportunities can have a substantial influence on the height of the next generation"
+
+  - id: pregnancy-nutrition
+    cluster: growth
+    status: ready
+    format: explainer
+    idea: "Growth kab shuru hoti hai? Maa ke pregnancy ke khane se bhi. Gentle, no blame on moms."
+    source: "MedlinePlus Genetics (NIH), Is height determined by genetics?"
+    url: https://medlineplus.gov/genetics/understanding/traits/height/
+    quote: "height is also influenced by environmental factors, including a mother's nutrition during pregnancy"
+
+  - id: growth-plate-injury
+    cluster: growth
+    status: ready
+    format: two_things
+    idea: "Ye chot alag kyun hai? Growth plate haddi ki aage ki lambai aur shape tay karti hai, isliye wahan ki chot par jaldi doctor. Payoff: haddi ke sire ke paas dard/soojan = doctor."
+    sources:
+      - {source: "OrthoInfo (AAOS), Growth Plate Fractures", url: "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/", quote: "Because the growth plate helps determine the future length and shape of the mature bone, this type of fracture usually requires prompt attention."}
+      - {source: "OrthoInfo (AAOS), Growth Plate Fractures", url: "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/", quote: "Because they are the last portion of a child's bones to harden, growth plates are particularly vulnerable to injury."}
+
+  - id: chai-myth
+    cluster: growth
+    status: source_needed
+    format: myth_ya_fact
+    idea: "Myth ya Fact: chai pine se height rukti hai? Common Indian myth. Need a primary source before making it."
+
+  - id: morning-taller
+    cluster: growth
+    status: source_needed
+    format: myth_ya_fact
+    idea: "Subah lambe, shaam chhote? Din bhar mein height thodi badalti hai (spine). Fun fact; needs a source."
+
+  - id: when-to-see-doctor
+    cluster: growth
+    status: source_needed
+    format: two_things
+    idea: "Growth ki fikr ho to doctor kab? Growth chart par line chhootna etc. Needs IAP/AAP source."
+
+  - id: late-bloomers
+    cluster: growth
+    status: source_needed
+    format: story
+    idea: "Dost lambe ho gaye, main nahi? Har bachche ki ghadi alag. Kid-POV story, kind tone. Needs a puberty-timing source."
+
   # ---------------------------------------------------------------- bones (2 a week)
   - id: bone-bank-peak
     cluster: bones
@@ -146,6 +216,43 @@ topics:
     idea: "Myth ya Fact: cold drink haddi kamzor karti hai? Honest: badi wajah ye hai ki doodh ki jagah le leti hai. Payoff: glass mein pehle doodh/chaas."
     note: "Need a primary source on soda replacing milk in kids/teens; no scare claims."
 
+
+  - id: exercise-before-puberty
+    cluster: bones
+    status: ready
+    format: myth_ya_fact
+    idea: "Kab khelna sabse zaroori? Puberty se pehle ka exercise haddi ke liye khaas. Payoff: roz koodna-daudna."
+    source: "NIAMS (NIH), Kids and Their Bones"
+    url: https://www.niams.nih.gov/health-topics/kids-and-their-bones
+    quote: "But exercise, particularly before the child reaches puberty, is important for the growth of healthy bones."
+
+  - id: glass-of-milk-teen
+    cluster: bones
+    status: ready
+    format: quiz
+    idea: "Ek glass doodh kaafi? Ek 8-ounce (240 ml) glass = 300 mg calcium, chhote bachchon ki zaroorat ka lagbhag ek-tihaai, teens ka ek-chauthai. Payoff: din mein 3-4 calcium servings (needs its own quote) or 'doodh + dahi + paneer'."
+    source: "NIAMS (NIH), Kids and Their Bones"
+    url: https://www.niams.nih.gov/health-topics/kids-and-their-bones
+    quote: "Drinking one 8-ounce glass of milk provides 300 mg of calcium, or about one-third of the recommended intake for younger children and a quarter for teens."
+
+  - id: nondairy-calcium
+    cluster: bones
+    status: ready
+    format: list
+    idea: "Doodh nahi pasand? Calcium aur kahan: hari patte wali sabzi, machhli, anaaj se bani cheezein."
+    source: "NIAMS (NIH), Kids and Their Bones"
+    url: https://www.niams.nih.gov/health-topics/kids-and-their-bones
+    quote: "Other foods that have calcium include fish (such as salmon and tuna), leafy green vegetables, and foods made with grains (such as bread)."
+
+  - id: peak-bone-genes
+    cluster: bones
+    status: ready
+    format: explainer
+    idea: "Haddi bhi genes se? Genes peak bone mass ka time tay karte hain, par active bachche zyada bone mass banate hain."
+    sources:
+      - {source: "NIAMS (NIH), Kids and Their Bones", url: "https://www.niams.nih.gov/health-topics/kids-and-their-bones", quote: "Genes determine the timing of peak bone mass."}
+      - {source: "NIAMS (NIH), Kids and Their Bones", url: "https://www.niams.nih.gov/health-topics/kids-and-their-bones", quote: "Physically active children gain more bone mass than less active children, and their bone mass typically stays high when they become adults."}
+
   # ---------------------------------------------------------------- nutrients (1-2 a week, 'workers' angle like KBC but night-sky look)
   - id: protein-building-blocks
     cluster: nutrients
@@ -172,6 +279,19 @@ topics:
     url: https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/
     quote: "vitamin C (ascorbic acid, which enhances the bioavailability of nonheme iron)"
     note: "KBC ran this on 2026-12-21; wait 3+ weeks and change the angle (growth-years iron needs)."
+
+
+  - id: zinc-growth
+    cluster: nutrients
+    status: source_needed
+    format: explainer
+    idea: "Zinc kya karta hai? Growth ke liye zaroori mineral. Needs NIH ODS zinc quote."
+
+  - id: water-growing-body
+    cluster: nutrients
+    status: source_needed
+    format: age_chart
+    idea: "Paani kitna? By-age water chart (EFSA 2010 quote exists in umar-ke-hisaab pack; reuse)."
 
   # ---------------------------------------------------------------- Sunday series
   - id: growth-week-recap

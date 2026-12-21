@@ -3,10 +3,10 @@
 # vitamin/nutrient explainers, in Hindi with Roman Hinglish captions. Honest only: what really drives
 # growth (genes first, then food, play and sleep), myth busting, and what parents can actually do.
 # Never a promise that anything makes a child taller.
-# Look (kept apart from Kids Body Club's dark stage + lime and The Parent Project's rooms): the official
-# logo's navy #000078 + cream #FFFCF6 (arc emblem + condensed wordmark tag on every reel), a navy night sky,
-# gold highlights, a night clock and an upright bone with glowing growth plates; the answer lands on a
-# cream dawn. Male narrator (KBC is female).
+# Look (kept apart from Kids Body Club's dark stage + lime and The Parent Project's rooms): like the
+# real pack, silver on navy (Nivaan 2026-12-21: "navy and silver"). Navy night sky, silver chapter pills,
+# badge, stamp and arc-emblem logo tag, icy-blue highlights and growth plates, a night clock and an upright
+# bone; the answer lands on a clear blue morning with a silver sun. Male narrator (KBC is female).
 # Independent page (Nivaan, 2026-12-21): not labelled as Kazoom, Kazoom is never mentioned (rules.yaml).
 name: "Growth Works"
 handle: "@growthworks"             # no profile there on 2026-12-21; confirm in Instagram's sign-up box
@@ -53,27 +53,27 @@ visuals:
     bg: sky_night
     captions: top
     caption_y: 470
-    theme: {accent: "#FFC857", accent_ink: "#000078", chapter: "#FFFCF6", chapter_ink: "#000078", badge: "#FFFCF6",
-            badge_bg: "#000050", cta: "#000078", question_hi: "#FFC857", caption_hl: "#2F3FE0", source_ink: "#E8E6F5",
-            panel: "#000050", plate: "#FFC857", clock_accent: "#000078"}
+    theme: {accent: "#D5DAE3", accent_ink: "#000078", chapter: "#1B24A8", chapter_ink: "#E6E9EE", badge: "#D5DAE3",
+            badge_bg: "#00004F", cta: "#00004F", question_hi: "#9FBCFF", caption_hl: "#2F3FE0", source_ink: "#D5DAE3",
+            panel: "#00004F", plate: "#7FA8FF", clock_accent: "#000078", clock_face: "#E6E9EE", bone: "#F2F4F8", bone_edge: "#AEB6C4"}
 captions: {style: top_words, max_chars: 18}
 format:
   length_s: [28, 38]
   chapters: true             # rust chapter pills, 2-3 per episode
   open_loop: ["SACH", "LAST MEIN"]   # lock badge until the answer
-  payoff_bg: sky_dawn        # night sky -> cream dawn when the answer lands
+  payoff_bg: sky_dawn        # navy night -> clear blue morning when the answer lands
   stamp: true                # tilted apricot stamp on the payoff
   source_tag: true           # every fact shows its source while it is spoken
-  page_tag: {name: "GROWTH WORKS", by: "", emblem: arcs, font: BarlowCondensed-Bold.ttf, bg: "#FFFCF6", ink: "#000078"}   # logo-style tag, top-left
+  page_tag: {name: "GROWTH WORKS", by: "", emblem: arcs, font: BarlowCondensed-Bold.ttf, bg: "#00004F", ink: "#D5DAE3"}   # pack-style tag: silver on navy
 brand:
   palette:
-    accent: "#FFC857"      # gold: chapter numbers, stamp (cream pills + navy ink carry the logo colours)
-    header: "#000078"      # logo navy: CTA, ink on cream
-    card: "#FFFCF6"
+    accent: "#D5DAE3"      # silver: chapter pills, badge, stamp, logo tag text
+    header: "#000078"      # logo navy
+    card: "#E6E9EE"        # light silver
     ink: "#000078"
-    muted: "#8A7A66"
-    highlight: "#FFC857"   # gold: key words, growth plates
-    board: "#000050"       # navy night
+    muted: "#8A93A3"
+    highlight: "#9FBCFF"   # icy blue: key words, growth plates
+    board: "#00004F"       # navy night
   fonts: {display: Poppins-Black.ttf, bold: Poppins-ExtraBold.ttf, body: Mukta-Bold.ttf}
 cta:
   keyword: "GROWTH"          # "Comment GROWTH" -> auto-DM the growth + bone chart (DM automation + PDF still to make)

@@ -859,19 +859,19 @@ def bg_sky(cv, W, H, floor_y=1440, **k):
 
 
 def bg_night_sky(cv, W, H, floor_y=1440, **k):
-    """Growth Works night: deep navy sky (the logo's navy), cream crescent, stars, soft hills."""
+    """Growth Works night: deep navy sky (the logo's navy), silver crescent, stars, soft hills."""
     p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#00003F"), col("#0A0A8A")))
     cv.drawRect(skia.Rect.MakeWH(W, H), p)
     rng = np.random.default_rng(21)
     for _ in range(70):
-        r = rng.uniform(1.4, 3.6); oval(cv, rng.uniform(0, W), rng.uniform(120, floor_y - 200), r, r, fill(col("#FFFCF6", int(rng.uniform(90, 230)))))
+        r = rng.uniform(1.4, 3.6); oval(cv, rng.uniform(0, W), rng.uniform(120, floor_y - 200), r, r, fill(col("#DDE2EA", int(rng.uniform(90, 230)))))
     for (x, y, s) in [(150, 330, 16), (930, 610, 12), (260, 1040, 10)]:   # 4-point twinkles
         pth = skia.Path(); pth.moveTo(x, y - s * 2); pth.quadTo(x, y, x + s * 2, y); pth.quadTo(x, y, x, y + s * 2); pth.quadTo(x, y, x - s * 2, y); pth.quadTo(x, y, x, y - s * 2)
-        cv.drawPath(pth, fill(col("#FFFCF6")))
+        cv.drawPath(pth, fill(col("#DDE2EA")))
     from .toon2d_props import moon_swirl
-    moon_swirl(cv, 200, 400, 74, col("#FFFCF6"), glow=col("#FFFCF6"), swirl=False)   # left: the lock badge sits top-right
-    oval(cv, 920, 760, 30, 30, fill(col("#FFC857"))); oval(cv, 920, 760, 54, 12, stroke(col("#FFFCF6", 180), 5))   # gold ringed planet
-    oval(cv, 150, 1120, 16, 16, fill(col("#FFFCF6", 200)))
+    moon_swirl(cv, 200, 400, 74, col("#DDE2EA"), glow=col("#DDE2EA"), swirl=False)   # left: the lock badge sits top-right
+    oval(cv, 920, 760, 30, 30, fill(col("#AEB6C4"))); oval(cv, 920, 760, 54, 12, stroke(col("#DDE2EA", 180), 5))   # silver ringed planet
+    oval(cv, 150, 1120, 16, 16, fill(col("#DDE2EA", 200)))
     hp = skia.Path(); hp.moveTo(0, floor_y - 60); hp.quadTo(W * 0.35, floor_y - 190, W * 0.7, floor_y - 70)
     hp.quadTo(W * 0.9, floor_y - 20, W, floor_y - 120); hp.lineTo(W, H); hp.lineTo(0, H); hp.close()
     cv.drawPath(hp, fill(col("#000060")))
@@ -880,24 +880,24 @@ def bg_night_sky(cv, W, H, floor_y=1440, **k):
 
 
 def bg_dawn(cv, W, H, floor_y=1440, **k):
-    """Growth Works payoff: the logo's cream, a soft gold sun rising, the navy moon fading out."""
-    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#FFF1D6"), col("#FFFCF6")))
+    """Growth Works payoff: the night lifts to a clear blue morning, a silver sun rising, silver hills."""
+    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#1C2DB8"), col("#7F95EC")))
     cv.drawRect(skia.Rect.MakeWH(W, H), p)
-    oval(cv, W / 2, floor_y - 40, 330, 330, fill(col("#FFC857", 80), blur=60))
-    oval(cv, W / 2, floor_y - 40, 170, 170, fill(col("#FFC857")))
+    oval(cv, W / 2, floor_y - 40, 330, 330, fill(col("#FFFFFF", 70), blur=60))
+    oval(cv, W / 2, floor_y - 40, 170, 170, fill(col("#E6E9EE")))
     for i in range(9):
         a = math.pi + i * math.pi / 8
-        lin(cv, W / 2 + 205 * math.cos(a), floor_y - 40 + 205 * math.sin(a), W / 2 + 250 * math.cos(a), floor_y - 40 + 250 * math.sin(a), stroke(col("#FFC857"), 10))
+        lin(cv, W / 2 + 205 * math.cos(a), floor_y - 40 + 205 * math.sin(a), W / 2 + 250 * math.cos(a), floor_y - 40 + 250 * math.sin(a), stroke(col("#E6E9EE"), 10))
     from .toon2d_props import moon_swirl
-    moon_swirl(cv, 200, 400, 50, col("#000078", 60), swirl=False)
+    moon_swirl(cv, 200, 400, 50, col("#E6E9EE", 90), swirl=False)
     hp = skia.Path(); hp.moveTo(0, floor_y - 30); hp.quadTo(W * 0.3, floor_y - 120, W * 0.6, floor_y - 40)
     hp.quadTo(W * 0.85, floor_y + 10, W, floor_y - 80); hp.lineTo(W, H); hp.lineTo(0, H); hp.close()
-    cv.drawPath(hp, fill(col("#E9E3F2")))
-    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#D9D4EA")))
-    lin(cv, 0, floor_y, W, floor_y, stroke(col("#B9B3D6"), 4))
+    cv.drawPath(hp, fill(col("#B9C0CC")))
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#9AA3B2")))
+    lin(cv, 0, floor_y, W, floor_y, stroke(col("#7F8899"), 4))
 
 
-DAY_BGS = ("sky_bright", "sky_dawn")
+DAY_BGS = ("sky_bright",)   # light backgrounds: grey-plate captions, day rim light
 
 BACKGROUNDS = {
     "sky_bright": (bg_sky, None),
