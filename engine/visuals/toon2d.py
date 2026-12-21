@@ -333,8 +333,8 @@ class Character:
         cv.rotate(tilt)
         cv.translate(0, -(sk["sh_y"] - r.neck * u * 0.5))
         self._head(cv, hc, kind, mouth_open, look_dx, t, pose)
+        self._braids_front(cv, hair, hc, sk, tilt, t)   # with the head, so the roots stay behind the ears
         cv.restore()
-        self._braids_front(cv, hair, hc, sk, tilt)
         if arms_front_of_head:
             self._arms(cv, sx, sy, pose)
         cv.restore()
@@ -458,28 +458,48 @@ class Character:
             cv.drawPath(pth, fill(c))
         cv.restore()
 
-    def _braids_front(self, cv, hair, hc, sk, tilt):
+    def _braids_front(self, cv, hair, hc, sk, tilt, t=0.0):
+        """Two plaits that start behind the ears (under the side locks) and fall over the shoulders: one
+        tapered rope each with woven chevrons, a soft shine, a ribbon and a small tuft at the end."""
         if hair.get("style") != "braids":
             return
-        u = self.rig.u; c = col(hair.get("color", "#111111")); rib = col(hair.get("ribbon", "#E0303F"))
-        sway = math.radians(tilt) * 0.6
+        u = self.rig.u; base = hair.get("color", "#111111"); c = col(base); rib = col(hair.get("ribbon", "#E0303F"))
+        light, dark = col(base, k=2.3), col(base, k=0.6)
+        swing = 0.05 * u * math.sin(t * 1.3 + self.phase)
         for side in (-1, 1):
-            x0, y0 = side * 0.82 * u, hc + 0.55 * u
-            n = 7
-            for i in range(n):
-                f = i / (n - 1)
-                x = x0 + side * 0.18 * u * math.sin(f * 1.4) + sway * u * f * 1.5
-                y = y0 + f * 2.05 * u
-                rr = 0.2 * u * (1 - 0.25 * f)
-                oval(cv, x, y, rr * 1.05, rr * 1.2, fill(c))
-                lin(cv, x - rr * 0.6, y - rr * 0.2, x + rr * 0.5, y + rr * 0.5, stroke(col(hair.get("color", "#111111"), k=1.9), 0.03 * u))
-            bx, by = x0 + side * 0.18 * u * math.sin(1.4) + sway * u * 1.5, y0 + 2.05 * u + 0.18 * u
+            x0, y0, L = side * 1.04 * u, hc + 0.5 * u, 1.95 * u
+            def ctr(f):   # centre line: out over the shoulder, then straight down, tiny swing at the tip
+                return x0 + side * 0.16 * u * math.sin(min(1, f * 2.2) * math.pi / 2) + swing * f * f, y0 + f * L
+            def wid(f):
+                return 0.23 * u * (1 - 0.38 * f)
+            n = 24; left, right = [], []
+            for i in range(n + 1):
+                f = i / n; x, y = ctr(f); w = wid(f); left.append((x - w, y)); right.append((x + w, y))
+            rope = skia.Path(); rope.moveTo(*left[0])
+            for pt in left[1:]: rope.lineTo(*pt)
+            for pt in reversed(right): rope.lineTo(*pt)
+            rope.close(); cv.drawPath(rope, fill(c))
+            segs = 7
+            for i in range(segs):   # woven look: a lighter lobe per segment, alternating lean
+                f0, f1 = (i + 0.15) / segs, (i + 0.95) / segs
+                (xa, ya), (xb, yb) = ctr(f0), ctr(f1); w = wid((f0 + f1) / 2); lean = 1 if i % 2 else -1
+                lobe = skia.Path(); lobe.moveTo(xa - lean * w * 0.75, ya)
+                lobe.quadTo(xa + lean * w * 0.9, ya + (yb - ya) * 0.2, xb + lean * w * 0.55, yb)
+                lobe.quadTo(xa - lean * w * 0.2, ya + (yb - ya) * 0.75, xa - lean * w * 0.75, ya)
+                cv.drawPath(lobe, fill(skia.ColorSetA(light, 120)))
+                cv.drawPath(lobe, stroke(dark, 0.025 * u))
+            if self.outline: cv.drawPath(rope, stroke(dark, 0.035 * u))
+            bx, by = ctr(1.0); by += 0.04 * u
+            tuft = skia.Path(); tuft.moveTo(bx - 0.1 * u, by)   # little flared end below the tie
+            tuft.quadTo(bx - 0.17 * u, by + 0.2 * u, bx - 0.08 * u, by + 0.3 * u); tuft.lineTo(bx, by + 0.22 * u)
+            tuft.lineTo(bx + 0.08 * u, by + 0.3 * u); tuft.quadTo(bx + 0.17 * u, by + 0.2 * u, bx + 0.1 * u, by); tuft.close()
+            cv.drawPath(tuft, fill(c))
             for d in (-1, 1):
-                pth = skia.Path(); pth.moveTo(bx, by)
-                pth.lineTo(bx + d * 0.3 * u, by - 0.15 * u); pth.lineTo(bx + d * 0.3 * u, by + 0.15 * u); pth.close()
-                cv.drawPath(pth, fill(rib))
-            oval(cv, bx, by, 0.08 * u, 0.08 * u, fill(col(hair.get("ribbon", "#E0303F"), k=0.8)))
-            oval(cv, bx, by + 0.2 * u, 0.1 * u, 0.13 * u, fill(c))
+                bow = skia.Path(); bow.moveTo(bx, by)
+                bow.quadTo(bx + d * 0.2 * u, by - 0.2 * u, bx + d * 0.3 * u, by - 0.1 * u)
+                bow.lineTo(bx + d * 0.3 * u, by + 0.1 * u); bow.quadTo(bx + d * 0.2 * u, by + 0.2 * u, bx, by); bow.close()
+                cv.drawPath(bow, fill(rib))
+            oval(cv, bx, by, 0.075 * u, 0.075 * u, fill(col(hair.get("ribbon", "#E0303F"), k=0.8)))
 
     def _head(self, cv, hc, kind, mouth_open, look_dx, t, pose):
         s, r, u = self.s, self.rig, self.rig.u
@@ -659,7 +679,17 @@ class Character:
             p.quadTo(-0.1 * u + sh, hc - 0.72 * u, -0.45 * u + sh, hc - 0.52 * u)
             p.quadTo(-0.8 * u, hc - 0.45 * u, -0.92 * u, hc - 0.15 * u)
             p.close()
-        elif st in ("braids", "long", "ponytail", "bun"):
+        elif st in ("braids", "long"):   # crown + soft side-swept fringe + side locks over the ears down to the cheeks
+            p.moveTo(-1.15 * u, hc + 0.72 * u)
+            p.cubicTo(-1.36 * u, hc - 1.7 * u, 1.36 * u, hc - 1.7 * u, 1.15 * u, hc + 0.72 * u)
+            p.quadTo(1.04 * u, hc + 0.78 * u, 0.95 * u, hc + 0.64 * u)
+            p.quadTo(1.0 * u, hc + 0.1 * u, 0.88 * u, hc - 0.3 * u)
+            p.quadTo(0.78 * u, hc - 0.62 * u, 0.3 * u + sh, hc - 0.68 * u)   # side part on the right
+            p.cubicTo(-0.1 * u + sh, hc - 0.5 * u, -0.55 * u, hc - 0.5 * u, -0.86 * u, hc - 0.08 * u)   # fringe sweeps left
+            p.quadTo(-1.0 * u, hc + 0.2 * u, -0.95 * u, hc + 0.64 * u)
+            p.quadTo(-1.04 * u, hc + 0.78 * u, -1.15 * u, hc + 0.72 * u)
+            p.close()
+        elif st in ("ponytail", "bun"):
             p.moveTo(-1.06 * u, hc + 0.35 * u)
             p.cubicTo(-1.28 * u, hc - 1.6 * u, 1.28 * u, hc - 1.6 * u, 1.06 * u, hc + 0.35 * u)
             p.lineTo(0.9 * u, hc + 0.2 * u)
@@ -858,51 +888,112 @@ def bg_sky(cv, W, H, floor_y=1440, **k):
         oval(cv, x, y, 6, 6, fill(col("#F59E0B")))
 
 
+FUN = {"yellow": "#FFC93C", "coral": "#FF6B5B", "mint": "#3DDC97", "sky": "#4FC3F7", "lilac": "#B38CFF"}   # Growth Works play colours
+
+
+def _twinkle(cv, x, y, s, c):
+    pth = skia.Path(); pth.moveTo(x, y - s * 2); pth.quadTo(x, y, x + s * 2, y); pth.quadTo(x, y, x, y + s * 2); pth.quadTo(x, y, x - s * 2, y); pth.quadTo(x, y, x, y - s * 2)
+    cv.drawPath(pth, fill(c))
+
+
+def _confetti(cv, W, top, bottom, seed=5, n=38, alpha=230):
+    rng = np.random.default_rng(seed); cs = list(FUN.values())
+    for i in range(n):
+        x, y = rng.uniform(30, W - 30), rng.uniform(top, bottom); c = col(cs[i % len(cs)], alpha); r = rng.uniform(7, 13)
+        kind = i % 3
+        if kind == 0:
+            oval(cv, x, y, r, r, fill(c))
+        elif kind == 1:
+            cv.save(); cv.translate(x, y); cv.rotate(rng.uniform(0, 180)); rrect(cv, -r * 1.3, -r * 0.45, r * 1.3, r * 0.45, 3, fill(c)); cv.restore()
+        else:
+            _twinkle(cv, x, y, r * 0.8, c)
+
+
 def bg_night_sky(cv, W, H, floor_y=1440, **k):
-    """Growth Works night: royal-blue sky, cream moon-swirl, stars, two small planets, soft hills."""
-    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#0E1A5C"), col("#2A3FB0")))
+    """Growth Works night: the logo's navy sky with a silver crescent, plus playful colour: yellow / mint /
+    coral stars, a coral planet with a yellow ring, a little mint planet, soft hills."""
+    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#00003F"), col("#0A0A8A")))
     cv.drawRect(skia.Rect.MakeWH(W, H), p)
-    rng = np.random.default_rng(21)
-    for _ in range(70):
-        r = rng.uniform(1.4, 3.6); oval(cv, rng.uniform(0, W), rng.uniform(120, floor_y - 200), r, r, fill(col("#FFF3DD", int(rng.uniform(90, 230)))))
-    for (x, y, s) in [(150, 330, 16), (930, 610, 12), (260, 1040, 10)]:   # 4-point twinkles
-        pth = skia.Path(); pth.moveTo(x, y - s * 2); pth.quadTo(x, y, x + s * 2, y); pth.quadTo(x, y, x, y + s * 2); pth.quadTo(x, y, x - s * 2, y); pth.quadTo(x, y, x, y - s * 2)
-        cv.drawPath(pth, fill(col("#FFF3DD")))
+    rng = np.random.default_rng(21); cs = ["#DDE2EA", "#DDE2EA", FUN["yellow"], FUN["mint"], FUN["sky"], FUN["coral"]]
+    for i in range(80):
+        r = rng.uniform(1.6, 4.2); oval(cv, rng.uniform(0, W), rng.uniform(120, floor_y - 200), r, r, fill(col(cs[i % len(cs)], int(rng.uniform(120, 240)))))
+    for (x, y, s, c) in [(150, 330, 16, FUN["yellow"]), (930, 610, 13, FUN["mint"]), (260, 1040, 11, FUN["coral"]), (860, 1180, 9, FUN["sky"])]:
+        _twinkle(cv, x, y, s, col(c))
     from .toon2d_props import moon_swirl
-    moon_swirl(cv, 200, 400, 74, col("#FFF3DD"), glow=col("#FFF3DD"))   # left: the lock badge sits top-right
-    oval(cv, 920, 760, 34, 34, fill(col("#D9622B"))); oval(cv, 920, 760, 58, 13, stroke(col("#F2A65A"), 5))   # rust ringed planet
-    oval(cv, 150, 1120, 18, 18, fill(col("#F2A65A")))
+    moon_swirl(cv, 200, 400, 74, col("#DDE2EA"), glow=col("#DDE2EA"), swirl=False)   # left: the lock badge sits top-right
+    oval(cv, 920, 780, 70, 70, fill(col(FUN["coral"], 60), blur=30))
+    oval(cv, 920, 780, 40, 40, fill(col(FUN["coral"]))); oval(cv, 908, 768, 12, 9, fill(col("#FFFFFF", 90)))
+    cv.save(); cv.translate(920, 780); cv.rotate(-14); oval(cv, 0, 0, 72, 15, stroke(col(FUN["yellow"]), 7)); cv.restore()
+    oval(cv, 140, 1130, 22, 22, fill(col(FUN["mint"]))); oval(cv, 133, 1123, 7, 5, fill(col("#FFFFFF", 110)))
     hp = skia.Path(); hp.moveTo(0, floor_y - 60); hp.quadTo(W * 0.35, floor_y - 190, W * 0.7, floor_y - 70)
     hp.quadTo(W * 0.9, floor_y - 20, W, floor_y - 120); hp.lineTo(W, H); hp.lineTo(0, H); hp.close()
-    cv.drawPath(hp, fill(col("#16246E")))
-    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#0F1A52")))
-    lin(cv, 0, floor_y, W, floor_y, stroke(col("#3448B8"), 3))
+    cv.drawPath(hp, fill(col("#000060")))
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#00003A")))
+    lin(cv, 0, floor_y, W, floor_y, stroke(col("#2A2AB0"), 3))
+
+
+def bg_navy_play(cv, W, H, floor_y=1440, **k):
+    """Growth Works explainer board: navy base with big soft colour glows (coral, mint, sky, yellow),
+    a faint dot grid and a few confetti bits, so the diagram scenes feel bright and friendly, not clinical."""
+    p = fill(col("#000000")); p.setShader(vgrad(0, H, col("#0A0F8F"), col("#00004F")))
+    cv.drawRect(skia.Rect.MakeWH(W, H), p)
+    for (x, y, r, c) in [(120, 700, 300, FUN["coral"]), (980, 980, 340, FUN["mint"]), (900, 380, 260, FUN["sky"]), (160, 1500, 300, FUN["yellow"])]:
+        oval(cv, x, y, r, r, fill(col(c, 60), blur=90))
+    for yy in range(640, floor_y + 200, 64):
+        for xx in range(32, W, 64):
+            oval(cv, xx, yy, 2.4, 2.4, fill(col("#FFFFFF", 34)))
+    _confetti(cv, W, 600, 1500, seed=9, n=18, alpha=170)
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y + 120, W, H), fill(col("#00003A", 120)))
+
+
+def bg_sky_play(cv, W, H, floor_y=1440, **k):
+    """Growth Works payoff: a bright sunny morning: sky blue, a big yellow sun, white clouds, mint and
+    green hills, confetti. Silver + navy stay in the logo strip, badge and pills on top."""
+    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#2E9BF0"), col("#BDE8FF")))
+    cv.drawRect(skia.Rect.MakeWH(W, H), p)
+    sx, sy = W / 2, floor_y - 60
+    oval(cv, sx, sy, 380, 380, fill(col("#FFE08A", 110), blur=70))
+    for i in range(12):
+        a = math.pi + (i + 0.5) * math.pi / 12
+        lin(cv, sx + 230 * math.cos(a), sy + 230 * math.sin(a), sx + 300 * math.cos(a), sy + 300 * math.sin(a), stroke(col(FUN["yellow"]), 14))
+    oval(cv, sx, sy, 190, 190, fill(col(FUN["yellow"]))); oval(cv, sx - 50, sy - 60, 60, 40, fill(col("#FFFFFF", 70)))
+    for (x, y, s) in [(190, 430, 1.0), (860, 560, 0.8), (300, 960, 0.7)]:   # puffy clouds
+        for dx, dy, r in [(-60, 10, 46), (0, -14, 62), (64, 8, 48), (0, 22, 50)]:
+            oval(cv, x + dx * s, y + dy * s, r * s, r * s, fill(col("#FFFFFF", 235)))
+    _confetti(cv, W, 330, 1250, seed=4, n=34)
+    hp = skia.Path(); hp.moveTo(0, floor_y - 40); hp.quadTo(W * 0.3, floor_y - 150, W * 0.6, floor_y - 50)
+    hp.quadTo(W * 0.85, floor_y + 10, W, floor_y - 100); hp.lineTo(W, H); hp.lineTo(0, H); hp.close()
+    cv.drawPath(hp, fill(col(FUN["mint"])))
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#27B97A")))
+    lin(cv, 0, floor_y, W, floor_y, stroke(col("#1E9C66"), 4))
 
 
 def bg_dawn(cv, W, H, floor_y=1440, **k):
-    """Growth Works payoff: warm cream-peach morning, rising sun, the moon fading out."""
-    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#FFE7C2"), col("#FFF6E6")))
+    """Growth Works payoff: the night lifts to a clear blue morning, a silver sun rising, silver hills."""
+    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#1C2DB8"), col("#7F95EC")))
     cv.drawRect(skia.Rect.MakeWH(W, H), p)
-    oval(cv, W / 2, floor_y - 40, 330, 330, fill(col("#F6A25B", 80), blur=60))
-    oval(cv, W / 2, floor_y - 40, 170, 170, fill(col("#F28A3C")))
+    oval(cv, W / 2, floor_y - 40, 330, 330, fill(col("#FFFFFF", 70), blur=60))
+    oval(cv, W / 2, floor_y - 40, 170, 170, fill(col("#E6E9EE")))
     for i in range(9):
         a = math.pi + i * math.pi / 8
-        lin(cv, W / 2 + 205 * math.cos(a), floor_y - 40 + 205 * math.sin(a), W / 2 + 250 * math.cos(a), floor_y - 40 + 250 * math.sin(a), stroke(col("#F28A3C"), 10))
+        lin(cv, W / 2 + 205 * math.cos(a), floor_y - 40 + 205 * math.sin(a), W / 2 + 250 * math.cos(a), floor_y - 40 + 250 * math.sin(a), stroke(col("#E6E9EE"), 10))
     from .toon2d_props import moon_swirl
-    moon_swirl(cv, 200, 400, 50, col("#2A3FB0", 70))
+    moon_swirl(cv, 200, 400, 50, col("#E6E9EE", 90), swirl=False)
     hp = skia.Path(); hp.moveTo(0, floor_y - 30); hp.quadTo(W * 0.3, floor_y - 120, W * 0.6, floor_y - 40)
     hp.quadTo(W * 0.85, floor_y + 10, W, floor_y - 80); hp.lineTo(W, H); hp.lineTo(0, H); hp.close()
-    cv.drawPath(hp, fill(col("#E9C79B")))
-    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#DDB485")))
-    lin(cv, 0, floor_y, W, floor_y, stroke(col("#C99A68"), 4))
+    cv.drawPath(hp, fill(col("#B9C0CC")))
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#9AA3B2")))
+    lin(cv, 0, floor_y, W, floor_y, stroke(col("#7F8899"), 4))
 
 
-DAY_BGS = ("sky_bright", "sky_dawn")
+DAY_BGS = ("sky_bright", "sky_play")   # light backgrounds: grey-plate captions, day rim light
 
 BACKGROUNDS = {
     "sky_bright": (bg_sky, None),
     "sky_night": (bg_night_sky, None),
     "sky_dawn": (bg_dawn, None),
+    "sky_play": (bg_sky_play, None),
+    "navy_play": (bg_navy_play, None),
     "stage_dark": (bg_stage, None),
     "stage_blue": (lambda cv, W, H: bg_stage(cv, W, H, tint="#1C2740"), None),
     "stage_plum": (lambda cv, W, H: bg_stage(cv, W, H, tint="#2C1F33"), None),
@@ -1024,9 +1115,9 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920),
     bg_pic = None if bg_img else record(draw_bg, W, H)
     fg_pic = record(draw_fg, W, H) if draw_fg else None
     floor = H * 0.8 + 140 if bgname not in ("balcony_night",) else 1600
-    flat = bgname.startswith("stage") or bgname.startswith("sky")   # explainer look: small flat characters
+    flat = bgname.startswith("stage") or bgname.startswith("sky") or bgname == "navy_play"   # explainer look: small flat characters
     day = bgname in DAY_BGS
-    rim = "day" if day else ("cool" if bgname in ("stage_blue", "sky_night") else "warm")
+    rim = "day" if day else ("cool" if bgname in ("stage_blue", "sky_night", "navy_play") else "warm")
     from . import toon2d_props as P
     P.set_theme(scene.get("theme"))   # per-page prop colours (niche visuals.scene_defaults.theme)
     minimal = scene.get("style") == "minimal" or flat

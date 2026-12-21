@@ -1,5 +1,5 @@
 {
- "id": "2026-12-22-haddi-lambi-kahan-se-hoti-hai",
+ "id": "2026-12-22-haddi-lambi-kaise-karein",
  "niche": "growth-works",
  "template": "story_2d",
  "status": "draft",
@@ -7,8 +7,8 @@
  "features": {
   "topic_cluster": "growth",
   "hook_style": "question",
-  "angle": "explainer",
-  "visual": "growth_bone_night"
+  "angle": "how_to",
+  "visual": "growth_bone_play"
  },
  "bottom_captions": false,
  "scenes": [
@@ -21,7 +21,7 @@
      "pose": "thinking",
      "pos": "center",
      "look": "camera",
-     "scale": 0.9
+     "scale": 0.78
     }
    ],
    "props": [
@@ -36,13 +36,13 @@
      "type": "question",
      "lines": [
       "HADDI LAMBI",
-      "KAHAN SE",
-      "HOTI HAI?"
+      "KAISE",
+      "KAREIN?"
      ],
      "hi": [
       "LAMBI"
      ],
-     "y": 600,
+     "y": 610,
      "t0": 0.05,
      "word_step": 0.1
     }
@@ -50,24 +50,32 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "हड्डी लंबी कहाँ से होती है?",
-     "caption": "Haddi lambi kahan se hoti hai?",
+     "text": "हड्डी लंबी कैसे करें?",
+     "caption": "Haddi lambi kaise karein?",
      "highlight": [],
      "no_caption": true
     },
     {
      "speaker": "narrator",
-     "text": "बीच से? नहीं।",
-     "caption": "Beech se? Nahi.",
+     "text": "पहले जानो, हड्डी बढ़ती कहाँ से है।",
+     "caption": "Pehle jaano, haddi badhti kahan se hai.",
      "highlight": [
-      "Nahi."
+      "kahan"
      ]
     }
    ]
   },
   {
    "camera": "static",
-   "characters": [],
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.56
+    }
+   ],
    "props": [
     {
      "type": "badge",
@@ -79,11 +87,11 @@
     {
      "type": "chapter",
      "n": 1,
-     "text": "GROWTH PLATE"
+     "text": "KONON PE BADHTI"
     },
     {
      "type": "growth_bone",
-     "x": 420,
+     "x": 520,
      "y": 1060,
      "l0": 620,
      "l1": 720,
@@ -92,7 +100,9 @@
       4.5
      ],
      "t0": 0.2,
-     "w": 150
+     "w": 150,
+     "label": "GROWTH ZONE",
+     "label_size": 30
     },
     {
      "type": "source",
@@ -103,20 +113,21 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "हड्डी के दोनों सिरों के पास होती है ग्रोथ प्लेट, कार्टिलेज की एक परत।",
-     "caption": "Haddi ke dono siron ke paas hoti hai growth plate, cartilage ki ek parat.",
+     "text": "हड्डी के दोनों कोनों पर एक नरम हिस्सा होता है, ग्रोथ ज़ोन।",
+     "caption": "Haddi ke dono konon par ek naram hissa hota hai: growth zone.",
      "highlight": [
       "growth",
-      "plate,"
+      "zone."
      ],
      "fact": "gp-cartilage"
     },
     {
      "speaker": "narrator",
-     "text": "हड्डी वहीं से, दोनों सिरों पर बढ़ती है।",
-     "caption": "Haddi wahin se, dono siron par badhti hai.",
+     "text": "हड्डी वहीं से लंबी होती है, दोनों तरफ़ से!",
+     "caption": "Haddi wahin se lambi hoti hai, dono taraf se!",
      "highlight": [
-      "siron"
+      "dono",
+      "taraf"
      ],
      "fact": "gp-ends"
     }
@@ -136,29 +147,30 @@
     {
      "type": "chapter",
      "n": 2,
-     "text": "BAND KAB?"
+     "text": "KAB TAK?"
     },
     {
      "type": "growth_bone",
-     "x": 420,
+     "x": 520,
      "y": 1060,
      "l0": 720,
      "l1": 720,
-     "close_at": 2.2,
+     "close_at": 2.4,
      "arrows": false,
-     "label": "GROWTH PLATE",
+     "label": "GROWTH ZONE",
+     "label_size": 30,
      "w": 150
     },
     {
      "type": "clock",
-     "x": 840,
-     "y": 820,
+     "x": 190,
+     "y": 860,
      "r": 120,
      "from": 20,
      "to": 23.5,
      "sweep": 2.5,
-     "label": "GROWTH DONE",
-     "label_size": 34,
+     "label": "BADE HO GAYE",
+     "label_size": 32,
      "t0": 0.3
     },
     {
@@ -170,26 +182,35 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "और जब बच्चे की ग्रोथ पूरी हो जाती है, ये प्लेटें सख़्त हड्डी बन जाती हैं।",
-     "caption": "Aur jab bachche ki growth poori ho jaati hai, ye platein sakht haddi ban jaati hain.",
+     "text": "बड़े होने पर ये ज़ोन, गीली मिट्टी की तरह, पक्की हड्डी बन जाते हैं। तो मौका अभी है।",
+     "caption": "Bade hone par ye zone, geeli mitti ki tarah, pakki haddi ban jaate hain. To mauka abhi hai.",
      "highlight": [
-      "sakht"
+      "pakki",
+      "abhi"
      ],
      "fact": "gp-harden"
     }
    ]
   },
   {
-   "bg": "sky_dawn",
+   "bg": "sky_play",
    "camera": "static",
    "characters": [
     {
      "who": "pari",
      "pose": "waving",
-     "pos": "center",
+     "pos": 420,
      "expr": "happy",
      "look": "camera",
-     "scale": 0.66
+     "scale": 0.62
+    },
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 680,
+     "expr": "happy",
+     "look": "camera",
+     "scale": 0.58
     }
    ],
    "props": [
@@ -203,48 +224,64 @@
     },
     {
      "type": "pill",
-     "text": "1  DOODH, DAHI, PANEER",
+     "text": "1  ACHHA KHANA: DOODH, DAHI",
      "y": 580,
-     "color": "#D9622B",
-     "t0": 0.8,
-     "fact": "niams-dairy"
+     "color": "#FF6B5B",
+     "t0": 2.6,
+     "fact": [
+      "medline-nourished",
+      "niams-dairy"
+     ]
     },
     {
      "type": "pill",
-     "text": "2  ROZ KOODNA-KHELNA",
+     "text": "2  ROZ KOODO, KHELO",
      "y": 665,
-     "color": "#2A3FB0",
-     "t0": 2.6,
-     "fact": "niams-active"
+     "color": "#00004F",
+     "t0": 4.8,
+     "fact": [
+      "medline-nourished",
+      "niams-active"
+     ]
     },
     {
      "type": "stamp",
      "lines": [
-      "HADDI BANANE KA",
-      "TIME = ABHI"
+      "ZONE KHULE HAIN,",
+      "MAUKA ABHI!"
      ],
-     "y": 800,
+     "y": 810,
      "angle": -6,
-     "t0": 4.6
+     "t0": 7.0
     },
     {
      "type": "cta",
      "text": "COMMENT KAREIN",
      "keyword": "GROWTH",
      "y": 1610,
-     "t0": 5.6
+     "t0": 8.4
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "तो प्लेटें खुली हैं, तब तक हड्डी बनाने के दो काम: दूध, दही, पनीर, और रोज़ कूदना-खेलना।",
-     "caption": "To platein khuli hain, tab tak haddi banane ke do kaam: doodh, dahi, paneer, aur roz koodna-khelna.",
+     "text": "कितनी लंबी, ये ज़्यादातर जीन्स तय करते हैं।",
+     "caption": "Kitni lambi, ye zyaadatar genes tay karte hain.",
      "highlight": [
-      "doodh,",
-      "koodna-khelna."
+      "genes"
+     ],
+     "fact": "medline-genes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "पर अपनी पूरी हाइट तक पहुँचने के लिए: अच्छा खाना, जैसे दूध, दही, पनीर, और रोज़ कूदो, खेलो!",
+     "caption": "Par apni poori height tak pahunchne ke liye: achha khana, jaise doodh, dahi, paneer, aur roz koodo, khelo!",
+     "highlight": [
+      "poori",
+      "koodo,"
      ],
      "fact": [
+      "medline-nourished",
       "niams-dairy",
       "niams-active"
      ]
@@ -295,10 +332,24 @@
    "source": "NIAMS (NIH), Kids and Their Bones",
    "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
    "quote": "Physically active children gain more bone mass than less active children, and their bone mass typically stays high when they become adults."
+  },
+  {
+   "id": "medline-genes",
+   "claim": "About 80 percent of height is determined by inherited DNA variations.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "Scientists estimate that about 80 percent of an individual’s height is determined by the DNA sequence variations they have inherited"
+  },
+  {
+   "id": "medline-nourished",
+   "claim": "A well-nourished, healthy, active child is likely to be taller as an adult than a child with a poor diet.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "A well-nourished, healthy, and active child is likely to be taller as an adult than will be a child with a poor diet, infectious diseases, or inadequate health care."
   }
  ],
  "caption": {
-  "text": "Haddi lambi kahan se hoti hai? 🦴🌙\n\nNot from the middle. Long bones grow at both ends, from a layer of cartilage called the growth plate. When a child is fully grown, these plates harden into solid bone (OrthoInfo, AAOS).\n\nSo while the plates are open, it is bone-building time:\n1. Doodh, dahi, paneer (calcium)\n2. Roz koodna-khelna (jumping, skipping, any play)\n\nHeight is mostly in the genes; food, play and sleep help a child reach their own potential. Worried about growth? Ask your paediatrician to plot it on a growth chart.\n\nComment GROWTH and we'll DM you the full growth + bone chart. 👇\n\nSources: OrthoInfo (AAOS), Growth Plate Fractures; NIAMS (NIH), Kids and Their Bones.\n\n[growth plates, how bones grow, kids growth, bone health for kids, height facts, calcium for kids]",
+  "text": "Haddi lambi kaise karein? 🦴✨\n\nFirst, where bones grow: at both ends, from a soft \"growth zone\" (doctors call it the growth plate). When a child is fully grown, these zones harden into solid bone, like wet clay drying hard. So the chance is now.\n\nHow tall? Mostly genes (about 80%). But a well-nourished, healthy, active child is more likely to reach their full height than a child with a poor diet. So while the zones are open:\n1. Achha khana: doodh, dahi, paneer\n2. Roz koodo, khelo (jumping, skipping, any play)\n\nNo food or exercise adds extra inches beyond the genes. Worried about growth? Ask your paediatrician to plot it on a growth chart.\n\nComment GROWTH and we'll DM you the full growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: OrthoInfo (AAOS), Growth Plate Fractures; MedlinePlus Genetics (NIH), Is height determined by genetics?; NIAMS (NIH), Kids and Their Bones.\n\n[haddi lambi kaise kare, height kaise badhti hai, growth plates, kids growth, bone health for kids, calcium for kids]",
   "hashtags": [
    "#growthworks",
    "#growthplates",

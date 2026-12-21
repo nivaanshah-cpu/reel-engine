@@ -37,7 +37,13 @@ def build(ep_path, workers=None, stills_only=False):
     work = BUILD / niche.slug / ep["id"]; work.mkdir(parents=True, exist_ok=True)
     out = ROOT / "output" / niche.slug / ep["id"]; out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    tl = voice.build(ep, niche, work); print(f"voice {tl['duration']:.1f}s ({time.time()-t0:.0f}s)")
+    import os, json as _json
+    if os.environ.get("REEL_REUSE_VOICE") and (work / "timeline.json").exists() and (work / "voice.wav").exists():
+        # visuals-only re-render (lines unchanged): skip the slow TTS and reuse the last voice track
+        tl = _json.load(open(work / "timeline.json", encoding="utf-8"))
+    else:
+        tl = voice.build(ep, niche, work)
+    print(f"voice {tl['duration']:.1f}s ({time.time()-t0:.0f}s)")
     if tl["duration"] >= HARD_MAX_S:   # hard rule for every page: stop before spending minutes on frames
         raise SystemExit(f"voice track is {tl['duration']:.1f}s; every reel must be under {HARD_MAX_S:.0f}s. "
                          "Cut lines or a scene and re-run (python -m engine check shows the length too).")
@@ -76,10 +82,11 @@ def package(ep, niche, tl, work, out):
     cap = ep["caption"]
     text = cap["text"].rstrip()
     vis = json.load(open(work / "visuals.json"))
-    if vis["credits"]:
-        text += "\n\n" + "\n".join(vis["credits"][:3])
+    credits = [c for c in vis["credits"] if not c.startswith("2D scenes:")]   # stock footage credits only, not our own renderer
+    if credits:
+        text += "\n\n" + "\n".join(credits[:3])
     srcs = [f"{f['source']}" for f in ep.get("facts", [])]
-    if srcs:
+    if srcs and "source" not in text.lower():   # the writer usually lists sources in the caption already
         text += "\n\nSource: " + "; ".join(dict.fromkeys(srcs))
     text += "\n\n" + " ".join(cap.get("hashtags", []))
     (out / "caption.txt").write_text(text, encoding="utf-8")

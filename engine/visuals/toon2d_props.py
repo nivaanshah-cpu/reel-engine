@@ -157,6 +157,7 @@ def _pill(cv, p, t, sc, W, H):
     f = font(p.get("size", 44)); txt = p["text"]; w = text_w(txt, f) + 56; h = p.get("size", 44) * 1.55
     x, y = p.get("x", W / 2), p.get("y", 520); c = col(p.get("color", "#2F6FEB"))
     def d():
+        rrect(cv, -w / 2 + 6, -h / 2 + 8, w / 2 + 6, h / 2 + 8, 14, fill(col("#000000", 60)))
         rrect(cv, -w / 2, -h / 2, w / 2, h / 2, 14, fill(c))
         draw_text(cv, txt, 0, h * 0.18 + 2, f, col(p.get("text_color", "#FFFFFF")))
     _with(cv, x, y, sc, d)
@@ -296,11 +297,18 @@ def _chapter(cv, p, t, sc, W, H):
     n = str(p.get("n", 1)); txt = p.get("text", ""); f = font(p.get("size", 40)); fn = font(p.get("size", 40), "Poppins-Black.ttf")
     h = p.get("size", 40) * 1.6; x, y = p.get("x", 70), p.get("y", 560)
     wn = h; wt = text_w(txt, f) + 44
+    # A page can give a list of pill colours (theme chapter_colors, with matching chapter_inks) so each
+    # chapter gets its own bright colour; otherwise every pill uses theme chapter / chapter_ink.
+    cols, inks = THEME.get("chapter_colors"), THEME.get("chapter_inks")
+    k = (int(n) - 1) if n.isdigit() else 0
+    pill = cols[k % len(cols)] if cols else THEME["chapter"]
+    ink = inks[k % len(inks)] if inks else THEME.get("chapter_ink", "#FFFFFF")
     def d():
-        rrect(cv, 0, -h / 2, wn + wt, h / 2, 14, fill(col(p.get("color", THEME["chapter"]))))
+        rrect(cv, 6, -h / 2 + 8, wn + wt + 6, h / 2 + 8, 14, fill(col("#000000", 70)))   # soft drop shadow
+        rrect(cv, 0, -h / 2, wn + wt, h / 2, 14, fill(col(p.get("color", pill))))
         rrect(cv, 0, -h / 2, wn, h / 2, 14, fill(col(p.get("num_color", THEME["accent"]))))
         draw_text(cv, n, wn / 2, h * 0.2 + 2, fn, col(THEME["accent_ink"]))
-        draw_text(cv, txt, wn + 22, h * 0.2 + 2, f, col("#FFFFFF"), anchor="l")
+        draw_text(cv, txt, wn + 22, h * 0.2 + 2, f, col(p.get("ink", ink)), anchor="l")
     _with(cv, x, y, sc, d)
 
 
@@ -321,10 +329,11 @@ def _stamp(cv, p, t, sc, W, H):
     x, y = p.get("x", W / 2), p.get("y", 760)
     cv.save(); cv.translate(x + shake, y); cv.rotate(p.get("angle", -6)); cv.scale(z, z)
     rrect(cv, -w / 2 + 8, -h / 2 + 10, w / 2 + 8, h / 2 + 10, 12, fill(col("#000000", 90)))
-    rrect(cv, -w / 2, -h / 2, w / 2, h / 2, 12, fill(col(p.get("color", THEME["accent"]))))
-    rrect(cv, -w / 2 + 10, -h / 2 + 10, w / 2 - 10, h / 2 - 10, 8, stroke(col(p.get("ink", THEME["accent_ink"]), 120), 3))
+    rrect(cv, -w / 2, -h / 2, w / 2, h / 2, 12, fill(col(p.get("color", THEME.get("stamp", THEME["accent"])))))
+    ink = p.get("ink", THEME.get("stamp_ink", THEME["accent_ink"]))
+    rrect(cv, -w / 2 + 10, -h / 2 + 10, w / 2 - 10, h / 2 - 10, 8, stroke(col(ink, 120), 3))
     for i, s in enumerate(lines):
-        draw_text(cv, s, 0, -h / 2 + 20 + lh * (i + 0.78), f, col(p.get("ink", THEME["accent_ink"])))
+        draw_text(cv, s, 0, -h / 2 + 20 + lh * (i + 0.78), f, col(ink))
     cv.restore()
 
 
@@ -432,13 +441,26 @@ def moon_swirl(cv, x, y, r, c, glow=None, swirl=True):
     cv.drawPath(sw, stroke(c, max(3, r * 0.13)))
 
 
+def arcs_emblem(cv, x, y, s, c):
+    """Growth Works arc mark: three nested 'C' arcs with straight tails to the right. s = outer height."""
+    r_out = s / 2; th = s * 0.11; gap = s * 0.045
+    for k in range(3):
+        r = r_out - th / 2 - k * (th + gap)
+        if r <= th / 2: break
+        tail = s * 0.24
+        pth = skia.Path(); pth.moveTo(x + tail, y - r); pth.lineTo(x, y - r)
+        pth.arcTo(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), 270, -180, False)
+        pth.lineTo(x + tail, y + r)
+        cv.drawPath(pth, stroke(c, th, skia.Paint.kButt_Cap))
+
+
 def _clock(cv, p, t, sc, W, H):
     """Night clock: cream face, moon-swirl at 12, hands sweep from "from" to "to" (hours, 24h ok),
     a time label under it. {"type": "clock", "from": 20.5, "to": 21, "label": "9:00 PM", "x": 540, "y": 900, "r": 200}"""
     x, y, r = p.get("x", W / 2), p.get("y", 900), p.get("r", 200)
     t0 = p.get("t0", 0); k = smooth(clamp((t - t0 - 0.2) / p.get("sweep", 1.2)))
     hrs = p.get("from", p.get("to", 21)) + (p.get("to", 21) - p.get("from", p.get("to", 21))) * k
-    face, ink, acc = col(p.get("face", "#FFF3DD")), col(p.get("ink", "#1D2E8C")), col(p.get("accent", "#D9622B"))
+    face, ink, acc = col(p.get("face", THEME.get("clock_face", "#FFF3DD"))), col(p.get("ink", "#1D2E8C")), col(p.get("accent", THEME.get("clock_accent", "#D9622B")))
     def d():
         oval(cv, 0, 0, r * 1.25, r * 1.25, fill(skia.ColorSetA(face, 45), blur=r * 0.35))
         oval(cv, 0, 10, r, r, fill(col("#000000", 70), blur=12))
@@ -458,16 +480,36 @@ def _clock(cv, p, t, sc, W, H):
     _with(cv, x, y, sc, d)
 
 
+@functools.lru_cache(None)
+def _logo(path):
+    return skia.Image.open(str(Path(__file__).resolve().parents[2] / path))
+
+
 def _brand_tag(cv, p, t, sc, W, H):
     """Small always-on page tag, top-left ("GROWTH WORKS"), with an optional brand line ("by"). A page that
     is labelled as a brand's (ASCI) sets "by" so the disclosure stays on screen for the whole reel."""
     name = p.get("name", ""); by = p.get("by") or ""
     f = font(p.get("size", 28), "Poppins-Black.ttf"); fb = font(p.get("size", 28) - 4, "Poppins-SemiBold.ttf")
     x, y = p.get("x", 60), p.get("y", 236); acc = col(p.get("accent", THEME["accent"]))
+    if p.get("image"):   # the page's own logo file (repo-relative path), drawn as is inside the pill
+        img = _logo(p["image"]); lh = p.get("logo_h", 46); lw = img.width() * lh / img.height(); h = lh + 22
+        if p.get("bg") == "silver":   # brushed-silver panel, like the logo strip on the pack
+            from .toon2d import vgrad
+            pt = fill(col("#000000")); pt.setShader(vgrad(y - h / 2, y + h / 2, col("#EEF0F3"), col("#AEB3BB")))
+            rrect(cv, x, y - h / 2, x + lw + 44, y + h / 2, h / 2, pt)
+            rrect(cv, x, y - h / 2, x + lw + 44, y + h / 2, h / 2, stroke(col("#FFFFFF", 140), 2))
+        else:
+            rrect(cv, x, y - h / 2, x + lw + 44, y + h / 2, h / 2, fill(col(p.get("bg", THEME["panel"]), 225)))
+        cv.drawImageRect(img, skia.Rect.MakeXYWH(x + 22, y - lh / 2, lw, lh), skia.SamplingOptions(skia.FilterMode.kLinear))
+        return
+    if p.get("font"): f = font(p.get("size", 28) + 6, p["font"])
     w = 64 + text_w(name, f) + (20 + text_w(by, fb) if by else 0) + 28; h = 56
     rrect(cv, x, y - h / 2, x + w, y + h / 2, h / 2, fill(col(p.get("bg", THEME["panel"]), 215)))
-    moon_swirl(cv, x + 32, y, 14, acc)
-    xx = x + 64; draw_text(cv, name, xx, y + 10, f, col(p.get("ink", "#FFF3DD")), anchor="l")
+    if p.get("emblem") == "arcs":
+        arcs_emblem(cv, x + 26, y, 34, col(p.get("emblem_color", p.get("ink", "#FFF3DD"))))
+    else:
+        moon_swirl(cv, x + 32, y, 14, acc)
+    xx = x + 64; draw_text(cv, name, xx, y + 11, f, col(p.get("ink", "#FFF3DD")), anchor="l")
     if by:
         xx += text_w(name, f) + 20; draw_text(cv, by, xx, y + 9, fb, acc, anchor="l")
 
@@ -480,8 +522,8 @@ def _growth_bone(cv, p, t, sc, W, H):
     r0, r1 = p.get("ramp", [p.get("t0", 0) + 0.5, p.get("t0", 0) + 2.5])
     L = p.get("l0", 560) + (p.get("l1", p.get("l0", 560)) - p.get("l0", 560)) * smooth(clamp((t - r0) / max(0.01, r1 - r0)))
     shut = clamp((t - p["close_at"]) / 0.6) if p.get("close_at") is not None else 0.0
-    bone, edge = col(p.get("color", "#FFF3DD")), col(p.get("edge", "#C9B48E"))
-    plate = col(p.get("plate", THEME["accent"]))
+    bone, edge = col(p.get("color", THEME.get("bone", "#FFF3DD"))), col(p.get("edge", THEME.get("bone_edge", "#C9B48E")))
+    plate = col(p.get("plate", THEME.get("plate", THEME["accent"])))
     def d():
         top, bot = -L / 2, L / 2
         oval(cv, 0, 0, w * 1.6, L * 0.62, fill(skia.ColorSetA(bone, 26), blur=40))
@@ -501,7 +543,19 @@ def _growth_bone(cv, p, t, sc, W, H):
             f = font(p.get("label_size", 34), "Poppins-Black.ttf"); txt = p.get("label", "GROWTH PLATE")
             for yy in (top + w * 0.95, bot - w * 0.95):
                 lin(cv, w * 0.6, yy, w * 1.1, yy, stroke(pl, 5))
-                draw_text(cv, txt, w * 1.2, yy + 12, f, pl, anchor="l")
+                if p.get("label_pill", THEME.get("label_pill", False)):   # friendlier: navy text on a plate-coloured pill
+                    lw = text_w(txt, f) + 36; lh = f.getSize() * 1.5
+                    rrect(cv, w * 1.1, yy - lh / 2, w * 1.1 + lw, yy + lh / 2, lh / 2, fill(pl))
+                    draw_text(cv, txt, w * 1.1 + 18, yy + f.getSize() * 0.36, f, skia.ColorSetA(col(THEME["accent_ink"]), int(255 * (1 - shut))), anchor="l")
+                else:
+                    draw_text(cv, txt, w * 1.2, yy + 12, f, pl, anchor="l")
+        if p.get("sparkles", THEME.get("sparkles", False)) and r0 < t < r1 + 0.8 and shut == 0:   # "growing here!" twinkles
+            for j, yy in enumerate((top + w * 0.95, bot - w * 0.95)):
+                for m in range(3):
+                    ph = (t * 1.6 + m / 3 + j * 0.5) % 1.0; s2 = 16 * math.sin(ph * math.pi)
+                    sx, sy = (-w * 0.9 + m * w * 0.25), yy + (m - 1) * 26 + (-1 if j == 0 else 1) * ph * 40
+                    q = skia.Path(); q.moveTo(sx, sy - s2); q.quadTo(sx, sy, sx + s2, sy); q.quadTo(sx, sy, sx, sy + s2)
+                    q.quadTo(sx, sy, sx - s2, sy); q.quadTo(sx, sy, sx, sy - s2); cv.drawPath(q, fill(plate))
         if p.get("arrows", True) and t < r1 + 0.3 and t > r0:
             for sgn in (-1, 1):
                 ay = (top - 40 if sgn < 0 else bot + 40)

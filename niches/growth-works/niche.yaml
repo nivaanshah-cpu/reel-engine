@@ -3,9 +3,13 @@
 # vitamin/nutrient explainers, in Hindi with Roman Hinglish captions. Honest only: what really drives
 # growth (genes first, then food, play and sleep), myth busting, and what parents can actually do.
 # Never a promise that anything makes a child taller.
-# Look (kept apart from Kids Body Club's dark stage + lime and The Parent Project's rooms): royal-blue
-# night sky with a cream moon-swirl, rust-orange accents, a night clock and an upright bone with glowing
-# growth plates; the answer lands on a warm cream dawn. Male narrator (KBC is female).
+# Look (kept apart from Kids Body Club's dark stage + lime and The Parent Project's rooms): like the
+# real pack, navy and silver (Nivaan 2026-12-21). The logo is the exact cut-out of the supplied file
+# (assets/logo-navy.png), navy on a brushed-silver strip, never redrawn. Navy night sky, silver chapter pills,
+# badge and number chips. On top of that base (Nivaan 2026-12-21: "add some more colours"), bright play colours:
+# yellow, coral, mint, sky, lilac (multicolour chapter pills, yellow growth zones and stamp, coral CTA,
+# colourful planets and confetti). Night hook -> navy_play explainer board -> sunny sky_play payoff.
+# Scripts are simple everyday Hindi with one comparison, not textbook science (see writing:). Male narrator.
 # Independent page (Nivaan, 2026-12-21): not labelled as Kazoom, Kazoom is never mentioned (rules.yaml).
 name: "Growth Works"
 handle: "@growthworks"             # no profile there on 2026-12-21; confirm in Instagram's sign-up box
@@ -27,7 +31,7 @@ publish: false     # flip to true once IG_USER_ID_GW + IG_TOKEN_GW secrets exist
 # Weekly mix (Nivaan 2026-12-21), per 7 reels (14 a week at 2/day: double it): ~4 height/growth, 2 bones, 1 nutrient.
 # Formats rotate by weekday; the second reel of the day takes a different cluster and format from the first.
 mix: {growth: 4, bones: 2, nutrients: 1}
-formats_by_day: {mon: myth_ya_fact, tue: two_things, wed: age_chart, thu: myth_ya_fact, fri: quiz, sat: two_things, sun: growth_week}
+formats_by_day: {mon: myth_ya_fact, tue: two_things, wed: age_chart, thu: myth_ya_fact, fri: quiz, sat: two_things, sun: two_things}
 arc:
   name: week-1
   start: "2026-12-22"
@@ -35,12 +39,24 @@ arc:
   # get their quote first (the planner puts these first until each has an episode).
   days: [[growth-plates, calcium-vs-vitd], [height-genes-80, jump-for-bones], [sleep-growth-hormone, body-borrows-calcium],
          [well-nourished-active-child, bone-bank-peak], [vitamin-d-sunshine, teens-skip-dairy], [mid-parental-height, iron-vitamin-c],
-         [growth-spurt-timeline, growth-week-recap]]
+         [growth-spurt-timeline, next-generation-taller]]   # Nivaan 2026-12-21: weekly recap dropped
+# How every Growth Works script is written (Nivaan 2026-12-21: "too scientific", make it simple).
+# The planner prints these in each day's brief; rules.yaml warns on jargon words.
+writing:
+  - "Hooks are 'kaise karein / kya karein' questions people actually search (haddi lambi kaise karein), not 'kya hai / kahan se' trivia (Nivaan 2026-12-21). Answer honestly: genes first, then what they can do."
+  - "Talk like a friendly big brother to a 12-year-old: short everyday Hindi, one idea per line, max ~12 words a line."
+  - "Use ONE everyday comparison per reel (soft clay drying hard, a phone charging, a piggy bank, a construction site), and keep it true."
+  - "At most one science word per reel, and say it in plain words right away (growth plate = 'growth zone', cartilage = 'naram hissa')."
+  - "No numbers or units unless the whole reel is about that number; never percentages, mg or IU on screen."
+  - "Chapter pills, stamp and pills in plain Hinglish (KONON PE BADHTI, KAB BAND?), never textbook terms."
+  - "Payoff = what to do today, spoken to the kid (khao, khelo, so jao) so moms and kids both get it."
+  - "Captions in the reel stay simple; the post caption can add the proper term and the source."
 voice:
   provider: veena
-  narrator: veena_male
+  narrator: veena_guy          # Nivaan 2026-12-21 "use the guy's voice": agastya pitched down so it clearly sounds like a man
   presets:
-    veena_male: {provider: veena, veena: {speaker: agastya, takes: 2}}          # deep, calm (default here)
+    veena_guy: {provider: veena, veena: {speaker: agastya, takes: 2}, pitch: 0.74}   # default: deeper male (~158 Hz)
+    veena_male: {provider: veena, veena: {speaker: agastya, takes: 2}}          # agastya as-is (~213 Hz, sounds light)
     veena_female_clear: {provider: veena, veena: {speaker: maitri, takes: 2}}
     eleven_male: {provider: elevenlabs, elevenlabs: {voice_id: zT03pEAEi0VHKciJODfn, label: raju}}   # paid
     male: {provider: kokoro, kokoro: {voice: hm_psi, speed: 1.06}}                 # fast preview voice
@@ -49,29 +65,35 @@ music: {bpm: 92, gain: 0.15, style: lofi}       # calmer night bed (KBC uses pla
 visuals:
   scene_renderer: engine.visuals.toon2d
   scene_defaults:
-    bg: sky_night
+    bg: navy_play            # explainer scenes: navy board with soft coral/mint/sky/yellow glows
     captions: top
     caption_y: 470
-    theme: {accent: "#F2A65A", accent_ink: "#1A1440", chapter: "#D9622B", badge: "#F2A65A", badge_bg: "#0E1A5C",
-            cta: "#D9622B", question_hi: "#F2A65A", caption_hl: "#D9622B", source_ink: "#E9DCC3", panel: "#0E1A5C"}
+    # Base = the pack: navy + silver (logo strip, badge, number chips). On top, bright play colours so it
+    # feels fun for kids 10-15: yellow #FFC93C, coral #FF6B5B, mint #3DDC97, sky #4FC3F7, lilac #B38CFF.
+    theme: {accent: "#D5DAE3", accent_ink: "#000078", chapter: "#FF6B5B", chapter_ink: "#00004F",
+            chapter_colors: ["#FF6B5B", "#3DDC97", "#4FC3F7", "#B38CFF"], chapter_inks: ["#FFFFFF", "#00004F", "#00004F", "#00004F"],
+            badge: "#D5DAE3", badge_bg: "#00004F", cta: "#FF6B5B", question_hi: "#FFC93C", caption_hl: "#FF6B5B",
+            source_ink: "#D5DAE3", panel: "#00004F", stamp: "#FFC93C", stamp_ink: "#00004F",
+            plate: "#FFC93C", label_pill: true, sparkles: true, clock_accent: "#FF6B5B", clock_face: "#E6E9EE",
+            bone: "#F2F4F8", bone_edge: "#AEB6C4"}
 captions: {style: top_words, max_chars: 18}
 format:
   length_s: [28, 38]
-  chapters: true             # rust chapter pills, 2-3 per episode
+  chapters: true             # chapter pills, each its own bright colour (coral, mint, sky, lilac), 2-3 per episode
   open_loop: ["SACH", "LAST MEIN"]   # lock badge until the answer
-  payoff_bg: sky_dawn        # night sky -> cream dawn when the answer lands
-  stamp: true                # tilted apricot stamp on the payoff
+  payoff_bg: sky_play        # navy night -> bright sunny morning (yellow sun, mint hills, confetti) when the answer lands
+  stamp: true                # tilted yellow stamp with navy text on the payoff
   source_tag: true           # every fact shows its source while it is spoken
-  page_tag: {name: "GROWTH WORKS", by: ""}   # small top-left page tag (no brand line: independent page)
+  page_tag: {image: niches/growth-works/assets/logo-navy.png, logo_h: 64, bg: silver}   # the official logo (cut from Nivaan's file), navy on a brushed-silver strip like the pack
 brand:
   palette:
-    accent: "#F2A65A"      # apricot: stamp, badge, chapter numbers
-    header: "#D9622B"      # rust: chapter pills, caption highlight, CTA
-    card: "#FFF3DD"        # cream
-    ink: "#1A1440"
-    muted: "#8A7A66"
-    highlight: "#F2A65A"
-    board: "#0E1A5C"       # royal-blue night
+    accent: "#D5DAE3"      # silver: chapter pills, badge, stamp, logo tag text
+    header: "#000078"      # logo navy
+    card: "#E6E9EE"        # light silver
+    ink: "#000078"
+    muted: "#8A93A3"
+    highlight: "#9FBCFF"   # icy blue: key words, growth plates
+    board: "#00004F"       # navy night
   fonts: {display: Poppins-Black.ttf, bold: Poppins-ExtraBold.ttf, body: Mukta-Bold.ttf}
 cta:
   keyword: "GROWTH"          # "Comment GROWTH" -> auto-DM the growth + bone chart (DM automation + PDF still to make)
