@@ -157,6 +157,7 @@ def _pill(cv, p, t, sc, W, H):
     f = font(p.get("size", 44)); txt = p["text"]; w = text_w(txt, f) + 56; h = p.get("size", 44) * 1.55
     x, y = p.get("x", W / 2), p.get("y", 520); c = col(p.get("color", "#2F6FEB"))
     def d():
+        rrect(cv, -w / 2 + 6, -h / 2 + 8, w / 2 + 6, h / 2 + 8, 14, fill(col("#000000", 60)))
         rrect(cv, -w / 2, -h / 2, w / 2, h / 2, 14, fill(c))
         draw_text(cv, txt, 0, h * 0.18 + 2, f, col(p.get("text_color", "#FFFFFF")))
     _with(cv, x, y, sc, d)
@@ -296,11 +297,18 @@ def _chapter(cv, p, t, sc, W, H):
     n = str(p.get("n", 1)); txt = p.get("text", ""); f = font(p.get("size", 40)); fn = font(p.get("size", 40), "Poppins-Black.ttf")
     h = p.get("size", 40) * 1.6; x, y = p.get("x", 70), p.get("y", 560)
     wn = h; wt = text_w(txt, f) + 44
+    # A page can give a list of pill colours (theme chapter_colors, with matching chapter_inks) so each
+    # chapter gets its own bright colour; otherwise every pill uses theme chapter / chapter_ink.
+    cols, inks = THEME.get("chapter_colors"), THEME.get("chapter_inks")
+    k = (int(n) - 1) if n.isdigit() else 0
+    pill = cols[k % len(cols)] if cols else THEME["chapter"]
+    ink = inks[k % len(inks)] if inks else THEME.get("chapter_ink", "#FFFFFF")
     def d():
-        rrect(cv, 0, -h / 2, wn + wt, h / 2, 14, fill(col(p.get("color", THEME["chapter"]))))
+        rrect(cv, 6, -h / 2 + 8, wn + wt + 6, h / 2 + 8, 14, fill(col("#000000", 70)))   # soft drop shadow
+        rrect(cv, 0, -h / 2, wn + wt, h / 2, 14, fill(col(p.get("color", pill))))
         rrect(cv, 0, -h / 2, wn, h / 2, 14, fill(col(p.get("num_color", THEME["accent"]))))
         draw_text(cv, n, wn / 2, h * 0.2 + 2, fn, col(THEME["accent_ink"]))
-        draw_text(cv, txt, wn + 22, h * 0.2 + 2, f, col(p.get("ink", THEME.get("chapter_ink", "#FFFFFF"))), anchor="l")
+        draw_text(cv, txt, wn + 22, h * 0.2 + 2, f, col(p.get("ink", ink)), anchor="l")
     _with(cv, x, y, sc, d)
 
 
@@ -321,10 +329,11 @@ def _stamp(cv, p, t, sc, W, H):
     x, y = p.get("x", W / 2), p.get("y", 760)
     cv.save(); cv.translate(x + shake, y); cv.rotate(p.get("angle", -6)); cv.scale(z, z)
     rrect(cv, -w / 2 + 8, -h / 2 + 10, w / 2 + 8, h / 2 + 10, 12, fill(col("#000000", 90)))
-    rrect(cv, -w / 2, -h / 2, w / 2, h / 2, 12, fill(col(p.get("color", THEME["accent"]))))
-    rrect(cv, -w / 2 + 10, -h / 2 + 10, w / 2 - 10, h / 2 - 10, 8, stroke(col(p.get("ink", THEME["accent_ink"]), 120), 3))
+    rrect(cv, -w / 2, -h / 2, w / 2, h / 2, 12, fill(col(p.get("color", THEME.get("stamp", THEME["accent"])))))
+    ink = p.get("ink", THEME.get("stamp_ink", THEME["accent_ink"]))
+    rrect(cv, -w / 2 + 10, -h / 2 + 10, w / 2 - 10, h / 2 - 10, 8, stroke(col(ink, 120), 3))
     for i, s in enumerate(lines):
-        draw_text(cv, s, 0, -h / 2 + 20 + lh * (i + 0.78), f, col(p.get("ink", THEME["accent_ink"])))
+        draw_text(cv, s, 0, -h / 2 + 20 + lh * (i + 0.78), f, col(ink))
     cv.restore()
 
 
@@ -534,7 +543,19 @@ def _growth_bone(cv, p, t, sc, W, H):
             f = font(p.get("label_size", 34), "Poppins-Black.ttf"); txt = p.get("label", "GROWTH PLATE")
             for yy in (top + w * 0.95, bot - w * 0.95):
                 lin(cv, w * 0.6, yy, w * 1.1, yy, stroke(pl, 5))
-                draw_text(cv, txt, w * 1.2, yy + 12, f, pl, anchor="l")
+                if p.get("label_pill", THEME.get("label_pill", False)):   # friendlier: navy text on a plate-coloured pill
+                    lw = text_w(txt, f) + 36; lh = f.getSize() * 1.5
+                    rrect(cv, w * 1.1, yy - lh / 2, w * 1.1 + lw, yy + lh / 2, lh / 2, fill(pl))
+                    draw_text(cv, txt, w * 1.1 + 18, yy + f.getSize() * 0.36, f, skia.ColorSetA(col(THEME["accent_ink"]), int(255 * (1 - shut))), anchor="l")
+                else:
+                    draw_text(cv, txt, w * 1.2, yy + 12, f, pl, anchor="l")
+        if p.get("sparkles", THEME.get("sparkles", False)) and r0 < t < r1 + 0.8 and shut == 0:   # "growing here!" twinkles
+            for j, yy in enumerate((top + w * 0.95, bot - w * 0.95)):
+                for m in range(3):
+                    ph = (t * 1.6 + m / 3 + j * 0.5) % 1.0; s2 = 16 * math.sin(ph * math.pi)
+                    sx, sy = (-w * 0.9 + m * w * 0.25), yy + (m - 1) * 26 + (-1 if j == 0 else 1) * ph * 40
+                    q = skia.Path(); q.moveTo(sx, sy - s2); q.quadTo(sx, sy, sx + s2, sy); q.quadTo(sx, sy, sx, sy + s2)
+                    q.quadTo(sx, sy, sx - s2, sy); q.quadTo(sx, sy, sx, sy - s2); cv.drawPath(q, fill(plate))
         if p.get("arrows", True) and t < r1 + 0.3 and t > r0:
             for sgn in (-1, 1):
                 ay = (top - 40 if sgn < 0 else bot + 40)

@@ -8,7 +8,7 @@
   "topic_cluster": "growth",
   "hook_style": "question",
   "angle": "explainer",
-  "visual": "growth_bone_night"
+  "visual": "growth_bone_play"
  },
  "bottom_captions": false,
  "scenes": [
@@ -57,17 +57,25 @@
     },
     {
      "speaker": "narrator",
-     "text": "बीच से? नहीं।",
-     "caption": "Beech se? Nahi.",
+     "text": "बीच से? नहीं!",
+     "caption": "Beech se? Nahi!",
      "highlight": [
-      "Nahi."
+      "Nahi!"
      ]
     }
    ]
   },
   {
    "camera": "static",
-   "characters": [],
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.56
+    }
+   ],
    "props": [
     {
      "type": "badge",
@@ -79,11 +87,11 @@
     {
      "type": "chapter",
      "n": 1,
-     "text": "GROWTH PLATE"
+     "text": "KONON PE BADHTI"
     },
     {
      "type": "growth_bone",
-     "x": 420,
+     "x": 520,
      "y": 1060,
      "l0": 620,
      "l1": 720,
@@ -92,7 +100,9 @@
       4.5
      ],
      "t0": 0.2,
-     "w": 150
+     "w": 150,
+     "label": "GROWTH ZONE",
+     "label_size": 30
     },
     {
      "type": "source",
@@ -103,20 +113,21 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "हड्डी के दोनों सिरों के पास होती है ग्रोथ प्लेट, कार्टिलेज की एक परत।",
-     "caption": "Haddi ke dono siron ke paas hoti hai growth plate, cartilage ki ek parat.",
+     "text": "हड्डी के दोनों कोनों पर एक नरम हिस्सा होता है, ग्रोथ ज़ोन।",
+     "caption": "Haddi ke dono konon par ek naram hissa hota hai: growth zone.",
      "highlight": [
       "growth",
-      "plate,"
+      "zone."
      ],
      "fact": "gp-cartilage"
     },
     {
      "speaker": "narrator",
-     "text": "हड्डी वहीं से, दोनों सिरों पर बढ़ती है।",
-     "caption": "Haddi wahin se, dono siron par badhti hai.",
+     "text": "हड्डी वहीं से लंबी होती है, दोनों तरफ़ से!",
+     "caption": "Haddi wahin se lambi hoti hai, dono taraf se!",
      "highlight": [
-      "siron"
+      "dono",
+      "taraf"
      ],
      "fact": "gp-ends"
     }
@@ -136,29 +147,30 @@
     {
      "type": "chapter",
      "n": 2,
-     "text": "BAND KAB?"
+     "text": "KAB BAND?"
     },
     {
      "type": "growth_bone",
-     "x": 420,
+     "x": 520,
      "y": 1060,
      "l0": 720,
      "l1": 720,
-     "close_at": 2.2,
+     "close_at": 2.4,
      "arrows": false,
-     "label": "GROWTH PLATE",
+     "label": "GROWTH ZONE",
+     "label_size": 30,
      "w": 150
     },
     {
      "type": "clock",
-     "x": 840,
-     "y": 820,
+     "x": 190,
+     "y": 860,
      "r": 120,
      "from": 20,
      "to": 23.5,
      "sweep": 2.5,
-     "label": "GROWTH DONE",
-     "label_size": 34,
+     "label": "BADE HO GAYE",
+     "label_size": 32,
      "t0": 0.3
     },
     {
@@ -170,26 +182,34 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "और जब बच्चे की ग्रोथ पूरी हो जाती है, ये प्लेटें सख़्त हड्डी बन जाती हैं।",
-     "caption": "Aur jab bachche ki growth poori ho jaati hai, ye platein sakht haddi ban jaati hain.",
+     "text": "बड़े होने पर ये नरम ज़ोन पक्की हड्डी बन जाते हैं, जैसे गीली मिट्टी सूखकर पक्की हो जाती है।",
+     "caption": "Bade hone par ye naram zone pakki haddi ban jaate hain, jaise geeli mitti sookhkar pakki ho jaati hai.",
      "highlight": [
-      "sakht"
+      "pakki"
      ],
      "fact": "gp-harden"
     }
    ]
   },
   {
-   "bg": "sky_dawn",
+   "bg": "sky_play",
    "camera": "static",
    "characters": [
     {
      "who": "pari",
      "pose": "waving",
-     "pos": "center",
+     "pos": 420,
      "expr": "happy",
      "look": "camera",
-     "scale": 0.66
+     "scale": 0.62
+    },
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 680,
+     "expr": "happy",
+     "look": "camera",
+     "scale": 0.58
     }
    ],
    "props": [
@@ -205,44 +225,44 @@
      "type": "pill",
      "text": "1  DOODH, DAHI, PANEER",
      "y": 580,
-     "color": "#00004F",
+     "color": "#FF6B5B",
      "t0": 0.8,
      "fact": "niams-dairy"
     },
     {
      "type": "pill",
-     "text": "2  ROZ KOODNA-KHELNA",
+     "text": "2  ROZ KOODO, KHELO",
      "y": 665,
-     "color": "#000078",
-     "t0": 2.6,
+     "color": "#00004F",
+     "t0": 2.8,
      "fact": "niams-active"
     },
     {
      "type": "stamp",
      "lines": [
-      "HADDI BANANE KA",
+      "STRONG HADDI KA",
       "TIME = ABHI"
      ],
-     "y": 800,
+     "y": 810,
      "angle": -6,
-     "t0": 4.6
+     "t0": 4.8
     },
     {
      "type": "cta",
      "text": "COMMENT KAREIN",
      "keyword": "GROWTH",
      "y": 1610,
-     "t0": 5.6
+     "t0": 5.8
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "तो प्लेटें खुली हैं, तब तक हड्डी बनाने के दो काम: दूध, दही, पनीर, और रोज़ कूदना-खेलना।",
-     "caption": "To platein khuli hain, tab tak haddi banane ke do kaam: doodh, dahi, paneer, aur roz koodna-khelna.",
+     "text": "तो अभी, मज़बूत हड्डियों के लिए: दूध, दही, पनीर खाओ, और रोज़ कूदो, खेलो!",
+     "caption": "To abhi, mazboot haddiyon ke liye: doodh, dahi, paneer khao, aur roz koodo, khelo!",
      "highlight": [
       "doodh,",
-      "koodna-khelna."
+      "koodo,"
      ],
      "fact": [
       "niams-dairy",
@@ -298,7 +318,7 @@
   }
  ],
  "caption": {
-  "text": "Haddi lambi kahan se hoti hai? 🦴🌙\n\nNot from the middle! Long bones grow at both ends, from a layer of cartilage called the growth plate. When a child is fully grown, these plates harden into solid bone.\n\nSo while the plates are open, it's bone-building time:\n1. Doodh, dahi, paneer (calcium)\n2. Roz koodna-khelna (jumping, skipping, any play)\n\nHeight is mostly in the genes. Food, play and sleep help a child reach their own potential. Worried about growth? Ask your paediatrician to plot it on a growth chart.\n\nComment GROWTH and we'll DM you the full growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth science.\n\nSources: OrthoInfo (AAOS), Growth Plate Fractures; NIAMS (NIH), Kids and Their Bones.\n\n[growth plates, how bones grow, kids growth, bone health for kids, height facts, calcium for kids]",
+  "text": "Haddi lambi kahan se hoti hai? 🦴✨\n\nBeech se nahi! Bones grow longer at both ends, from a soft \"growth zone\" (doctors call it the growth plate, a layer of cartilage). When a child is fully grown, these zones harden into solid bone, like wet clay drying hard.\n\nSo right now, for strong bones:\n1. Doodh, dahi, paneer (calcium)\n2. Roz koodo, khelo (jumping, skipping, any play)\n\nHeight is mostly in the genes. Food, play and sleep help a child reach their own potential. Worried about growth? Ask your paediatrician to plot it on a growth chart.\n\nComment GROWTH and we'll DM you the full growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: OrthoInfo (AAOS), Growth Plate Fractures; NIAMS (NIH), Kids and Their Bones.\n\n[how bones grow, growth plates, kids growth, bone health for kids, height facts, calcium for kids]",
   "hashtags": [
    "#growthworks",
    "#growthplates",

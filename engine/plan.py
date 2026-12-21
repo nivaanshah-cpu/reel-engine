@@ -83,6 +83,8 @@ def brief(niche, today=None):
     for t in arc_picks:
         lines.append(f"- ARC ({niche['arc']['name']}): write {t['id']} for {b['next_episode_id'][:10]} unless a scout outlier is clearly better")
     for t in cands: lines.append(f"- {t['id']} [{t['cluster']}]: {t['idea']}")
+    if niche.get("writing"):   # page-specific writing rules (e.g. Growth Works: simple words, one everyday comparison)
+        lines += ["", "## How this page writes (follow every rule)"] + [f"- {r}" for r in niche["writing"]]
     lines += ["", f"## Template today: {tpl_pick} (page formats: {', '.join(tpls)}). Copy the newest episode of that template as the shape.",
               "", f"## Hook style today: {hook_pick} — {b['hook_style']['why']}",
               "", f"Hook library: {hooks_md.relative_to(niche.data.parent.parent) if hooks_md.exists() else 'none yet (python -m engine hooks)'}",

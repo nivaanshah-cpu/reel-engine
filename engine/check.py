@@ -72,6 +72,8 @@ def check(ep, niche, online=False):
             if re.search(r["pattern"], t, re.I):
                 errors.append(f"banned ({r['why']}): {where}: {t[:80]!r}")
         for r in rules.get("warn", []):
+            if r.get("scope") == "reel" and (where.startswith(("caption", "facts")) or re.search(r"\.fact(\[|$)", where)):   # on-screen + voice only
+                continue
             if re.search(r["pattern"], t, re.I) and not r["why"].startswith("number") :
                 warns.append(f"{r['why']}: {where}: {t[:60]!r}")
     emoji = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")

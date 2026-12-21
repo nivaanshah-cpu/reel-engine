@@ -11,3 +11,6 @@ warn:
   - {pattern: 'supplement|tablet|goli|गोली|सप्लीमेंट|injection|इंजेक्शन', why: "no supplements or hormone advice; food + play + sleep only, doctor for anything else"}
   - {pattern: 'short|chhota|छोटा|naata|नाटा', why: "never shame a child's height"}
   - {pattern: 'gym|जिम|body ?build|weight', why: "keep it about growing bodies, not gym/weight"}
+  # Keep it simple (Nivaan 2026-12-21: "too scientific"). Only checks what is spoken or on screen; the post
+  # caption may use the proper term. One science word per reel is fine if it is explained in plain words.
+  - {scope: reel, pattern: 'cartilage|कार्टिलेज|hormone|हार्मोन|bone mass|bone density|absorption|absorb|अवशोषण|mineral|मिनरल|osteo|epiphys|collagen|कोलेजन|metabolism|density|डेंसिटी|\bplate\b|प्लेट', why: "too scientific: say it in everyday words (growth zone, naram hissa, haddi ki taakat)"}

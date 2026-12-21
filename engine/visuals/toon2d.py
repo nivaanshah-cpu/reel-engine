@@ -858,25 +858,84 @@ def bg_sky(cv, W, H, floor_y=1440, **k):
         oval(cv, x, y, 6, 6, fill(col("#F59E0B")))
 
 
+FUN = {"yellow": "#FFC93C", "coral": "#FF6B5B", "mint": "#3DDC97", "sky": "#4FC3F7", "lilac": "#B38CFF"}   # Growth Works play colours
+
+
+def _twinkle(cv, x, y, s, c):
+    pth = skia.Path(); pth.moveTo(x, y - s * 2); pth.quadTo(x, y, x + s * 2, y); pth.quadTo(x, y, x, y + s * 2); pth.quadTo(x, y, x - s * 2, y); pth.quadTo(x, y, x, y - s * 2)
+    cv.drawPath(pth, fill(c))
+
+
+def _confetti(cv, W, top, bottom, seed=5, n=38, alpha=230):
+    rng = np.random.default_rng(seed); cs = list(FUN.values())
+    for i in range(n):
+        x, y = rng.uniform(30, W - 30), rng.uniform(top, bottom); c = col(cs[i % len(cs)], alpha); r = rng.uniform(7, 13)
+        kind = i % 3
+        if kind == 0:
+            oval(cv, x, y, r, r, fill(c))
+        elif kind == 1:
+            cv.save(); cv.translate(x, y); cv.rotate(rng.uniform(0, 180)); rrect(cv, -r * 1.3, -r * 0.45, r * 1.3, r * 0.45, 3, fill(c)); cv.restore()
+        else:
+            _twinkle(cv, x, y, r * 0.8, c)
+
+
 def bg_night_sky(cv, W, H, floor_y=1440, **k):
-    """Growth Works night: deep navy sky (the logo's navy), silver crescent, stars, soft hills."""
+    """Growth Works night: the logo's navy sky with a silver crescent, plus playful colour: yellow / mint /
+    coral stars, a coral planet with a yellow ring, a little mint planet, soft hills."""
     p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#00003F"), col("#0A0A8A")))
     cv.drawRect(skia.Rect.MakeWH(W, H), p)
-    rng = np.random.default_rng(21)
-    for _ in range(70):
-        r = rng.uniform(1.4, 3.6); oval(cv, rng.uniform(0, W), rng.uniform(120, floor_y - 200), r, r, fill(col("#DDE2EA", int(rng.uniform(90, 230)))))
-    for (x, y, s) in [(150, 330, 16), (930, 610, 12), (260, 1040, 10)]:   # 4-point twinkles
-        pth = skia.Path(); pth.moveTo(x, y - s * 2); pth.quadTo(x, y, x + s * 2, y); pth.quadTo(x, y, x, y + s * 2); pth.quadTo(x, y, x - s * 2, y); pth.quadTo(x, y, x, y - s * 2)
-        cv.drawPath(pth, fill(col("#DDE2EA")))
+    rng = np.random.default_rng(21); cs = ["#DDE2EA", "#DDE2EA", FUN["yellow"], FUN["mint"], FUN["sky"], FUN["coral"]]
+    for i in range(80):
+        r = rng.uniform(1.6, 4.2); oval(cv, rng.uniform(0, W), rng.uniform(120, floor_y - 200), r, r, fill(col(cs[i % len(cs)], int(rng.uniform(120, 240)))))
+    for (x, y, s, c) in [(150, 330, 16, FUN["yellow"]), (930, 610, 13, FUN["mint"]), (260, 1040, 11, FUN["coral"]), (860, 1180, 9, FUN["sky"])]:
+        _twinkle(cv, x, y, s, col(c))
     from .toon2d_props import moon_swirl
     moon_swirl(cv, 200, 400, 74, col("#DDE2EA"), glow=col("#DDE2EA"), swirl=False)   # left: the lock badge sits top-right
-    oval(cv, 920, 760, 30, 30, fill(col("#AEB6C4"))); oval(cv, 920, 760, 54, 12, stroke(col("#DDE2EA", 180), 5))   # silver ringed planet
-    oval(cv, 150, 1120, 16, 16, fill(col("#DDE2EA", 200)))
+    oval(cv, 920, 780, 70, 70, fill(col(FUN["coral"], 60), blur=30))
+    oval(cv, 920, 780, 40, 40, fill(col(FUN["coral"]))); oval(cv, 908, 768, 12, 9, fill(col("#FFFFFF", 90)))
+    cv.save(); cv.translate(920, 780); cv.rotate(-14); oval(cv, 0, 0, 72, 15, stroke(col(FUN["yellow"]), 7)); cv.restore()
+    oval(cv, 140, 1130, 22, 22, fill(col(FUN["mint"]))); oval(cv, 133, 1123, 7, 5, fill(col("#FFFFFF", 110)))
     hp = skia.Path(); hp.moveTo(0, floor_y - 60); hp.quadTo(W * 0.35, floor_y - 190, W * 0.7, floor_y - 70)
     hp.quadTo(W * 0.9, floor_y - 20, W, floor_y - 120); hp.lineTo(W, H); hp.lineTo(0, H); hp.close()
     cv.drawPath(hp, fill(col("#000060")))
     cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#00003A")))
     lin(cv, 0, floor_y, W, floor_y, stroke(col("#2A2AB0"), 3))
+
+
+def bg_navy_play(cv, W, H, floor_y=1440, **k):
+    """Growth Works explainer board: navy base with big soft colour glows (coral, mint, sky, yellow),
+    a faint dot grid and a few confetti bits, so the diagram scenes feel bright and friendly, not clinical."""
+    p = fill(col("#000000")); p.setShader(vgrad(0, H, col("#0A0F8F"), col("#00004F")))
+    cv.drawRect(skia.Rect.MakeWH(W, H), p)
+    for (x, y, r, c) in [(120, 700, 300, FUN["coral"]), (980, 980, 340, FUN["mint"]), (900, 380, 260, FUN["sky"]), (160, 1500, 300, FUN["yellow"])]:
+        oval(cv, x, y, r, r, fill(col(c, 60), blur=90))
+    for yy in range(640, floor_y + 200, 64):
+        for xx in range(32, W, 64):
+            oval(cv, xx, yy, 2.4, 2.4, fill(col("#FFFFFF", 34)))
+    _confetti(cv, W, 600, 1500, seed=9, n=18, alpha=170)
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y + 120, W, H), fill(col("#00003A", 120)))
+
+
+def bg_sky_play(cv, W, H, floor_y=1440, **k):
+    """Growth Works payoff: a bright sunny morning: sky blue, a big yellow sun, white clouds, mint and
+    green hills, confetti. Silver + navy stay in the logo strip, badge and pills on top."""
+    p = fill(col("#000000")); p.setShader(vgrad(0, floor_y, col("#2E9BF0"), col("#BDE8FF")))
+    cv.drawRect(skia.Rect.MakeWH(W, H), p)
+    sx, sy = W / 2, floor_y - 60
+    oval(cv, sx, sy, 380, 380, fill(col("#FFE08A", 110), blur=70))
+    for i in range(12):
+        a = math.pi + (i + 0.5) * math.pi / 12
+        lin(cv, sx + 230 * math.cos(a), sy + 230 * math.sin(a), sx + 300 * math.cos(a), sy + 300 * math.sin(a), stroke(col(FUN["yellow"]), 14))
+    oval(cv, sx, sy, 190, 190, fill(col(FUN["yellow"]))); oval(cv, sx - 50, sy - 60, 60, 40, fill(col("#FFFFFF", 70)))
+    for (x, y, s) in [(190, 430, 1.0), (860, 560, 0.8), (300, 960, 0.7)]:   # puffy clouds
+        for dx, dy, r in [(-60, 10, 46), (0, -14, 62), (64, 8, 48), (0, 22, 50)]:
+            oval(cv, x + dx * s, y + dy * s, r * s, r * s, fill(col("#FFFFFF", 235)))
+    _confetti(cv, W, 330, 1250, seed=4, n=34)
+    hp = skia.Path(); hp.moveTo(0, floor_y - 40); hp.quadTo(W * 0.3, floor_y - 150, W * 0.6, floor_y - 50)
+    hp.quadTo(W * 0.85, floor_y + 10, W, floor_y - 100); hp.lineTo(W, H); hp.lineTo(0, H); hp.close()
+    cv.drawPath(hp, fill(col(FUN["mint"])))
+    cv.drawRect(skia.Rect.MakeLTRB(0, floor_y, W, H), fill(col("#27B97A")))
+    lin(cv, 0, floor_y, W, floor_y, stroke(col("#1E9C66"), 4))
 
 
 def bg_dawn(cv, W, H, floor_y=1440, **k):
@@ -897,12 +956,14 @@ def bg_dawn(cv, W, H, floor_y=1440, **k):
     lin(cv, 0, floor_y, W, floor_y, stroke(col("#7F8899"), 4))
 
 
-DAY_BGS = ("sky_bright",)   # light backgrounds: grey-plate captions, day rim light
+DAY_BGS = ("sky_bright", "sky_play")   # light backgrounds: grey-plate captions, day rim light
 
 BACKGROUNDS = {
     "sky_bright": (bg_sky, None),
     "sky_night": (bg_night_sky, None),
     "sky_dawn": (bg_dawn, None),
+    "sky_play": (bg_sky_play, None),
+    "navy_play": (bg_navy_play, None),
     "stage_dark": (bg_stage, None),
     "stage_blue": (lambda cv, W, H: bg_stage(cv, W, H, tint="#1C2740"), None),
     "stage_plum": (lambda cv, W, H: bg_stage(cv, W, H, tint="#2C1F33"), None),
@@ -1024,9 +1085,9 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920),
     bg_pic = None if bg_img else record(draw_bg, W, H)
     fg_pic = record(draw_fg, W, H) if draw_fg else None
     floor = H * 0.8 + 140 if bgname not in ("balcony_night",) else 1600
-    flat = bgname.startswith("stage") or bgname.startswith("sky")   # explainer look: small flat characters
+    flat = bgname.startswith("stage") or bgname.startswith("sky") or bgname == "navy_play"   # explainer look: small flat characters
     day = bgname in DAY_BGS
-    rim = "day" if day else ("cool" if bgname in ("stage_blue", "sky_night") else "warm")
+    rim = "day" if day else ("cool" if bgname in ("stage_blue", "sky_night", "navy_play") else "warm")
     from . import toon2d_props as P
     P.set_theme(scene.get("theme"))   # per-page prop colours (niche visuals.scene_defaults.theme)
     minimal = scene.get("style") == "minimal" or flat
