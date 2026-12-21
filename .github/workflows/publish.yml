@@ -1,9 +1,9 @@
 name: publish approved reels
-# Runs every 30 min in the evening (IST). Each page posts its oldest merged "ready" reel once its
-# post_time_ist has passed, at most once a day. Manual run: Actions -> publish -> Run workflow.
+# Runs every 30 min from late afternoon to night (IST). Each page posts its oldest merged "ready" reel
+# once a slot has passed: one post per slot (post_times_ist list, or the single post_time_ist). Manual run: Actions -> publish -> Run workflow.
 on:
   schedule:
-    - cron: "5,35 12-16 * * *"   # 17:35-22:05 IST
+    - cron: "5,35 11-16 * * *"   # 16:35-22:05 IST
   workflow_dispatch:
     inputs:
       niche: {description: "page slug (blank = all)", required: false}

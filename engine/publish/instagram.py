@@ -59,6 +59,11 @@ def publish_episode(niche, ep, dry=False):
     return rec
 
 
+def post_slots(niche):
+    """Posting times (IST, "HH:MM"), earliest first: niche post_times_ist list, else the single post_time_ist."""
+    return sorted(niche.get("post_times_ist") or [niche["post_time_ist"]])
+
+
 def publish_due(niche, episode_id=None, dry=False, only_due=True):
     if not niche.get("publish", True) and not dry:   # page-level switch (niche.yaml publish: false)
         print(f"{niche.slug}: publishing is off (niche.yaml publish: false); not posting"); return
@@ -69,10 +74,12 @@ def publish_due(niche, episode_id=None, dry=False, only_due=True):
     posts = read_jsonl(niche.data / "posts.jsonl")
     today = dt.datetime.now(IST).date().isoformat()
     if only_due and not episode_id:
-        hh, mm = map(int, niche["post_time_ist"].split(":"))
+        slots = post_slots(niche)
         now = dt.datetime.now(IST)
-        if (now.hour, now.minute) < (hh, mm):
-            print(f"{niche.slug}: before slot {niche['post_time_ist']} IST"); return
-        if any(p["posted_at"][:10] == today for p in posts):
-            print(f"{niche.slug}: already posted today"); return
+        passed = sum((now.hour, now.minute) >= tuple(map(int, s.split(":"))) for s in slots)
+        if not passed:
+            print(f"{niche.slug}: before first slot {slots[0]} IST"); return
+        done = sum(p["posted_at"][:10] == today for p in posts)
+        if done >= passed:   # one post per slot that has passed (2 slots = up to 2 reels a day)
+            print(f"{niche.slug}: already posted {done} today (slots passed: {passed} of {len(slots)})"); return
     publish_episode(niche, eps[0], dry=dry)

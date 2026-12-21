@@ -1,0 +1,181 @@
+# Topic bank for "Growth Works" (height, growth and bones for kids ~10-15 + their moms; nutrients too).
+# Weekly mix (Nivaan 2026-12-21): ~4 growth/height, 2 bones, 1 nutrient. Formats rotate (niche.yaml formats_by_day):
+#   myth_ya_fact | two_things ("2 cheezein, last mein") | age_chart | quiz | growth_week (Sunday series recap)
+# status: ready         = claim + verbatim quote checked on the source page 2026-12-19/21
+#         source_needed = good topic; open a primary source and paste a verbatim quote before writing
+# Honesty rules: genes decide most of adult height (MedlinePlus: about 80 percent); food, play and sleep
+# help a child reach their own potential. Never promise cm/inches, never "makes you taller", never
+# shame a child's height, no supplements/injections (doctor for any worry).
+# Hooks: a big Hindi question or "Myth ya Fact?" on the night sky, the clock or the growth bone in frame.
+topics:
+  # ---------------------------------------------------------------- growth / height (about 4 a week)
+  - id: growth-plates
+    cluster: growth
+    status: ready
+    format: two_things
+    idea: "Haddi lambi kahan se hoti hai? Beech se nahi: dono siron ke paas 'growth plate' se. Growth poori hone par plate band ho kar haddi ban jaati hai. Payoff: plates khuli hain tab tak khana + khel + neend."
+    sources:
+      - {source: "OrthoInfo (AAOS), Growth Plate Fractures", url: "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/", quote: "Growth plates are areas of cartilage located near the ends of bones."}
+      - {source: "OrthoInfo (AAOS), Growth Plate Fractures", url: "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/", quote: "Instead, growth occurs at each end of the bone around the growth plate."}
+      - {source: "OrthoInfo (AAOS), Growth Plate Fractures", url: "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/", quote: "When a child is fully grown, the growth plates harden into solid bone."}
+    sample: niches/growth-works/episodes/2026-12-22-haddi-lambi-kahan-se-hoti-hai.json
+
+  - id: height-genes-80
+    cluster: growth
+    status: ready
+    format: myth_ya_fact
+    idea: "Myth ya Fact: 'height sirf khane se banti hai'? Lagbhag 80% genes, baaki mein nutrition jaise factors. Payoff: genes badal nahi sakte, par apni poori potential tak pahunchne mein khana-khel-neend madad karte hain."
+    sources:
+      - {source: "MedlinePlus Genetics (NIH), Is height determined by genetics?", url: "https://medlineplus.gov/genetics/understanding/traits/height/", quote: "Scientists estimate that about 80 percent of an individual’s height is determined by the DNA sequence variations they have inherited"}
+      - {source: "MedlinePlus Genetics (NIH), Is height determined by genetics?", url: "https://medlineplus.gov/genetics/understanding/traits/height/", quote: "A well-nourished, healthy, and active child is likely to be taller as an adult than will be a child with a poor diet, infectious diseases, or inadequate health care."}
+    note: "Frame the second quote as reaching the child's own potential, never as 'food makes you taller'."
+
+  - id: well-nourished-active-child
+    cluster: growth
+    status: ready
+    format: two_things
+    idea: "Genes ke baad kya? Achha khana, sehat aur khel: jo bachcha well-nourished aur active hai, woh apni potential ke kareeb pahunchta hai. Payoff: thali + roz khel."
+    source: "MedlinePlus Genetics (NIH), Is height determined by genetics?"
+    url: https://medlineplus.gov/genetics/understanding/traits/height/
+    quote: "plus a smaller contribution from environmental factors (such as nutrition)"
+
+  - id: mid-parental-height
+    cluster: growth
+    status: source_needed
+    format: two_things
+    idea: "Mummy-papa ki height se andaza: mid-parental formula (ladke +6.5 cm, ladki -6.5 cm, range +-8.5 cm). Sirf andaza, guarantee nahi."
+    note: "The Parent Project pack has this sourced (MSD Manual); reuse its quote. Don't run the same week as TPP's formula reel."
+
+  - id: growth-spurt-timeline
+    cluster: growth
+    status: source_needed
+    format: age_chart
+    idea: "Growth spurt kab aata hai? Ladkiyon mein aksar pehle, ladkon mein baad mein; har bachche ka apna time. Payoff: comparison band, doctor ke growth chart se track."
+    note: "Need a primary source with ages (e.g. NHS / AAP HealthyChildren puberty page). No promised cm per year."
+
+  - id: sleep-growth-hormone
+    cluster: growth
+    status: ready
+    format: two_things
+    idea: "Raat ko growth hormone? Haan, growth hormone neend mein banta hai. Payoff: fix bedtime + umar ke hisaab se poori neend. No promise of extra height."
+    sources:
+      - {source: "NICHD (NIH), About Sleep", url: "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo", quote: "Growth hormone, for example, is produced during sleep, and it is essential for growth and development."}
+      - {source: "Paruthi S et al., AASM consensus, J Clin Sleep Med 2016", url: "https://jcsm.aasm.org/doi/10.5664/jcsm.5866", quote: "Children 6 to 12 years of age should sleep 9 to 12 hours per 24 hours on a regular basis to promote optimal health."}
+      - {source: "Paruthi S et al., AASM consensus, J Clin Sleep Med 2016", url: "https://jcsm.aasm.org/doi/10.5664/jcsm.5866", quote: "Teenagers 13 to 18 years of age should sleep 8 to 10 hours per 24 hours on a regular basis to promote optimal health."}
+    note: "Overlaps KBC's night-shift reels: keep this one about the clock (bedtime by age), not workers. Check the teen quote on the AASM page before use."
+
+  - id: hanging-myth
+    cluster: growth
+    status: source_needed
+    format: myth_ya_fact
+    idea: "Myth ya Fact: latakne (hanging) se height badhti hai? Honest answer: adult height genes + growth plates se tay hoti hai; latakna posture/stretch ke liye theek, par 'inches badhana' ka saboot nahi."
+    note: "Need a doctor/university source that addresses hanging/stretching directly; until then only the growth-plates facts can be shown."
+
+  - id: basketball-myth
+    cluster: growth
+    status: source_needed
+    format: myth_ya_fact
+    idea: "Myth ya Fact: basketball khelne se lambe hote hain? Lambe log basketball chunte hain, ulta nahi. Payoff: koi bhi khel jo pasand ho, roz."
+    note: "Need a source; NIAMS kids-and-bones covers 'jumping is good for bones' for the payoff."
+
+  - id: posture-looks-taller
+    cluster: growth
+    status: source_needed
+    format: two_things
+    idea: "Jhuk ke baithna: haddi chhoti nahi hoti, par posture se bachcha jhuka dikhta hai. Payoff: screen aankh ke level par, har 30 min uthna."
+    note: "Need a physio/ortho source on posture in kids; no height claims."
+
+  - id: growth-chart-check
+    cluster: growth
+    status: source_needed
+    format: two_things
+    idea: "Doosre bachchon se compare mat karo, apne bachche ke growth chart se karo. Payoff: saal mein ek baar doctor ke paas height-weight note."
+    note: "Source: IAP growth charts or WHO growth reference page (quote)."
+
+  # ---------------------------------------------------------------- bones (2 a week)
+  - id: bone-bank-peak
+    cluster: bones
+    status: ready
+    format: two_things
+    idea: "Haddi Bank: bone mass mid-to-late 20s tak peak karta hai, aur yahi peak zindagi bhar ki haddi decide karta hai. Bachpan = deposit ka time. Payoff: calcium wala khana + roz koodna."
+    sources:
+      - {source: "NIAMS (NIH), Kids and Their Bones", url: "https://www.niams.nih.gov/health-topics/kids-and-their-bones", quote: "In most people, the amount of bone tissue in the skeleton (bone mass) peaks by the mid- to late 20s, when bones reach their maximum strength and density."}
+      - {source: "NIAMS (NIH), Kids and Their Bones", url: "https://www.niams.nih.gov/health-topics/kids-and-their-bones", quote: "The amount of peak bone mass that one achieves can help determine their bone health for the rest of their lives."}
+
+  - id: jump-for-bones
+    cluster: bones
+    status: ready
+    format: two_things
+    idea: "Haddi ka gym = koodna! Hopping, skipping, rassi koodna. Active bachchon ki bone mass zyada banti hai. Payoff: din mein 10-15 minute ke chhote khel blocks."
+    sources:
+      - {source: "NIAMS (NIH), Kids and Their Bones", url: "https://www.niams.nih.gov/health-topics/kids-and-their-bones", quote: "Physically active children gain more bone mass than less active children, and their bone mass typically stays high when they become adults."}
+      - {source: "NIAMS (NIH), Kids and Their Bones", url: "https://www.niams.nih.gov/health-topics/kids-and-their-bones", quote: "Hopping, skipping, and jumping (including jumping rope)."}
+      - {source: "NIAMS (NIH), Kids and Their Bones", url: "https://www.niams.nih.gov/health-topics/kids-and-their-bones", quote: "Plan a few short exercise blocks (10 or 15 minutes) at different times of the day."}
+
+  - id: calcium-vs-vitd
+    cluster: bones
+    status: ready
+    format: two_things
+    idea: "Calcium ya Vitamin D, kaun zyada zaroori? Team hai: Vitamin D khane se calcium absorb karwata hai. Payoff: doodh/dahi/paneer + dhoop mein khel."
+    sources:
+      - {source: "NIAMS (NIH), Kids and Their Bones", url: "https://www.niams.nih.gov/health-topics/kids-and-their-bones", quote: "Helps absorb the calcium we get from food."}
+      - {source: "NIAMS (NIH), Kids and Their Bones", url: "https://www.niams.nih.gov/health-topics/kids-and-their-bones", quote: "The best food sources of calcium are milk and other dairy products, like cheese and yogurt."}
+
+  - id: body-borrows-calcium
+    cluster: bones
+    status: ready
+    format: myth_ya_fact
+    idea: "Calcium kam ho to body kya karti hai? Haddiyon se 'udhaar' le leti hai. Payoff: roz calcium wala khana."
+    source: "NIAMS (NIH), Kids and Their Bones"
+    url: https://www.niams.nih.gov/health-topics/kids-and-their-bones
+    quote: "If we don’t get enough calcium in our diets, our body takes calcium we need from our bones."
+
+  - id: teens-skip-dairy
+    cluster: bones
+    status: ready
+    format: two_things
+    idea: "Teen hote hi doodh chhoot jaata hai, aur wahi time haddi banane ka hai. Payoff: dahi/paneer/chaas bhi chalega."
+    source: "NIAMS (NIH), Kids and Their Bones"
+    url: https://www.niams.nih.gov/health-topics/kids-and-their-bones
+    quote: "Many teens don’t get enough vitamin D, probably because they don’t eat and drink as many dairy products as younger children."
+
+  - id: cold-drink-myth
+    cluster: bones
+    status: source_needed
+    format: myth_ya_fact
+    idea: "Myth ya Fact: cold drink haddi kamzor karti hai? Honest: badi wajah ye hai ki doodh ki jagah le leti hai. Payoff: glass mein pehle doodh/chaas."
+    note: "Need a primary source on soda replacing milk in kids/teens; no scare claims."
+
+  # ---------------------------------------------------------------- nutrients (1-2 a week, 'workers' angle like KBC but night-sky look)
+  - id: protein-building-blocks
+    cluster: nutrients
+    status: source_needed
+    format: two_things
+    idea: "Badhti body ke bricks: protein. Dal, paneer, ande, chana. Payoff: har meal mein ek protein."
+    note: "Reuse KBC's protein source (ICMR-NIN 2020) quote once nin.res.in is reachable."
+
+  - id: vitamin-d-sunshine
+    cluster: nutrients
+    status: ready
+    format: myth_ya_fact
+    idea: "Myth ya Fact: Vitamin D khane se aata hai? Zyada tar nahi, bahut kam khane mein hota hai; skin dhoop mein banati hai. Payoff: roz thodi der bahar khel."
+    source: "NIH ODS, Vitamin D fact sheet"
+    url: https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/
+    quote: "Very few foods in nature contain vitamin D."
+
+  - id: iron-vitamin-c
+    cluster: nutrients
+    status: ready
+    format: two_things
+    idea: "Iron + Vitamin C = team: nimbu/amla ke saath dal ka iron zyada kaam aata hai. Payoff: dal par nimbu."
+    source: "NIH ODS, Iron fact sheet"
+    url: https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/
+    quote: "vitamin C (ascorbic acid, which enhances the bioavailability of nonheme iron)"
+    note: "KBC ran this on 2026-12-21; wait 3+ weeks and change the angle (growth-years iron needs)."
+
+  # ---------------------------------------------------------------- Sunday series
+  - id: growth-week-recap
+    cluster: series
+    status: source_needed
+    format: growth_week
+    idea: "'Growth Week' Sunday recap: is hafte ke 3 facts ek reel mein + quiz sticker idea for stories. Uses that week's sources."

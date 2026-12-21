@@ -1,0 +1,313 @@
+{
+ "id": "2026-12-22-haddi-lambi-kahan-se-hoti-hai",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "growth-plates",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "question",
+  "angle": "explainer",
+  "visual": "growth_bone_night"
+ },
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.9
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "HADDI LAMBI",
+      "KAHAN SE",
+      "HOTI HAI?"
+     ],
+     "hi": [
+      "LAMBI"
+     ],
+     "y": 600,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हड्डी लंबी कहाँ से होती है?",
+     "caption": "Haddi lambi kahan se hoti hai?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "बीच से? नहीं।",
+     "caption": "Beech se? Nahi.",
+     "highlight": [
+      "Nahi."
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "GROWTH PLATE"
+    },
+    {
+     "type": "growth_bone",
+     "x": 420,
+     "y": 1060,
+     "l0": 620,
+     "l1": 720,
+     "ramp": [
+      1.2,
+      4.5
+     ],
+     "t0": 0.2,
+     "w": 150
+    },
+    {
+     "type": "source",
+     "text": "OrthoInfo (AAOS), Growth Plates",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हड्डी के दोनों सिरों के पास होती है ग्रोथ प्लेट, कार्टिलेज की एक परत।",
+     "caption": "Haddi ke dono siron ke paas hoti hai growth plate, cartilage ki ek parat.",
+     "highlight": [
+      "growth",
+      "plate,"
+     ],
+     "fact": "gp-cartilage"
+    },
+    {
+     "speaker": "narrator",
+     "text": "हड्डी वहीं से, दोनों सिरों पर बढ़ती है।",
+     "caption": "Haddi wahin se, dono siron par badhti hai.",
+     "highlight": [
+      "siron"
+     ],
+     "fact": "gp-ends"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "BAND KAB?"
+    },
+    {
+     "type": "growth_bone",
+     "x": 420,
+     "y": 1060,
+     "l0": 720,
+     "l1": 720,
+     "close_at": 2.2,
+     "arrows": false,
+     "label": "GROWTH PLATE",
+     "w": 150
+    },
+    {
+     "type": "clock",
+     "x": 840,
+     "y": 820,
+     "r": 120,
+     "from": 20,
+     "to": 23.5,
+     "sweep": 2.5,
+     "label": "GROWTH DONE",
+     "label_size": 34,
+     "t0": 0.3
+    },
+    {
+     "type": "source",
+     "text": "OrthoInfo (AAOS), Growth Plates",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "और जब बच्चे की ग्रोथ पूरी हो जाती है, ये प्लेटें सख़्त हड्डी बन जाती हैं।",
+     "caption": "Aur jab bachche ki growth poori ho jaati hai, ye platein sakht haddi ban jaati hain.",
+     "highlight": [
+      "sakht"
+     ],
+     "fact": "gp-harden"
+    }
+   ]
+  },
+  {
+   "bg": "sky_dawn",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": "center",
+     "expr": "happy",
+     "look": "camera",
+     "scale": 0.66
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  DOODH, DAHI, PANEER",
+     "y": 580,
+     "color": "#D9622B",
+     "t0": 0.8,
+     "fact": "niams-dairy"
+    },
+    {
+     "type": "pill",
+     "text": "2  ROZ KOODNA-KHELNA",
+     "y": 665,
+     "color": "#2A3FB0",
+     "t0": 2.6,
+     "fact": "niams-active"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "HADDI BANANE KA",
+      "TIME = ABHI"
+     ],
+     "y": 800,
+     "angle": -6,
+     "t0": 4.6
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 5.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो प्लेटें खुली हैं, तब तक हड्डी बनाने के दो काम: दूध, दही, पनीर, और रोज़ कूदना-खेलना।",
+     "caption": "To platein khuli hain, tab tak haddi banane ke do kaam: doodh, dahi, paneer, aur roz koodna-khelna.",
+     "highlight": [
+      "doodh,",
+      "koodna-khelna."
+     ],
+     "fact": [
+      "niams-dairy",
+      "niams-active"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें ग्रोथ, पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "gp-cartilage",
+   "claim": "Growth plates are areas of cartilage near the ends of bones.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "Growth plates are areas of cartilage located near the ends of bones."
+  },
+  {
+   "id": "gp-ends",
+   "claim": "Long bones grow at each end, around the growth plate.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "Instead, growth occurs at each end of the bone around the growth plate."
+  },
+  {
+   "id": "gp-harden",
+   "claim": "When a child is fully grown, growth plates harden into solid bone.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "When a child is fully grown, the growth plates harden into solid bone."
+  },
+  {
+   "id": "niams-dairy",
+   "claim": "Milk and dairy like cheese and yogurt are the best food sources of calcium.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "The best food sources of calcium are milk and other dairy products, like cheese and yogurt."
+  },
+  {
+   "id": "niams-active",
+   "claim": "Physically active children gain more bone mass; hopping, skipping and jumping build bones.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Physically active children gain more bone mass than less active children, and their bone mass typically stays high when they become adults."
+  }
+ ],
+ "caption": {
+  "text": "Haddi lambi kahan se hoti hai? 🦴🌙\n\nNot from the middle. Long bones grow at both ends, from a layer of cartilage called the growth plate. When a child is fully grown, these plates harden into solid bone (OrthoInfo, AAOS).\n\nSo while the plates are open, it is bone-building time:\n1. Doodh, dahi, paneer (calcium)\n2. Roz koodna-khelna (jumping, skipping, any play)\n\nHeight is mostly in the genes; food, play and sleep help a child reach their own potential. Worried about growth? Ask your paediatrician to plot it on a growth chart.\n\nComment GROWTH and we'll DM you the full growth + bone chart. 👇\n\nSources: OrthoInfo (AAOS), Growth Plate Fractures; NIAMS (NIH), Kids and Their Bones.\n\n[growth plates, how bones grow, kids growth, bone health for kids, height facts, calcium for kids]",
+  "hashtags": [
+   "#growthworks",
+   "#growthplates",
+   "#kidsgrowth",
+   "#bonehealth",
+   "#hindiparenting"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

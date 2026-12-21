@@ -37,9 +37,12 @@ def brief(niche, today=None):
         return base + ready + (0.5 if t["cluster"] in trend_topics or t["id"] in trend_topics else 0)
 
     cands = sorted([t for t in niche.topics if t["id"] not in used], key=topic_score, reverse=True)[:5]
-    arc_pick = arc_topic(niche, today + dt.timedelta(days=1), used)   # writer writes tomorrow's episode
-    if arc_pick:
-        cands = [arc_pick] + [t for t in cands if t["id"] != arc_pick["id"]][:4]
+    arc_picks = arc_topics(niche, today + dt.timedelta(days=1), used)   # writer writes tomorrow's episode(s)
+    arc_pick = arc_picks[0] if arc_picks else None
+    n_reels = int(niche.get("reels_per_day") or 1)
+    if arc_picks:
+        ids = {t["id"] for t in arc_picks}
+        cands = arc_picks + [t for t in cands if t["id"] not in ids][:max(4, n_reels + 3) - len(arc_picks)]
     hs = lrn.get("features", {}).get("hook_style", {})
     tried = {k for k in hs}
     hook_pick = (rnd.choice([k for k in HOOK_STYLES if k not in tried] or list(HOOK_STYLES)) if explore
@@ -59,6 +62,9 @@ def brief(niche, today=None):
         "learnings": lrn.get("summary", "no posts measured yet"),
         "topic_candidates": cands,
         "arc_pick": arc_pick and arc_pick["id"],
+        "arc_picks": [t["id"] for t in arc_picks],
+        "reels_per_day": n_reels,
+        "post_times_ist": niche.get("post_times_ist") or [niche["post_time_ist"]],
         "hook_style": {"pick": hook_pick, "why": HOOK_STYLES.get(hook_pick, "")},
         "recent_hooks": [e.get("hook", {}).get("voice", "") for e in recent_eps],
         "templates": niche["templates"],
@@ -72,8 +78,10 @@ def brief(niche, today=None):
     if not b["scout_top"]: lines.append("- (none)")
     lines += ["", "## What our own posts say", b["learnings"] if isinstance(b["learnings"], str) else json.dumps(b["learnings"], ensure_ascii=False),
               "", "## Topic candidates (pick one; or a fresher topic the scout surfaced)"]
-    if arc_pick:
-        lines.append(f"- ARC ({niche['arc']['name']}): write {arc_pick['id']} for {b['next_episode_id'][:10]} unless a scout outlier is clearly better")
+    if n_reels > 1:
+        lines.insert(1, f"WRITE {n_reels} EPISODES for {b['next_episode_id'][:10]} (slots {', '.join(b['post_times_ist'])} IST): different cluster and format each.")
+    for t in arc_picks:
+        lines.append(f"- ARC ({niche['arc']['name']}): write {t['id']} for {b['next_episode_id'][:10]} unless a scout outlier is clearly better")
     for t in cands: lines.append(f"- {t['id']} [{t['cluster']}]: {t['idea']}")
     lines += ["", f"## Template today: {tpl_pick} (page formats: {', '.join(tpls)}). Copy the newest episode of that template as the shape.",
               "", f"## Hook style today: {hook_pick} — {b['hook_style']['why']}",
@@ -83,19 +91,28 @@ def brief(niche, today=None):
     return b
 
 
-def arc_topic(niche, day, used=()):
-    """Default content arc from niche.yaml arc: {start, days: [topic ids]} (one per day from start).
-    Returns that day's topic if it exists in the bank and has no episode yet.
-    With no start date (e.g. a page that hasn't gone live yet), the arc runs in order: the first
-    listed topic without an episode is next, so the first week posts in the planned order whenever it starts."""
+def arc_topics(niche, day, used=()):
+    """Default content arc from niche.yaml arc: {start, days: [...]}, one entry per day from start. An entry
+    is a topic id, or a list of ids for pages with reels_per_day > 1. Returns the day's topics that exist in
+    the bank and have no episode yet.
+    With no start date (e.g. a page that hasn't gone live yet), the arc runs in order: the first listed
+    topics without an episode are next, so the first week posts in the planned order whenever it starts."""
     arc = niche.get("arc") or {}
-    if not arc.get("days"): return None
+    if not arc.get("days"): return []
     if not arc.get("start"):
-        return next((t for tid in arc["days"] for t in niche.topics if t["id"] == tid and tid not in used), None)
+        n = int(niche.get("reels_per_day") or 1)
+        flat = [x for d in arc["days"] for x in (d if isinstance(d, list) else [d])]
+        return [t for tid in flat for t in niche.topics if t["id"] == tid and tid not in used][:n]
     i = (day - dt.date.fromisoformat(arc["start"])).days
-    if not 0 <= i < len(arc["days"]): return None
-    t = next((t for t in niche.topics if t["id"] == arc["days"][i]), None)
-    return t if t and t["id"] not in used else None
+    if not 0 <= i < len(arc["days"]): return []
+    ids = arc["days"][i] if isinstance(arc["days"][i], list) else [arc["days"][i]]
+    ts = [next((t for t in niche.topics if t["id"] == x), None) for x in ids]
+    return [t for t in ts if t and t["id"] not in used]
+
+
+def arc_topic(niche, day, used=()):
+    """First of the day's arc topics (kept for callers that want one)."""
+    return (arc_topics(niche, day, used) or [None])[0]
 
 
 def status(niche):

@@ -55,6 +55,8 @@ start of each line exactly as it is (YAML cares about indentation). Lines starti
 | `audience` | Who it's for and who to avoid (from step 0) | |
 | `promise` | One line from step 0 | |
 | `post_time_ist` | When it posts. Keep each page at least 30 minutes apart. | `"20:00"` |
+| `post_times_ist` + `reels_per_day` | Optional: more than one reel a day. A list of slots and how many reels the daily run makes. | `["17:00", "20:30"]`, `2` |
+| `visuals` → `scene_defaults` → `theme` | Optional: colours of the chapter pills, stamp, lock badge, captions and CTA (see `growth-works`). Backgrounds: `stage_dark`, `stage_blue`, `sky_bright`, `sky_night`, `sky_dawn`. | `accent: "#F2A65A"` |
 | `max_duration_s` | Reel length cap. Must be under 40. | `36` |
 | `templates` | Which formats it uses: `story_2d`, `age_chart`, `age_chart_2d`, `quiz`, `myth_fact`, `swap_cards`, `list_cards` | `[story_2d, quiz]` |
 | `voice` → `narrator` | `female` or `male` (in `kids-body-club`'s copy). Pick a different voice from the other pages. | `male` |

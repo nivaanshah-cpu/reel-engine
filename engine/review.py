@@ -56,7 +56,7 @@ def send(ep_path, base="main"):
     body = "\n".join([
         f"**{niche['name']}** · {ep['id']} · {meta['duration']:.0f}s · voice {meta['voice']} · visuals {meta['visuals']['provider']}",
         "", f"▶️ Watch: {url} (reel.mp4)", "",
-        "**Merge = approve.** It posts at the page's slot (" + niche["post_time_ist"] + " IST). Close = reject; comment why so the next run learns.",
+        "**Merge = approve.** It posts at the page's next free slot (" + ", ".join(niche.get("post_times_ist") or [niche["post_time_ist"]]) + " IST). Close = reject; comment why so the next run learns.",
         "", "### Hook", ep["hook"].get("voice", ""), "", "### Facts",
         *[f"- {f['claim']} — [{f['source']}]({f['url']})" for f in ep.get("facts", [])],
         "", "### Why this topic", ep.get("source_signal", {}).get("reason", ""),

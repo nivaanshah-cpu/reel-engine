@@ -17,6 +17,9 @@ A scene lists them in "props":
   {"type": "stamp", "lines": ["CALCIUM + DHOOP", "= TEAM HADDI"], "angle": -6}   tilted lime payoff stamp
   {"type": "cta", "text": "COMMENT KAREIN", "keyword": "VITAMIN"}       auto-DM comment call to action
   {"type": "question", "lines": ["DAL PAR NIMBU", "KYUN?"], "hi": ["NIMBU"], "y": 520}   big bold question hook
+  {"type": "clock", "from": 20.5, "to": 21, "label": "9:00 PM", "x": 540, "y": 900}   night clock (Growth Works)
+  {"type": "growth_bone", "l0": 560, "l1": 640, "ramp": [0.6, 2.4], "close_at": null}   bone with growth plates
+  {"type": "brand_tag", "name": "GROWTH WORKS", "by": ""}      always-on page tag, optional brand line (top-left)
   {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood|bone|milk", "props": [...]}   x-ray lens with workers inside
   {"type": "worker", "role": "calcium", ...} / {"type": "bone_site", ...}   see toon2d_workers.py
 Times are scene-relative. x/y are in the 1080x1920 frame (props are drawn after the camera, so they
@@ -27,6 +30,19 @@ from pathlib import Path
 import skia
 
 from .toon2d import col, fill, stroke, oval, rrect, lin, clamp, smooth
+
+# Per-page colours for the props. A niche sets them with visuals.scene_defaults.theme (e.g. Growth Works:
+# rust + cream on royal blue); anything not set keeps the Kids Body Club look below.
+THEME_DEFAULT = {"accent": "#C6F432", "accent_ink": "#10151F", "chapter": "#2F4FD8", "badge": "#B8F03C",
+                 "badge_bg": "#0D1410", "cta": "#E0303F", "question_hi": "#FFD23F", "caption_hl": "#2F4FD8",
+                 "source_ink": "#C9D1E0", "panel": "#0E1322"}
+THEME = dict(THEME_DEFAULT)
+
+
+def set_theme(theme=None):
+    """Reset to the default look, then apply a page's overrides (called once per scene by toon2d.render)."""
+    THEME.clear(); THEME.update(THEME_DEFAULT); THEME.update(theme or {})
+
 
 FONT_DIRS = [Path(__file__).resolve().parents[2] / "vendor/fonts", Path(__file__).resolve().parents[2] / "assets/fonts"]
 
@@ -259,10 +275,10 @@ def _badge(cv, p, t, sc, W, H):
     f = font(p.get("size", 26)); lines = p.get("lines") or [p.get("text", "SAVE")]
     w = max(96, max(text_w(s, f) for s in lines) + 36); lh = p.get("size", 26) * 1.2
     x, y = p.get("x", W - 30 - w / 2), p.get("y", 300)
-    c = col(p.get("color", "#B8F03C")); h2 = 40 + lh * len(lines) / 2
+    c = col(p.get("color", THEME["badge"])); h2 = 40 + lh * len(lines) / 2
     wob = 3 * math.sin(t * 2.2) if p.get("wobble", True) else 0
     cv.save(); cv.rotate(0); cv.translate(0, wob)
-    rrect(cv, x - w / 2, y - h2 - 10, x + w / 2, y + h2, 12, fill(col("#0D1410", 235)))
+    rrect(cv, x - w / 2, y - h2 - 10, x + w / 2, y + h2, 12, fill(col(THEME["badge_bg"], 235)))
     rrect(cv, x - w / 2, y - h2 - 10, x + w / 2, y + h2, 12, stroke(c, 4))
     opened = p.get("unlock_at") is not None and t >= p["unlock_at"]
     cv.save(); cv.translate(x, y - h2 + 26); cv.scale(0.6, 0.6)
@@ -281,9 +297,9 @@ def _chapter(cv, p, t, sc, W, H):
     h = p.get("size", 40) * 1.6; x, y = p.get("x", 70), p.get("y", 560)
     wn = h; wt = text_w(txt, f) + 44
     def d():
-        rrect(cv, 0, -h / 2, wn + wt, h / 2, 14, fill(col(p.get("color", "#2F4FD8"))))
-        rrect(cv, 0, -h / 2, wn, h / 2, 14, fill(col(p.get("num_color", "#C6F432"))))
-        draw_text(cv, n, wn / 2, h * 0.2 + 2, fn, col("#10151F"))
+        rrect(cv, 0, -h / 2, wn + wt, h / 2, 14, fill(col(p.get("color", THEME["chapter"]))))
+        rrect(cv, 0, -h / 2, wn, h / 2, 14, fill(col(p.get("num_color", THEME["accent"]))))
+        draw_text(cv, n, wn / 2, h * 0.2 + 2, fn, col(THEME["accent_ink"]))
         draw_text(cv, txt, wn + 22, h * 0.2 + 2, f, col("#FFFFFF"), anchor="l")
     _with(cv, x, y, sc, d)
 
@@ -293,7 +309,7 @@ def _source(cv, p, t, sc, W, H):
     f = font(p.get("size", 26), "Poppins-SemiBold.ttf"); txt = "Source: " + p["text"] if not p["text"].lower().startswith("source") else p["text"]
     w = text_w(txt, f) + 40; x, y = p.get("x", 70), p.get("y", H - 440)
     rrect(cv, x, y - 24, x + w, y + 22, 10, fill(col("#000000", 120)))
-    draw_text(cv, txt, x + 20, y + 9, f, col("#C9D1E0"), anchor="l")
+    draw_text(cv, txt, x + 20, y + 9, f, col(THEME["source_ink"]), anchor="l")
 
 
 def _stamp(cv, p, t, sc, W, H):
@@ -305,10 +321,10 @@ def _stamp(cv, p, t, sc, W, H):
     x, y = p.get("x", W / 2), p.get("y", 760)
     cv.save(); cv.translate(x + shake, y); cv.rotate(p.get("angle", -6)); cv.scale(z, z)
     rrect(cv, -w / 2 + 8, -h / 2 + 10, w / 2 + 8, h / 2 + 10, 12, fill(col("#000000", 90)))
-    rrect(cv, -w / 2, -h / 2, w / 2, h / 2, 12, fill(col(p.get("color", "#C6F432"))))
-    rrect(cv, -w / 2 + 10, -h / 2 + 10, w / 2 - 10, h / 2 - 10, 8, stroke(col(p.get("ink", "#10151F"), 120), 3))
+    rrect(cv, -w / 2, -h / 2, w / 2, h / 2, 12, fill(col(p.get("color", THEME["accent"]))))
+    rrect(cv, -w / 2 + 10, -h / 2 + 10, w / 2 - 10, h / 2 - 10, 8, stroke(col(p.get("ink", THEME["accent_ink"]), 120), 3))
     for i, s in enumerate(lines):
-        draw_text(cv, s, 0, -h / 2 + 20 + lh * (i + 0.78), f, col(p.get("ink", "#10151F")))
+        draw_text(cv, s, 0, -h / 2 + 20 + lh * (i + 0.78), f, col(p.get("ink", THEME["accent_ink"])))
     cv.restore()
 
 
@@ -319,7 +335,7 @@ def _cta(cv, p, t, sc, W, H):
     w = text_w(txt, f) + (text_w(kw, fk) + 50 if kw else 0) + 150; h = p.get("size", 46) * 1.9
     x, y = p.get("x", W / 2), p.get("y", 1640); pulse = 1 + 0.035 * math.sin(t * 6)
     def d():
-        rrect(cv, -w / 2, -h / 2, w / 2, h / 2, h / 2, fill(col(p.get("color", "#E0303F"))))
+        rrect(cv, -w / 2, -h / 2, w / 2, h / 2, h / 2, fill(col(p.get("color", THEME["cta"]))))
         bx = -w / 2 + 62
         rrect(cv, bx - 30, -24, bx + 30, 18, 10, fill(col("#FFFFFF")))
         q = skia.Path(); q.moveTo(bx - 14, 16); q.lineTo(bx - 22, 34); q.lineTo(bx + 2, 16); q.close(); cv.drawPath(q, fill(col("#FFFFFF")))
@@ -327,7 +343,7 @@ def _cta(cv, p, t, sc, W, H):
         if kw:
             kwW = text_w(kw, fk) + 30
             rrect(cv, xx, -h / 2 + 14, xx + kwW, h / 2 - 14, 12, fill(col("#FFFFFF")))
-            draw_text(cv, kw, xx + 15, h * 0.17, fk, col(p.get("color", "#E0303F")), anchor="l")
+            draw_text(cv, kw, xx + 15, h * 0.17, fk, col(p.get("color", THEME["cta"])), anchor="l")
     _with(cv, x, y, sc * pulse, d)
 
 
@@ -355,7 +371,7 @@ def _question(cv, p, t, sc, W, H):
             if a > 0:
                 ww = text_w(w, f); z = 1.35 - 0.35 * smooth(a)
                 cv.save(); cv.translate(x + ww / 2, y - size * 0.35); cv.scale(z, z); cv.translate(-(x + ww / 2), -(y - size * 0.35))
-                c = col(p.get("hi_color", "#FFD23F")) if w.upper().strip("?!.,") in hi else col(p.get("color", "#FFFFFF"))
+                c = col(p.get("hi_color", THEME["question_hi"])) if w.upper().strip("?!.,") in hi else col(p.get("color", "#FFFFFF"))
                 sh = stroke(col("#000000", int(200 * a)), size * 0.16); sh.setStrokeJoin(skia.Paint.kRound_Join)
                 cv.drawString(w, x, y, f, sh)
                 cv.drawString(w, x, y, f, fill(skia.ColorSetA(c, int(255 * a))))
@@ -401,6 +417,101 @@ def _xray(cv, p, t, sc, W, H):
 
 PROPS.update({"question": _question, "xray": _xray})
 
+
+
+def moon_swirl(cv, x, y, r, c, glow=None, swirl=True):
+    """Crescent moon with a swirl tail (Growth Works / night emblem)."""
+    if glow is not None:
+        oval(cv, x, y, r * 1.6, r * 1.6, fill(skia.ColorSetA(glow, 60), blur=r * 0.5))
+    m = skia.Path(); m.addCircle(x, y, r); q = skia.Path(); q.addCircle(x + r * 0.45, y - r * 0.32, r * 0.86)
+    cv.drawPath(skia.Op(m, q, skia.PathOp.kDifference_PathOp), fill(c))
+    if not swirl: return
+    sw = skia.Path(); sw.moveTo(x - r * 0.15, y + r * 0.95)
+    sw.cubicTo(x + r * 0.9, y + r * 1.25, x + r * 1.5, y + r * 0.35, x + r * 1.05, y - r * 0.15)
+    sw.cubicTo(x + r * 0.75, y - r * 0.45, x + r * 0.35, y - r * 0.05, x + r * 0.62, y + r * 0.22)
+    cv.drawPath(sw, stroke(c, max(3, r * 0.13)))
+
+
+def _clock(cv, p, t, sc, W, H):
+    """Night clock: cream face, moon-swirl at 12, hands sweep from "from" to "to" (hours, 24h ok),
+    a time label under it. {"type": "clock", "from": 20.5, "to": 21, "label": "9:00 PM", "x": 540, "y": 900, "r": 200}"""
+    x, y, r = p.get("x", W / 2), p.get("y", 900), p.get("r", 200)
+    t0 = p.get("t0", 0); k = smooth(clamp((t - t0 - 0.2) / p.get("sweep", 1.2)))
+    hrs = p.get("from", p.get("to", 21)) + (p.get("to", 21) - p.get("from", p.get("to", 21))) * k
+    face, ink, acc = col(p.get("face", "#FFF3DD")), col(p.get("ink", "#1D2E8C")), col(p.get("accent", "#D9622B"))
+    def d():
+        oval(cv, 0, 0, r * 1.25, r * 1.25, fill(skia.ColorSetA(face, 45), blur=r * 0.35))
+        oval(cv, 0, 10, r, r, fill(col("#000000", 70), blur=12))
+        oval(cv, 0, 0, r, r, fill(face)); oval(cv, 0, 0, r, r, stroke(acc, r * 0.06))
+        for i in range(12):
+            a = i * math.pi / 6; r0 = r * (0.78 if i % 3 else 0.72)
+            lin(cv, r0 * math.sin(a), -r0 * math.cos(a), r * 0.86 * math.sin(a), -r * 0.86 * math.cos(a), stroke(ink, r * (0.05 if i % 3 == 0 else 0.025)))
+        moon_swirl(cv, -r * 0.05, -r * 0.48, r * 0.13, acc)
+        ha = (hrs % 12) / 12 * 2 * math.pi; ma = (hrs % 1) * 2 * math.pi
+        lin(cv, 0, 0, r * 0.45 * math.sin(ha), -r * 0.45 * math.cos(ha), stroke(ink, r * 0.07))
+        lin(cv, 0, 0, r * 0.66 * math.sin(ma), -r * 0.66 * math.cos(ma), stroke(ink, r * 0.045))
+        oval(cv, 0, 0, r * 0.07, r * 0.07, fill(acc))
+        if p.get("label"):
+            f = font(p.get("label_size", 52), "Poppins-Black.ttf"); w = text_w(p["label"], f) + 60; hh = p.get("label_size", 52) * 1.5
+            rrect(cv, -w / 2, r + 30, w / 2, r + 30 + hh, hh / 2, fill(acc))
+            draw_text(cv, p["label"], 0, r + 30 + hh * 0.68, f, col("#FFF3DD"))
+    _with(cv, x, y, sc, d)
+
+
+def _brand_tag(cv, p, t, sc, W, H):
+    """Small always-on page tag, top-left ("GROWTH WORKS"), with an optional brand line ("by"). A page that
+    is labelled as a brand's (ASCI) sets "by" so the disclosure stays on screen for the whole reel."""
+    name = p.get("name", ""); by = p.get("by") or ""
+    f = font(p.get("size", 28), "Poppins-Black.ttf"); fb = font(p.get("size", 28) - 4, "Poppins-SemiBold.ttf")
+    x, y = p.get("x", 60), p.get("y", 236); acc = col(p.get("accent", THEME["accent"]))
+    w = 64 + text_w(name, f) + (20 + text_w(by, fb) if by else 0) + 28; h = 56
+    rrect(cv, x, y - h / 2, x + w, y + h / 2, h / 2, fill(col(p.get("bg", THEME["panel"]), 215)))
+    moon_swirl(cv, x + 32, y, 14, acc)
+    xx = x + 64; draw_text(cv, name, xx, y + 10, f, col(p.get("ink", "#FFF3DD")), anchor="l")
+    if by:
+        xx += text_w(name, f) + 20; draw_text(cv, by, xx, y + 9, fb, acc, anchor="l")
+
+
+def _growth_bone(cv, p, t, sc, W, H):
+    """Long bone (upright) with a glowing growth plate near each end. The bone stretches from "l0" to
+    "l1" px over "ramp" [t_a, t_b]; with "close_at" the plates fade to solid bone (growth done).
+    {"type": "growth_bone", "x": 540, "y": 1000, "l0": 560, "l1": 640, "ramp": [0.6, 2.4], "labels": true}"""
+    x, y = p.get("x", W / 2), p.get("y", 1000); w = p.get("w", 120)
+    r0, r1 = p.get("ramp", [p.get("t0", 0) + 0.5, p.get("t0", 0) + 2.5])
+    L = p.get("l0", 560) + (p.get("l1", p.get("l0", 560)) - p.get("l0", 560)) * smooth(clamp((t - r0) / max(0.01, r1 - r0)))
+    shut = clamp((t - p["close_at"]) / 0.6) if p.get("close_at") is not None else 0.0
+    bone, edge = col(p.get("color", "#FFF3DD")), col(p.get("edge", "#C9B48E"))
+    plate = col(p.get("plate", THEME["accent"]))
+    def d():
+        top, bot = -L / 2, L / 2
+        oval(cv, 0, 0, w * 1.6, L * 0.62, fill(skia.ColorSetA(bone, 26), blur=40))
+        path = skia.Path(); path.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-w * 0.32, top + w * 0.5, w * 0.32, bot - w * 0.5), 18, 18))
+        for yy in (top + w * 0.42, bot - w * 0.42):   # knobby ends: two lobes each
+            for dx in (-w * 0.3, w * 0.3):
+                c = skia.Path(); c.addCircle(dx, yy, w * 0.42); path = skia.Op(path, c, skia.PathOp.kUnion_PathOp)
+        cv.drawPath(path, fill(bone)); cv.drawPath(path, stroke(edge, 5))
+        pl = skia.ColorSetA(plate, int(255 * (1 - shut)))
+        for yy in (top + w * 0.95, bot - w * 0.95):
+            if shut < 1:
+                rrect(cv, -w * 0.62, yy - 22, w * 0.62, yy + 22, 10, fill(skia.ColorSetA(plate, int(70 * (1 - shut))), blur=16))
+                rrect(cv, -w * 0.5, yy - 9, w * 0.5, yy + 9, 6, fill(pl))
+            if shut > 0:
+                lin(cv, -w * 0.32, yy, w * 0.32, yy, stroke(skia.ColorSetA(edge, int(160 * shut)), 3))
+        if p.get("labels", True) and shut < 0.5:
+            f = font(p.get("label_size", 34), "Poppins-Black.ttf"); txt = p.get("label", "GROWTH PLATE")
+            for yy in (top + w * 0.95, bot - w * 0.95):
+                lin(cv, w * 0.6, yy, w * 1.1, yy, stroke(pl, 5))
+                draw_text(cv, txt, w * 1.2, yy + 12, f, pl, anchor="l")
+        if p.get("arrows", True) and t < r1 + 0.3 and t > r0:
+            for sgn in (-1, 1):
+                ay = (top - 40 if sgn < 0 else bot + 40)
+                q = skia.Path(); q.moveTo(-22, ay); q.lineTo(22, ay); q.lineTo(0, ay + sgn * 34); q.close()
+                cv.drawPath(q, fill(col("#FFF3DD", 200)))
+    _with(cv, x, y, sc, d)
+
+
+PROPS.update({"clock": _clock, "brand_tag": _brand_tag, "growth_bone": _growth_bone})
+
 from .toon2d_workers import draw_worker as _worker, draw_bone_site as _bone_site  # noqa: E402
 PROPS.update({"worker": _worker, "bone_site": _bone_site})
 
@@ -437,7 +548,7 @@ def top_captions(cv, lines, t, W, y=300, size=54, max_words=3, backing=False):
             hl = ln.get("highlight") and w.strip(".,!?").lower() in [h.lower() for h in ln["highlight"]]
             ww = text_w(w, f)
             if hl:
-                rrect(cv, x - 8, y - size * 0.95, x + ww + 8, y + size * 0.3, 6, fill(col("#2F4FD8")))
+                rrect(cv, x - 8, y - size * 0.95, x + ww + 8, y + size * 0.3, 6, fill(col(THEME["caption_hl"])))
                 rrect(cv, x - 8, y - size * 0.95, x + ww + 8, y + size * 0.3, 6, stroke(col("#FFFFFF"), 2))
             if on:   # the spoken word pops (quick scale settle) so the eye follows the voice
                 kk = clamp((t - (words[idx]["t0"])) / 0.14); z = 1.0 + 0.14 * math.sin(kk * math.pi)
@@ -456,7 +567,8 @@ def top_captions(cv, lines, t, W, y=300, size=54, max_words=3, backing=False):
 
 EVENT_KIND = {"pill": "pop", "icon": "pop", "stat": "pop_big", "big": "stamp", "chapter": "swish", "meter": "riser",
               "grid": "pop", "ruler": "swish", "slider": "swish", "stamp": "stamp", "cta": "ding", "question": "word",
-              "xray": "scan", "source": None, "badge": None}
+              "xray": "scan", "source": None, "badge": None,
+              "clock": "pop_big", "growth_bone": "riser", "brand_tag": None}
 
 
 def prop_events(props, dur, _depth=0):
