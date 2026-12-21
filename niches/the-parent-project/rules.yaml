@@ -1,0 +1,12 @@
+# Height-led page (Nivaan, 2026-12-21): height is allowed and expected, but only honest; the banned list below holds.
+# Page rules on top of engine/rules/global.yaml (The Parent Project is NOT linked to Kazoom: brand_link null).
+banned:
+  - {pattern: 'kazoom|wondermilk', why: "The Parent Project never mentions Kazoom"}
+  - {pattern: 'make[s]? (you|kids|children|your child)? ?taller|lamba (bana|kar|ho jaa)|लंबा (बना|कर|हो जा)|height badh(a|e|ti)|हाइट बढ़', why: "no 'makes you taller' claims, ever (height topics are myth-busts only)"}
+  - {pattern: '\b(stretch|hanging|latak)\w* (se|to) (height|lambai)', why: "never suggest stretching/hanging increases height"}
+  - {pattern: '\b\d+(\.\d+)?\s?(x|guna|गुना)\b|\b(2x|3x|twice as)\b', why: "no invented effect sizes"}
+  - {pattern: 'deficien|कमी से (बीमार|रोग)', why: "no diagnosis talk; say 'kam ho to' and point to a doctor for checks"}
+  - {pattern: 'supplement|tablet|capsule|सप्लीमेंट|गोली', why: "no supplement advice; food, play, sleep and screens only"}
+warn:
+  - {pattern: 'gym|जिम|body ?build|abs\b', why: "kids' bodies, not a gym angle"}
+  - {pattern: '\bdoctor\b|डॉक्टर', why: "only 'doctor se check karaiye' style lines; no doctor endorsements"}

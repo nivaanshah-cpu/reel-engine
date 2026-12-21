@@ -1,0 +1,11 @@
+# Copy this file to pages.yaml ONLY in a fork / copy of the repo that runs its own pages.
+# It overrides every niche.yaml's enabled / publish switch for this copy, so the shared page folders
+# never need editing (and updates from the original repo never conflict).
+#
+#   run:      pages the daily Claude run makes a reel for (one per page per day)
+#   publish:  pages the GitHub "publish approved reels" timer is allowed to post (needs that page's
+#             IG_USER_ID_<PREFIX> + IG_TOKEN_<PREFIX> secrets). Leave a page out to test without posting.
+#
+# Example for The Parent Project's own copy:
+run: [the-parent-project]
+publish: []              # becomes [the-parent-project] once the dry run passes (docs/PARENT_PROJECT_HANDOFF.md step 6)

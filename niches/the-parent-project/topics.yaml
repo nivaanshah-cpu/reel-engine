@@ -1,0 +1,246 @@
+# Topic bank for "The Parent Project" (growth + health science for Indian parents of kids 6-14, 2D family, myth ya fact).
+# The daily planner takes the arc (niche.yaml) first, then the best of these, unless the scout finds a better outlier.
+# status: ready         = claim + source checked 2026-12-21 (or earlier where noted); quote is verbatim from the page
+#         source_needed = good topic, but open a primary source and paste a verbatim quote before writing
+# pillar: growth | myth_ya_fact | bank | by_age | food_science   (niche.yaml mix: height-led, ~5 growth a week)
+# Every topic: a hook question a parent already wonders about, 2-3 numbered chapters, "2 cheezein" payoff,
+# send line. Food, play, sleep and screens only: no supplements, no diagnosis, no "makes taller".
+topics:
+  # ------------------------------------------------------------------ myth ya fact
+  - id: eyes-myth-ya-fact
+    pillar: myth_ya_fact
+    cluster: eyes
+    status: ready
+    hook: "TV PAAS SE DEKHNE SE AANKH KHARAB?"
+    idea: "3 aankh myths: TV paas se (myth: strain ho sakta hai, damage nahi), gajar se chashma hatega (myth), kam roshni mein padhna (myth). Twist: asli wajah bahar kam khelna + kitaab/phone bahut paas. Payoff: roz bahar khelo, screen/kitaab door."
+    sources:
+      - {source: "American Academy of Ophthalmology, Five vision myths", url: "https://www.aao.org/eye-health/tips-prevention/five-vision-myths", quote: "it will not damage vision in children or adults"}
+      - {source: "American Academy of Ophthalmology, Five vision myths", url: "https://www.aao.org/eye-health/tips-prevention/five-vision-myths", quote: "it won't improve your vision or keep you from needing glasses or contacts"}
+      - {source: "American Academy of Ophthalmology, Five vision myths", url: "https://www.aao.org/eye-health/tips-prevention/five-vision-myths", quote: "It does not harm your eyes to read in dim light."}
+      - {source: "Johns Hopkins Medicine, Children's eye health misconceptions (2026)", url: "https://www.hopkinsmedicine.org/news/articles/2026/06/childrens-eye-health-misconceptions", quote: "it is the lack of outdoor time and a decrease in reading distance causing the progression, and not the dim lighting"}
+    sample: niches/the-parent-project/episodes/2026-12-24-tv-paas-se-aankh-kharab.json
+    note: "Never say outdoor time cures specs. 'Bahar khelna aankhon ke liye achha' + 'chashma lage to doctor se check'."
+
+  - id: sugar-myth-ya-fact
+    pillar: myth_ya_fact
+    cluster: food
+    status: source_needed
+    hook: "GUD WALI MITHAI = HEALTHY?"
+    idea: "Free sugars (cheeni, gud, shahad, juice) sab ek team. WHO: 10% se kam, 5% aur behtar. Myth 1 gud/shahad 'free' hai; Myth 2 fruit juice = fruit. Payoff: poora phal, mithai ek din ka treat."
+    source: "WHO Healthy diet fact sheet"
+    url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+    quote: "The consumption of free sugars should be limited to less than 10% of total daily energy intake"
+    note: "Need a verbatim WHO line that honey/fruit juice count as free sugars before Myth 2 (same fact sheet defines free sugars; paste it). No 'sugar = poison' fear."
+
+  - id: carrot-vitamin-a
+    pillar: myth_ya_fact
+    cluster: eyes
+    status: ready
+    hook: "GAJAR KHAO, CHASHMA HATAO?"
+    idea: "Myth: gajar se chashma nahi hat-ta. Fact: Vitamin A aankh ke 'kam roshni wale camera' (rhodopsin) ke liye zaroori; orange sabzi-phal se body Vitamin A banati hai. Payoff: thali mein ek orange cheez + chashma ho to pehno."
+    sources:
+      - {source: "American Academy of Ophthalmology, Five vision myths", url: "https://www.aao.org/eye-health/tips-prevention/five-vision-myths", quote: "it won't improve your vision or keep you from needing glasses or contacts"}
+      - {source: "NIH ODS, Vitamin A fact sheet", url: "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/", quote: "Vitamin A is also critical for vision as an essential component of rhodopsin, the light-sensitive protein in the retina"}
+
+  # ------------------------------------------------------------------ banks (meter explainers)
+  - id: haddi-bank
+    pillar: bank
+    cluster: bones
+    status: ready
+    hook: "HADDIYAN KAB TAK BANTI HAIN?"
+    idea: "Haddi Bank: bachpan = jama karne ka time; zyaadatar haddi 18 (ladkiyan) / 20 (ladke) tak ban jaati hai. Jitna kaam, utni mazboot. Payoff: roz daudna-koodna + doodh/dahi/paneer."
+    sources:
+      - {source: "NIH News in Health, Keeping Bones Strong and Healthy (Feb 2010)", url: "https://newsinhealth.nih.gov/2010/02/keeping-bones-strong-healthy", quote: "Most bone is built by age 18 in girls and 20 in boys."}
+      - {source: "NIH News in Health (Feb 2010)", url: "https://newsinhealth.nih.gov/2010/02/keeping-bones-strong-healthy", quote: "The more work bones do, the stronger they get."}
+      - {source: "NIH ODS, Calcium fact sheet", url: "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/", quote: "Milk, yogurt, and cheese are rich natural sources of calcium"}
+    note: "The page's own 94.6k hit was Haddi Bank: same meter, new script and new numbers; don't re-post the old one."
+
+  - id: neend-bank
+    pillar: bank
+    cluster: sleep
+    status: ready
+    hook: "BACHCHA SOTA HAI, TAB BODY KYA KARTI HAI?"
+    idea: "Neend Bank: deep sleep mein growth hormone sabse zyada; memory save; dimaag ki safai. Payoff: fixed sone ka time + 1 ghanta pehle screen band."
+    sources:
+      - {source: "Zaffanello M et al., Front Endocrinol 2024;14:1332114", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10847528/", quote: "During deep sleep, the body produces and releases the most GH."}
+      - {source: "NICHD (NIH), About Sleep", url: "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo", quote: "other stages help you learn information and form memories"}
+      - {source: "IAP Guidelines on Screen Time and Digital Wellness 2022", url: "https://www.indianpediatrics.net/mar2022/235.pdf", quote: "Screens should be switched off 1 hour before bedtime"}
+
+  - id: dhoop-bank
+    pillar: bank
+    cluster: bones
+    status: ready
+    hook: "VITAMIN D KHANE SE MILTA HAI?"
+    idea: "Bahut kam khaano mein Vitamin D; body dhoop se khud banati hai; Vitamin D calcium sokhne mein madad karta hai. Payoff: roz bahar khelna + calcium wala khana."
+    sources:
+      - {source: "NIH ODS, Vitamin D fact sheet", url: "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/", quote: "Very few foods in nature contain vitamin D."}
+      - {source: "NIH ODS, Vitamin D fact sheet", url: "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/", quote: "Vitamin D promotes calcium absorption in the gut"}
+    note: "No minutes-of-sun numbers, no sunscreen advice. Kids Body Club did this as workers; here it's a meter, different script."
+
+  # ------------------------------------------------------------------ by age (blue pill + slider)
+  - id: sleep-by-age-bedtime
+    pillar: by_age
+    cluster: sleep
+    status: ready
+    hook: "6:30 UTHNA HAI TO KITNE BAJE SOYE?"
+    idea: "6-12 saal: 9-12 ghante. 6:30 uthna = 8:30-9:30 tak sona (wake time minus hours, explain in facts.claim). Slider from 6 to 12. Payoff: sone ka alarm + 1 ghanta pehle screen band."
+    sources:
+      - {source: "Paruthi S et al., AASM consensus, J Clin Sleep Med 2016;12(6):785-786", url: "https://jcsm.aasm.org/doi/10.5664/jcsm.5866", quote: "Children 6 to 12 years of age should sleep 9 to 12 hours per 24 hours on a regular basis to promote optimal health."}
+      - {source: "IAP Guidelines on Screen Time and Digital Wellness 2022", url: "https://www.indianpediatrics.net/mar2022/235.pdf", quote: "Screens should be switched off 1 hour before bedtime"}
+
+  - id: screen-time-by-age
+    pillar: by_age
+    cluster: screens
+    status: ready
+    hook: "ROZ KITNA SCREEN TIME THEEK HAI?"
+    idea: "IAP 2022: 5-10 saal 2 ghante se kam, jitna kam utna achha. Myth: 'padhai wala screen count nahi hota' (only use if a verbatim IAP line backs it). Payoff: screen-free khana + sone se 1 ghanta pehle band."
+    sources:
+      - {source: "IAP Guidelines on Screen Time and Digital Wellness, Indian Pediatr 2022;59(3):235-244", url: "https://www.indianpediatrics.net/mar2022/235.pdf", quote: "Limit screen time to less than 2 hours per day; the lesser, the better."}
+      - {source: "IAP Guidelines 2022", url: "https://www.indianpediatrics.net/mar2022/235.pdf", quote: "Screens should be switched off 1 hour before bedtime"}
+
+  - id: play-60-min
+    pillar: by_age
+    cluster: activity
+    status: ready
+    hook: "ROZ KITNA KHELNA ZAROORI HAI?"
+    idea: "WHO: 5-17 saal, roz average 60 minute daudna-koodna. School + tuition ke beech 60 min kaise: 3 x 20. Payoff: shaam ka 'phone nahi, park' slot + weekend cycle."
+    source: "WHO Guidelines on Physical Activity and Sedentary Behaviour, 2020"
+    url: https://www.ncbi.nlm.nih.gov/books/NBK566046/
+    quote: "Children and adolescents should do at least an average of 60 minutes per day of moderate- to vigorous-intensity, mostly aerobic, physical activity, across the week."
+
+  - id: water-by-age
+    pillar: by_age
+    cluster: food
+    status: ready
+    hook: "BACHCHE KO ROZ KITNA PAANI?"
+    idea: "EFSA: 4-8 saal ~1.6 L, 9-13 saal ladke ~2.1 L / ladkiyan ~1.9 L (peene wala). Glass mein gino. Payoff: school bottle khaali aaye + khelne ke baad paani."
+    source: "EFSA NDA Panel 2010, Dietary Reference Values for water (EU Health Promotion Knowledge Gateway)"
+    url: https://knowledge-for-policy.ec.europa.eu/health-promotion-knowledge-gateway/defining-water-recommendations-3_en
+    quote: "4-8 years: 1600 [ml/day]; 9-13 years: males 2100, females 1900 (includes water and other beverages only, not water derived from foods)"
+    note: "Say 'lagbhag' and 'garmi/khel mein zyada'. Re-open the page and copy its exact table wording before writing."
+
+  - id: homework-10-min-rule
+    pillar: by_age
+    cluster: learning
+    status: ready
+    hook: "HOMEWORK ROZ KITNI DER?"
+    idea: "10 minute rule: class 1 = 10 min, class 4 = 40, class 8 = 80. Research rule of thumb, not a medical guideline. Payoff: timer lagao + break mein khelna."
+    source: "Harris Cooper (Duke University) homework research, Duke Today 2006"
+    url: https://today.duke.edu/2006/03/homework.html
+    quote: "add 10 minutes of homework as students progress one grade"
+
+  # ------------------------------------------------------------------ food science
+  - id: dal-nimbu-iron
+    pillar: food_science
+    cluster: blood
+    status: ready
+    hook: "DAL PAR NIMBU KYUN NICHODTE HAIN?"
+    idea: "Iron oxygen le jaata hai; dal/sabzi wala iron (nonheme) Vitamin C ke saath zyada kaam aata hai. Dadi ka nuskha = science. Payoff: dal pe nimbu, chana ke saath tamatar/amla."
+    sources:
+      - {source: "NIH ODS, Iron fact sheet", url: "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/", quote: "Iron is an essential component of hemoglobin, an erythrocyte protein that transfers oxygen from the lungs to the tissues"}
+      - {source: "NIH ODS, Iron fact sheet", url: "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/", quote: "vitamin C (ascorbic acid, which enhances the bioavailability of nonheme iron)"}
+    note: "Kids Body Club did this with workers; here: family at the dinner table, 'dadi ka nuskha ya science?' angle."
+
+  - id: protein-myth
+    pillar: food_science
+    cluster: protein
+    status: ready
+    hook: "PROTEIN SIRF GYM WALON KE LIYE?"
+    idea: "Myth: protein bachchon ke liye bhi zaroori, growth + naye cells. Ghar mein: dal, rajma, chana, doodh, dahi, paneer, anda. Payoff: har khaane mein ek protein wali cheez."
+    sources:
+      - {source: "MedlinePlus (NIH), Protein in diet", url: "https://medlineplus.gov/ency/article/002467.htm", quote: "Protein is also important for growth and development in children, teens, and pregnant women."}
+      - {source: "MedlinePlus (NIH), Protein in diet", url: "https://medlineplus.gov/ency/article/002467.htm", quote: "You need protein in your diet to help your body repair cells and make new ones."}
+    note: "Never a gym angle; grams per day only from ICMR-NIN RDA 2020 (nin.res.in may be blocked in the cloud run)."
+
+  - id: fruit-not-juice
+    pillar: food_science
+    cluster: food
+    status: source_needed
+    hook: "JUICE = PHAL?"
+    idea: "Poora phal vs juice: fibre aur free sugar ka farak. Payoff: tiffin mein kata hua phal."
+    lead: "WHO healthy diet fact sheet: paste its verbatim definition of free sugars (it names fruit juices) before writing."
+
+  # ------------------------------------------------------------------ growth + height (the lead pillar, ~5 a week)
+  - id: height-formula
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "BACHCHE KI HEIGHT KITNI HOGI?"
+    idea: "Midparental (target) height: beta = (mummy + 13 cm + papa) / 2, beti = (papa - 13 cm + mummy) / 2, +/- 8.5 cm range. Twist: where in the range depends on childhood food + health. Payoff: protein har khaane mein + 9-12 h neend. The page's own 133k topic, new script."
+    sources:
+      - {source: "MSD Manual, Height Potential (midparental height)", url: "https://www.msdmanuals.com/medical-calculators/heightpotential.htm", quote: "For boys: add 13 cm (5.12 inches) to the mother's height and average with the father's height."}
+      - {source: "MSD Manual, Height Potential", url: "https://www.msdmanuals.com/medical-calculators/heightpotential.htm", quote: "For girls: subtract 13 cm (5.12 inches) from the father's height and average with the mother's height."}
+      - {source: "MSD Manual, Height Potential", url: "https://www.msdmanuals.com/medical-calculators/heightpotential.htm", quote: "For both girls and boys, 8.5 cm (3.35 inches) on either side of this calculated value (target height)"}
+      - {source: "NCD-RisC, eLife 2016", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961475/", quote: "nutrition and infections during childhood and adolescence are particularly important determinants of height"}
+    sample: niches/the-parent-project/episodes/2026-12-22-bachche-ki-height-kitni-hogi.json
+
+  - id: growth-plates
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "HEIGHT KAB TAK BADHTI HAI?"
+    idea: "Growth plates = haddi ke 'growing ends'. Puberty ke end par band: ladkiyan ~13-15, ladke ~15-17. Band hone ke baad haddi lambi nahi hoti. Isliye bachpan + teenage = khana, neend, khel ka time. No tricks after that."
+    sources:
+      - {source: "KidsHealth (Nemours), Growth plates", url: "https://kidshealth.org/CHOC/en/parents/growth-plates.html", quote: "Growth plates are the areas of new bone growth in children and teens."}
+      - {source: "KidsHealth (Nemours), Growth plates", url: "https://kidshealth.org/CHOC/en/parents/growth-plates.html", quote: "Growth plates usually close near the end of puberty. For girls, this usually is when they're 13–15; for boys, it's when they're 15–17."}
+      - {source: "KidsHealth (Nemours), Growth plates", url: "https://kidshealth.org/CHOC/en/parents/growth-plates.html", quote: "After a growth plate closes, the bones are no longer growing."}
+
+  - id: growth-spurt-2-years
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "GROWTH SPURT KE BAAD KITNA?"
+    idea: "Sabse tez puberty wale growth spurt ke baad bachche average lagbhag 2 saal aur badhte hain; puberty ki age har bachche mein alag (genes, ladka/ladki, body). Payoff: compare mat karo, khana + neend steady rakho."
+    sources:
+      - {source: "Duke Health, Growth plates: what you need to know", url: "https://www.dukehealth.org/blog/growth-plates-what-you-need-know", quote: "Most children grow an average of two years after they have completed their most rapid pubertal growth spurt."}
+      - {source: "Duke Health", url: "https://www.dukehealth.org/blog/growth-plates-what-you-need-know", quote: "The age at which puberty starts is quite variable depending on many factors including race, gender, physique, and genetics."}
+    note: "Comparison anxiety angle ('padosi ka beta lamba kyun?'); no promises."
+
+  - id: india-height-plateau
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "KYA INDIANS AB LAMBE HO RAHE HAIN?"
+    idea: "100 saal ka data: kai deshon mein log kaafi lambe hue; India/Bangladesh jaise South Asia mein badhat ruk si gayi. Genes thoda, par zyaadatar farak bachpan ke khane aur sehat ka. Payoff: thali + bimari mein dhyan."
+    sources:
+      - {source: "NCD-RisC, A century of trends in adult human height, eLife 2016", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961475/", quote: "seems to have plateaued in South Asian countries like Bangladesh and India"}
+      - {source: "NCD-RisC, eLife 2016 (digest)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961475/", quote: "This may be partly due to genetics, but most differences in height between countries have other causes."}
+    note: "Re-open the paper for exact India cm values before putting any number on screen."
+
+  - id: height-nutrition-illness
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "BAAR BAAR BIMAAR BACHCHA, GROWTH PE ASAR?"
+    idea: "Bachpan mein kuposhan ya serious bimariyan = adult height par asar. Parents ka control: bharpoor thali, bimari mein khana-paani, doctor ka checkup, growth chart. No fear: 'dhyan rakhiye', not 'nuksaan ho gaya'."
+    sources:
+      - {source: "NCD-RisC, eLife 2016 (digest)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961475/", quote: "children and adolescents who are malnourished, or who suffer from serious diseases, will generally be shorter as adults"}
+
+  - id: height-genes-myth
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "HEIGHT SIRF GENES SE TAY HOTI HAI?"
+    idea: "Myth ya fact: genes bada role (height bahut heritable), PAR bachpan aur teenage ka khana aur bimariyan bhi important determinants. Parents ka control: thali, neend, bimari mein dhyan. NO 'taller' promise."
+    sources:
+      - {source: "NCD-RisC, A century of trends in adult human height, eLife 2016", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961475/", quote: "Although height is one of the most heritable human traits"}
+      - {source: "NCD-RisC, eLife 2016", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961475/", quote: "nutrition and infections during childhood and adolescence are particularly important determinants of height"}
+    note: "The page's old source tag ('NCD-RisC, eLife 2016'). Talk to parents about 'aapka bachcha'; no percentages; no exercise-makes-taller claims."
+
+  - id: growth-sleep-hormone
+    pillar: growth
+    cluster: growth
+    status: ready
+    hook: "BACHCHE SOTE-SOTE BADHTE HAIN?"
+    idea: "Growth hormone neend mein banta hai, deep sleep mein sabse zyada. Isliye neend kam = growth ki shift adhoori. Payoff: 9-12 ghante + fixed time. No 'taller' promise."
+    sources:
+      - {source: "NICHD (NIH), About Sleep", url: "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo", quote: "Growth hormone, for example, is produced during sleep, and it is essential for growth and development."}
+      - {source: "Zaffanello M et al., Front Endocrinol 2024", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10847528/", quote: "During deep sleep, the body produces and releases the most GH."}
+
+  - id: anaemia-teen-girls
+    pillar: growth
+    cluster: blood
+    status: source_needed
+    hook: "10 SAAL KE BAAD BETI KO ZYADA IRON KYUN?"
+    idea: "Ladkiyon ki iron zaroorat teenage mein badhti hai; NFHS-5 anaemia numbers for adolescent girls. Payoff: iron + Vitamin C wala khana, doctor se Hb check."
+    lead: "NFHS-5 India fact sheet (rchiips.org) for adolescent girls' anaemia %, ICMR-NIN RDA 2020 iron for girls 10-12/13-15. The page's old anaemia reel got 892 views: try a mom-and-daughter scene."

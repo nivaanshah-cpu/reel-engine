@@ -1,0 +1,12 @@
+# What the daily scout studies for The Parent Project. Outliers = views far above that account's usual.
+# The page's own reels come first: the learner compares each new reel with the page's past ones.
+accounts:
+  - {handle: theparentproject.co, why: "own page: 952k height myth-ya-fact, 94.6k Haddi Bank; food/parenting reels flat (335-3.3k)"}
+  - {handle: science.explained.easy, why: "flat 2D Hindi body explainers, median 21.8k, top 810k; big question hook"}
+  - {handle: buddyhealthco, why: "'90% skeleton before teens' 81.6k; nutrients as workers 18.7k"}
+  - {handle: foodpharmer, why: "Hindi food science, 4M-27M; label myths"}
+  - {handle: the_med_mommy, why: "Hindi doctor-mom hooks, 3.9M"}
+  - {handle: dr.ramkumarpaediatrician, why: "parent questions; 'Comment X' gets 1k+ comments"}
+  - {handle: coachtara.superliving, why: "budget protein swaps, median 64k (adapt for kids, never gym)"}
+hashtags: ["#parentingindia", "#hindiparenting", "#kidshealth", "#childgrowth", "#mythvsfact"]
+search_terms: ["bachchon ki growth", "myth ya fact", "bachche ki neend", "screen time bachche", "बच्चों की हड्डियाँ", "kids eyesight myth", "bacchon ka khana"]

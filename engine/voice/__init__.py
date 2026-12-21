@@ -83,6 +83,20 @@ def pitch_up(a, factor):
     return resample_poly(a, up, down).astype(np.float32)
 
 
+def _elevenlabs_unavailable():
+    """Why the ElevenLabs narrator can't run here (no key / host blocked), or None if it can."""
+    if not os.environ.get("ELEVENLABS_API_KEY"):
+        return "no ELEVENLABS_API_KEY"
+    import urllib.request, urllib.error
+    try:
+        urllib.request.urlopen("https://api.elevenlabs.io/v1/models", timeout=10)
+    except urllib.error.HTTPError:
+        return None          # host reachable (401/403 just means this probe sent no key)
+    except Exception as e:
+        return f"api.elevenlabs.io unreachable: {type(e).__name__}"
+    return None
+
+
 class Voices:
     def __init__(self, vcfg, ep, niche):
         self.ep, self.niche, self.cache = ep, niche, {}
@@ -95,6 +109,12 @@ class Voices:
             if preset is None:
                 raise SystemExit(f"voice.narrator={pick!r} but no voice.presets.{pick} in niche.yaml")
             sp["narrator"] = {**sp.get("narrator", {}), **preset}
+            fb = vcfg.get("fallback")
+            if preset.get("provider") == "elevenlabs" and fb and not os.environ.get("REEL_NO_FALLBACK"):
+                why = _elevenlabs_unavailable()
+                if why:
+                    print(f"voice: ElevenLabs not usable here ({why}); using fallback narrator {fb!r}")
+                    sp["narrator"] = {**sp.get("narrator", {}), **vcfg["presets"][fb]}
         for who, o in (ep.get("voices") or {}).items():  # per-episode overrides
             sp[who] = {**sp.get(who, {}), **o}
         self.vcfg = {**vcfg, "speakers": sp}

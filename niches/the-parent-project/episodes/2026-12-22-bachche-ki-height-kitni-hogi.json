@@ -1,0 +1,491 @@
+{
+ "id": "2026-12-22-bachche-ki-height-kitni-hogi",
+ "niche": "the-parent-project",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "height-formula",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "question",
+  "angle": "calculator",
+  "visual": "toon2d_family_stage",
+  "pillar": "growth"
+ },
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "stage_dark",
+   "camera": "push_in",
+   "characters": [
+    {
+     "who": "papa",
+     "pose": "thinking",
+     "pos": 240,
+     "look": "pari",
+     "scale": 0.68
+    },
+    {
+     "who": "pari",
+     "pose": "idle",
+     "pos": 780,
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "BACHCHE KI",
+      "HEIGHT",
+      "KITNI HOGI?"
+     ],
+     "hi": [
+      "HEIGHT"
+     ],
+     "y": 380,
+     "size": 96,
+     "t0": 0.05,
+     "word_step": 0.1
+    },
+    {
+     "type": "ruler",
+     "x": 990,
+     "y0": 1330,
+     "y1": 820,
+     "mark": 0.62,
+     "t0": 1.0
+    },
+    {
+     "type": "pill",
+     "text": "UMAR 6-14",
+     "y": 1430,
+     "color": "#2F6FEB",
+     "t0": 1.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "आपके बच्चे की हाइट, बड़े होकर कितनी होगी?",
+     "caption": "Aapke bachche ki height bade hokar kitni hogi?",
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "एक आसान फ़ॉर्मूला देखिए।",
+     "caption": "Ek aasaan formula dekhiye.",
+     "no_caption": true
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": 250,
+     "look": "camera",
+     "scale": 0.85
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "BETA"
+    },
+    {
+     "type": "pill",
+     "text": "MUMMY + 13 CM",
+     "x": 720,
+     "y": 860,
+     "color": "#2F6FEB",
+     "t0": 0.4,
+     "fact": "mph"
+    },
+    {
+     "type": "pill",
+     "text": "+ PAPA",
+     "x": 720,
+     "y": 960,
+     "color": "#2F6FEB",
+     "t0": 2.2,
+     "fact": "mph"
+    },
+    {
+     "type": "big",
+     "text": "÷ 2",
+     "x": 720,
+     "y": 1160,
+     "size": 120,
+     "color": "#C6F432",
+     "t0": 3.0,
+     "fact": "mph"
+    },
+    {
+     "type": "source",
+     "text": "MSD Manual · Height Potential",
+     "t0": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "बेटे के लिए: मम्मी की हाइट में तेरह सेंटीमीटर जोड़िए, फिर पापा के साथ औसत।",
+     "caption": "Bete ke liye: mummy ki height mein 13 cm jodiye, phir papa ke saath average.",
+     "highlight": [
+      "13",
+      "average"
+     ],
+     "fact": "mph"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "idle",
+     "pos": 250,
+     "look": "camera",
+     "scale": 0.85
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "BETI"
+    },
+    {
+     "type": "pill",
+     "text": "PAPA − 13 CM",
+     "x": 720,
+     "y": 860,
+     "color": "#1F8A5B",
+     "t0": 0.4,
+     "fact": "mph"
+    },
+    {
+     "type": "pill",
+     "text": "+ MUMMY",
+     "x": 720,
+     "y": 960,
+     "color": "#1F8A5B",
+     "t0": 1.8,
+     "fact": "mph"
+    },
+    {
+     "type": "big",
+     "text": "÷ 2",
+     "x": 720,
+     "y": 1160,
+     "size": 120,
+     "color": "#C6F432",
+     "t0": 2.4,
+     "fact": "mph"
+    },
+    {
+     "type": "source",
+     "text": "MSD Manual · Height Potential",
+     "t0": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "बेटी के लिए: पापा की हाइट से तेरह घटाइए, फिर मम्मी के साथ औसत।",
+     "caption": "Beti ke liye: papa ki height se 13 ghataiye, phir mummy ke saath average.",
+     "highlight": [
+      "13",
+      "average."
+     ],
+     "fact": "mph"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "shrug",
+     "pos": 300,
+     "look": "camera",
+     "scale": 0.85
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 3,
+     "text": "± 8.5 CM"
+    },
+    {
+     "type": "ruler",
+     "x": 800,
+     "y0": 1330,
+     "y1": 760,
+     "mark": 0.55,
+     "text": "± 8.5 cm",
+     "t0": 0.3,
+     "fact": "mph-range"
+    },
+    {
+     "type": "source",
+     "text": "MSD Manual · Height Potential",
+     "t0": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "ये अंदाज़ा है: असली हाइट, साढ़े आठ सेंटीमीटर ऊपर-नीचे हो सकती है।",
+     "caption": "Ye andaaza hai: asli height 8.5 cm upar-neeche ho sakti hai.",
+     "highlight": [
+      "andaaza",
+      "8.5"
+     ],
+     "fact": "mph-range"
+    }
+   ]
+  },
+  {
+   "bg": "stage_blue",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "mummy",
+     "pose": "pointing",
+     "pos": 300,
+     "look": "camera",
+     "scale": 0.85
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 4,
+     "text": "TWIST"
+    },
+    {
+     "type": "icon",
+     "icon": "plate",
+     "label": "KHANA",
+     "x": 760,
+     "y": 850,
+     "r": 75,
+     "ring": "#C6F432",
+     "icon_color": "#FFB224",
+     "t0": 1.4
+    },
+    {
+     "type": "icon",
+     "icon": "heart",
+     "label": "SEHAT",
+     "x": 760,
+     "y": 1130,
+     "r": 75,
+     "ring": "#C6F432",
+     "icon_color": "#FF8A8A",
+     "t0": 2.4
+    },
+    {
+     "type": "source",
+     "text": "NCD-RisC, eLife 2016",
+     "t0": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "और रेंज में बच्चा कहाँ पहुँचे, उसमें खाना और सेहत, बड़ा रोल निभाते हैं।",
+     "caption": "Aur range mein bachcha kahaan pahunche, usmein khana aur sehat bada role nibhaate hain.",
+     "highlight": [
+      "khana",
+      "sehat"
+     ],
+     "fact": "nutrition"
+    }
+   ]
+  },
+  {
+   "bg": "sky_bright",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "papa",
+     "pose": "happy",
+     "pos": 110,
+     "expr": "happy",
+     "look": "camera",
+     "scale": 0.6
+    },
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 960,
+     "expr": "happy",
+     "look": "camera",
+     "scale": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  HAR KHAANE MEIN PROTEIN",
+     "y": 600,
+     "color": "#2F6FEB",
+     "t0": 0.9,
+     "fact": "protein"
+    },
+    {
+     "type": "pill",
+     "text": "2  9-12 GHANTE NEEND",
+     "y": 690,
+     "color": "#1F8A5B",
+     "t0": 2.6,
+     "fact": "sleep"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "GENES + THALI",
+      "+ NEEND"
+     ],
+     "y": 930,
+     "angle": -6,
+     "t0": 4.0,
+     "x": 570
+    },
+    {
+     "type": "cta",
+     "text": "KISI PARENT KO",
+     "keyword": "BHEJIYE",
+     "y": 1620,
+     "color": "#2F6FEB",
+     "t0": 5.0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो दो चीज़ें: हर खाने में प्रोटीन, और रोज़ नौ से बारह घंटे नींद।",
+     "caption": "To do cheezein: har khaane mein protein, aur roz 9 se 12 ghante neend.",
+     "highlight": [
+      "protein,",
+      "neend."
+     ],
+     "fact": [
+      "protein",
+      "sleep"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "ये किसी पेरेंट को भेजिए।",
+     "caption": "Ye kisi parent ko bhejiye.",
+     "highlight": [
+      "bhejiye."
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "mph",
+   "claim": "Target (midparental) height: boys = (mother's height + 13 cm + father's height) / 2; girls = (father's height - 13 cm + mother's height) / 2.",
+   "source": "MSD Manual, Height Potential: A Child's Target Height Based on Midparental Height",
+   "url": "https://www.msdmanuals.com/medical-calculators/heightpotential.htm",
+   "quote": "For boys: add 13 cm (5.12 inches) to the mother's height and average with the father's height."
+  },
+  {
+   "id": "mph-range",
+   "claim": "About 8.5 cm either side of the target is the likely range of adult height (shown as 'upar-neeche 8.5 cm tak').",
+   "source": "MSD Manual, Height Potential",
+   "url": "https://www.msdmanuals.com/medical-calculators/heightpotential.htm",
+   "quote": "For both girls and boys, 8.5 cm (3.35 inches) on either side of this calculated value (target height)"
+  },
+  {
+   "id": "nutrition",
+   "claim": "Nutrition and infections in childhood and adolescence are important determinants of height (shown as 'khana aur sehat bada role').",
+   "source": "NCD Risk Factor Collaboration, A century of trends in adult human height, eLife 2016",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961475/",
+   "quote": "nutrition and infections during childhood and adolescence are particularly important determinants of height"
+  },
+  {
+   "id": "protein",
+   "claim": "Protein is important for growth and development in children.",
+   "source": "MedlinePlus (US NIH), Protein in diet",
+   "url": "https://medlineplus.gov/ency/article/002467.htm",
+   "quote": "Protein is also important for growth and development in children, teens, and pregnant women."
+  },
+  {
+   "id": "sleep",
+   "claim": "Children 6-12 should sleep 9-12 hours per 24 hours.",
+   "source": "Paruthi S et al., AASM consensus, J Clin Sleep Med 2016",
+   "url": "https://jcsm.aasm.org/doi/10.5664/jcsm.5866",
+   "quote": "Children 6 to 12 years of age should sleep 9 to 12 hours per 24 hours on a regular basis to promote optimal health."
+  }
+ ],
+ "caption": {
+  "text": "What if you could estimate how tall your child might be, using just your own heights?\n\nDoctors use a simple estimate called midparental (target) height. For a son: add 13 cm to the mother's height and average it with the father's. For a daughter: subtract 13 cm from the father's height and average it with the mother's. The child's adult height usually lands within about 8.5 cm on either side of that number (MSD Manual).\n\nIn this video, we walk through the formula and the twist: genes set the range, but where a child lands inside it also depends on childhood nutrition and health (NCD-RisC, eLife 2016).\n\nAaj ki 2 cheezein:\n1. Har khaane mein protein\n2. Roz 9-12 ghante neend\n\nIt's an estimate, not a promise. If you're worried about your child's growth, talk to their paediatrician.\n\n[Child height prediction, midparental height, target height calculator, how tall will my child be, child growth, height genetics, childhood nutrition, sleep and growth]",
+  "hashtags": [
+   "#ChildGrowth",
+   "#ParentingIndia",
+   "#ChildDevelopment",
+   "#ChildNutrition",
+   "#HealthyKids"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
