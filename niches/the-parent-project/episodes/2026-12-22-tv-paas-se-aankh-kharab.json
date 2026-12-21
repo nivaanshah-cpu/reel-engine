@@ -1,0 +1,485 @@
+{
+ "id": "2026-12-22-tv-paas-se-aankh-kharab",
+ "niche": "the-parent-project",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "eyes-myth-ya-fact",
+ "features": {
+  "topic_cluster": "eyes",
+  "hook_style": "question",
+  "angle": "myth",
+  "visual": "toon2d_family_stage",
+  "pillar": "myth_ya_fact"
+ },
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "stage_dark",
+   "camera": "push_in",
+   "characters": [
+    {
+     "who": "mummy",
+     "pose": "facepalm",
+     "pos": 270,
+     "look": "chhotu",
+     "scale": 0.78
+    },
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": 760,
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "TV PAAS SE",
+      "DEKHNE SE",
+      "AANKH KHARAB?"
+     ],
+     "hi": [
+      "AANKH",
+      "KHARAB?"
+     ],
+     "y": 430,
+     "t0": 0.05,
+     "word_step": 0.1,
+     "size": 96
+    },
+    {
+     "type": "pill",
+     "text": "UMAR 6-14",
+     "y": 1430,
+     "color": "#2F6FEB",
+     "t0": 1.6
+    },
+    {
+     "type": "icon",
+     "icon": "tv",
+     "x": 930,
+     "y": 1220,
+     "r": 80,
+     "ring": "#8FD3FF",
+     "icon_color": "#8FD3FF",
+     "t0": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "टीवी पास से देखने से, आँखें खराब होती हैं?",
+     "caption": "TV paas se dekhne se aankhein kharab hoti hain?",
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "तीन बातें। मिथ या फ़ैक्ट?",
+     "caption": "Teen baatein. Myth ya fact?",
+     "no_caption": true
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": 300,
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "TV PAAS SE"
+    },
+    {
+     "type": "icon",
+     "icon": "tv",
+     "label": "PAAS SE TV",
+     "x": 790,
+     "y": 930,
+     "r": 90,
+     "ring": "#8FD3FF",
+     "icon_color": "#8FD3FF",
+     "t0": 0.2
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "MYTH"
+     ],
+     "x": 760,
+     "y": 1250,
+     "angle": -8,
+     "size": 80,
+     "color": "#E5484D",
+     "ink": "#FFFFFF",
+     "t0": 3.3
+    },
+    {
+     "type": "source",
+     "text": "AAO · Five vision myths",
+     "t0": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पास से देखने पर आँखें थक सकती हैं, सिर दुख सकता है। पर नुकसान नहीं होता।",
+     "caption": "Paas se dekhne par aankhein thak sakti hain, sir dukh sakta hai. Par nuksaan nahi hota.",
+     "highlight": [
+      "nuksaan",
+      "nahi"
+     ],
+     "fact": "tv-close"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": 300,
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "GAJAR = CHASHMA OFF?"
+    },
+    {
+     "type": "icon",
+     "icon": "carrot",
+     "label": "GAJAR",
+     "x": 790,
+     "y": 930,
+     "r": 90,
+     "ring": "#FF9F43",
+     "icon_color": "#FF9F43",
+     "t0": 0.2
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "MYTH"
+     ],
+     "x": 760,
+     "y": 1250,
+     "angle": 6,
+     "size": 80,
+     "color": "#E5484D",
+     "ink": "#FFFFFF",
+     "t0": 2.3
+    },
+    {
+     "type": "source",
+     "text": "AAO · Five vision myths",
+     "t0": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "गाजर अच्छी है, पर चश्मा नहीं उतारती।",
+     "caption": "Gajar achhi hai, par chashma nahi utaarti.",
+     "highlight": [
+      "chashma"
+     ],
+     "fact": "carrot"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "shrug",
+     "pos": 300,
+     "look": "camera"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 3,
+     "text": "KAM ROSHNI MEIN PADHNA"
+    },
+    {
+     "type": "icon",
+     "icon": "book",
+     "label": "KAM ROSHNI",
+     "x": 790,
+     "y": 930,
+     "r": 90,
+     "ring": "#9B8CFF",
+     "icon_color": "#FFD66B",
+     "t0": 0.2
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "YE BHI MYTH"
+     ],
+     "x": 740,
+     "y": 1250,
+     "angle": -6,
+     "size": 72,
+     "color": "#E5484D",
+     "ink": "#FFFFFF",
+     "t0": 2.0
+    },
+    {
+     "type": "source",
+     "text": "AAO · Five vision myths",
+     "t0": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "कम रोशनी में पढ़ने से भी, आँखों को नुकसान नहीं होता।",
+     "caption": "Kam roshni mein padhne se bhi aankhon ko nuksaan nahi hota.",
+     "highlight": [
+      "nuksaan"
+     ],
+     "fact": "dim-light"
+    }
+   ]
+  },
+  {
+   "bg": "stage_blue",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "mummy",
+     "pose": "surprised",
+     "pos": 540,
+     "look": "camera",
+     "scale": 0.9
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 4,
+     "text": "ASLI WAJAH"
+    },
+    {
+     "type": "icon",
+     "icon": "sun",
+     "label": "BAHAR KAM KHELNA",
+     "x": 250,
+     "y": 900,
+     "r": 80,
+     "ring": "#E5484D",
+     "icon_color": "#FFE066",
+     "t0": 1.6
+    },
+    {
+     "type": "icon",
+     "icon": "phone",
+     "label": "BAHUT PAAS SE",
+     "x": 830,
+     "y": 900,
+     "r": 80,
+     "ring": "#E5484D",
+     "icon_color": "#FF8A8A",
+     "t0": 3.0
+    },
+    {
+     "type": "source",
+     "text": "Johns Hopkins Medicine · 2026",
+     "t0": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "चश्मे का नंबर बढ़ने की असली वजह: बाहर कम खेलना, और किताब, फ़ोन, आँखों के बहुत पास।",
+     "caption": "Chashme ka number badhne ki asli wajah: bahar kam khelna, aur kitaab-phone aankhon ke bahut paas.",
+     "highlight": [
+      "asli",
+      "bahar",
+      "paas."
+     ],
+     "fact": "myopia-outdoor"
+    }
+   ]
+  },
+  {
+   "bg": "sky_bright",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "mummy",
+     "pose": "happy",
+     "pos": 150,
+     "expr": "happy",
+     "look": "camera",
+     "scale": 0.6
+    },
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": 930,
+     "expr": "happy",
+     "look": "camera",
+     "scale": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 CHEEZEIN",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  ROZ BAHAR KHELO",
+     "y": 600,
+     "color": "#2F6FEB",
+     "t0": 0.9,
+     "fact": "myopia-outdoor"
+    },
+    {
+     "type": "pill",
+     "text": "2  KITAAB-PHONE THODA DOOR",
+     "y": 690,
+     "color": "#1F8A5B",
+     "t0": 2.2,
+     "fact": "myopia-outdoor"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "AANKHON KA DOST:",
+      "BAHAR KA KHEL"
+     ],
+     "y": 920,
+     "angle": -6,
+     "t0": 3.6
+    },
+    {
+     "type": "cta",
+     "text": "KISI PARENT KO",
+     "keyword": "BHEJIYE",
+     "y": 1620,
+     "color": "#2F6FEB",
+     "t0": 4.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो दो चीज़ें: रोज़ बाहर खेलो, और किताब-फ़ोन थोड़ा दूर।",
+     "caption": "To do cheezein: roz bahar khelo, aur kitaab-phone thoda door.",
+     "highlight": [
+      "bahar",
+      "door."
+     ],
+     "fact": "myopia-outdoor"
+    },
+    {
+     "speaker": "narrator",
+     "text": "ये किसी पेरेंट को भेजिए।",
+     "caption": "Ye kisi parent ko bhejiye.",
+     "highlight": [
+      "bhejiye."
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "tv-close",
+   "claim": "Sitting very close to the TV may cause eye strain or a headache but does not damage children's vision.",
+   "source": "American Academy of Ophthalmology, Five vision myths",
+   "url": "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+   "quote": "it will not damage vision in children or adults"
+  },
+  {
+   "id": "carrot",
+   "claim": "Eating carrots does not improve vision or remove the need for glasses.",
+   "source": "American Academy of Ophthalmology, Five vision myths",
+   "url": "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+   "quote": "it won't improve your vision or keep you from needing glasses or contacts"
+  },
+  {
+   "id": "dim-light",
+   "claim": "Reading in dim light does not harm the eyes.",
+   "source": "American Academy of Ophthalmology, Five vision myths",
+   "url": "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+   "quote": "It does not harm your eyes to read in dim light."
+  },
+  {
+   "id": "myopia-outdoor",
+   "claim": "Lack of outdoor time and a shorter reading distance drive the progression of nearsightedness (the 'number' going up), not dim light. The payoff turns this into: play outside daily, keep books/phones a bit farther away.",
+   "source": "Johns Hopkins Medicine, Six children's eye health misconceptions demystified (June 2026)",
+   "url": "https://www.hopkinsmedicine.org/news/articles/2026/06/childrens-eye-health-misconceptions",
+   "quote": "it is the lack of outdoor time and a decrease in reading distance causing the progression, and not the dim lighting"
+  }
+ ],
+ "caption": {
+  "text": "What if sitting close to the TV isn't what's hurting your child's eyes at all?\n\nSitting very close to the TV can tire the eyes or give a headache, but it does not damage children's vision. Carrots are good food, but they won't take your child's glasses off. And reading in dim light doesn't harm the eyes either (American Academy of Ophthalmology).\n\nIn this video, we bust three common eye myths and look at what Johns Hopkins Medicine points to instead: too little time outdoors, and books or phones held too close, push a child's glasses number up.\n\nAaj ki 2 cheezein:\n1. Roz bahar khelo\n2. Kitaab aur phone thoda door\n\nIf your child squints a lot or already wears glasses, get their eyes checked regularly.\n\n[Kids eyesight, eye myths, screen time for kids, myopia in children, outdoor play, carrots and eyesight, reading in dim light, child eye health]",
+  "hashtags": [
+   "#ChildEyeHealth",
+   "#ParentingIndia",
+   "#ScreenTime",
+   "#MythVsFact",
+   "#ChildDevelopment"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

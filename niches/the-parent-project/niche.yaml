@@ -1,0 +1,92 @@
+# Niche pack: "The Parent Project" (@theparentproject.co), an existing page run from its own copy of this repo
+# (docs/PARENT_PROJECT_HANDOFF.md). Not linked to Kazoom, ever (Nivaan, 2026-12-21): no brand cues, no disclosure,
+# but every fact still sourced on screen and no health/effect claims.
+#
+# What the page is: Hindi/Hinglish growth-and-health science for Indian parents of kids 6-14, explained by a flat
+# 2D family on a dark spotlight stage. Its signature (studied live on the account, 30 reels, 2026-12-19):
+#   - "MYTH YA FACT" numbered chapters (the format of its 952k-view reel) and "<X> Bank" meters (Haddi Bank 94.6k)
+#   - small word-by-word captions in the top third (spoken word white, previous word grey)
+#   - blue age pill ("UMAR 6-14"), lime "2 CHEEZEIN / LAST MEIN" lock badge as the open loop
+#   - on-screen source tag on every fact; dark stage -> bright sky for the payoff; tilted lime stamp
+#   - caption = English SEO paragraph + [bracketed keywords] + 5 hashtags
+# Changes vs the page's old reels: under 40 s (Nivaan's rule, old ones ran 48-56 s), a clear "send this to a
+# parent" ending (the 952k reel's 10.1k sends were its engine), and parent-first topics (the height hits pulled
+# teens who comment their own height and don't follow). Height is capped, see `mix` below.
+name: "The Parent Project"
+handle: "@theparentproject.co"
+secrets_prefix: TPP                # GitHub secrets IG_USER_ID_TPP, IG_TOKEN_TPP (in the page's own copy of the repo)
+language: hi
+audience: >-
+  Indian parents (mostly moms 28-42, metros, Hindi/Hinglish) of kids 6-14, who save and forward. Kids and teens
+  watch too, so every reel talks about "aapka bachcha" and works for a kid watching with a parent. Never the
+  viewer's own looks, weight or height; never fear or shame.
+promise: "Bachchon ki growth aur health ka ek sach, 40 second se kam mein. Myth ya fact, source screen par."
+post_time_ist: "20:00"             # 30 min after Kids Body Club, in case both ever run from one repo
+max_duration_s: 38                 # hard cap for every page is under 40 s (engine HARD_MAX_S)
+templates: [story_2d]
+brand_link: null                   # not a Kazoom page: Kazoom never appears (rules.yaml)
+# Nivaan's repo keeps this page OFF. The Parent Project's own copy turns it on with pages.yaml
+# (run: [the-parent-project]), so nobody edits this file to go live. See docs/PARENT_PROJECT_HANDOFF.md.
+enabled: false
+publish: false
+# Content mix, read by the writer (engine/writer/GUIDE.md): what each week looks like.
+mix:
+  per_week: 7
+  pillars:
+    myth_ya_fact: 2        # "MYTH YA FACT" chapters, 2-3 myths per reel (eyes, food, sleep, screens)
+    bank: 1                # "<X> Bank" meter explainer (Haddi Bank, Neend Bank, Dhoop Bank)
+    by_age: 2              # one number by age, blue age pill + slider (sleep, screens, water, play)
+    food_science: 1        # why Indian food habits work (dal + nimbu, doodh-dahi, thali)
+    growth: 1              # growth science for parents; height only as an honest myth-bust, max 1 a week
+  height_max_per_week: 1
+# First week, in this order, from the day the page goes live (no start date = run in order).
+arc:
+  name: tpp-week-1
+  start: null
+  days: [eyes-myth-ya-fact, haddi-bank, sleep-by-age-bedtime, dal-nimbu-iron, screen-time-by-age, height-genes-myth, play-60-min]
+voice:
+  provider: kokoro
+  kokoro: {voice: hf_beta, speed: 1.0, lang: hi}
+  # ElevenLabs is the page's voice (the account has a plan). Paste the voice id you like from your ElevenLabs
+  # "My Voices" into eleven_female (or eleven_male) below, and keep narrator on it.
+  # If ELEVENLABS_API_KEY is missing or api.elevenlabs.io is blocked, the build uses `fallback` instead of failing.
+  narrator: eleven_female
+  fallback: veena_female
+  presets:
+    eleven_female: {provider: elevenlabs, elevenlabs: {voice_id: 1qEiC6qsybMkmnNdVMbK, label: monika, model: eleven_multilingual_v2, stability: 0.45, style: 0.3, speed: 1.06}}
+    eleven_male: {provider: elevenlabs, elevenlabs: {voice_id: zT03pEAEi0VHKciJODfn, label: raju, model: eleven_multilingual_v2, stability: 0.45, style: 0.3, speed: 1.06}}
+    veena_female: {provider: veena, veena: {speaker: maitri, takes: 2}}       # free; clearer, higher than KBC's Kavya
+    veena_male: {provider: veena, veena: {speaker: agastya, takes: 2}}        # free; deep
+    kokoro_female: {provider: kokoro, kokoro: {voice: hf_beta, speed: 1.04}}  # free, fast, robotic (tests only)
+  pause_s: {after_hook: 0.3, between: 0.2, end: 1.4}
+music: {bpm: 98, gain: 0.15, style: playful}
+visuals:
+  scene_renderer: engine.visuals.toon2d
+  scene_defaults: {bg: stage_dark, captions: top, caption_y: 470}
+captions: {style: top_words, max_chars: 18}
+format:   # what every episode carries (writer guide + check rely on these)
+  length_s: [30, 38]
+  chapters: true                         # numbered chapter pills ("1 MYTH YA FACT"), 2-3 per episode
+  open_loop: ["2 CHEEZEIN", "LAST MEIN"] # lock badge from the first second until the payoff
+  age_pill: true                         # blue "UMAR 6-14" pill in the hook scene
+  payoff_bg: sky_bright                  # dark stage -> bright sky when the answer lands
+  stamp: true                            # tilted lime stamp line on the payoff
+  source_tag: true                       # every fact shows its source on screen while it is spoken
+  cast: [mummy, chhotu, pari, papa]      # the family on stage; kids are cartoons, never real children
+brand:
+  palette:
+    accent: "#C6F432"      # lime: stamp, lock badge, chapter numbers
+    header: "#2F6FEB"      # bright blue: age pill, chapter pills
+    card: "#FFF8EA"
+    ink: "#10151F"
+    muted: "#7A6F63"
+    highlight: "#FFD23F"   # question/hook key words
+    myth: "#E5484D"        # red MYTH verdict
+    fact: "#1F8A5B"        # green FACT verdict
+  fonts: {display: Poppins-Black.ttf, bold: Poppins-ExtraBold.ttf, body: Mukta-Bold.ttf}
+cta:
+  # The page never used comment keywords; its reach came from sends. End line: "kisi parent ko bhejiye".
+  send: "BHEJIYE"
+  save: "SAVE"
+  comment: null
+hashtags_pool: ["#ParentingIndia", "#ChildDevelopment", "#ChildNutrition", "#ChildHealth", "#BoneHealth", "#MythVsFact", "#ScreenTime", "#ChildEyeHealth", "#HealthyKids"]   # page style: 5 CamelCase tags
