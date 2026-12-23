@@ -1,0 +1,389 @@
+{
+ "id": "2026-12-24-growth-ke-liye-kitna-soyein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "sleep-growth-hormone",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "question",
+  "angle": "age_chart",
+  "visual": "night_clock_charge"
+ },
+ "source_signal": {
+  "reason": "Week 1 plan pick for the day (growth cluster); hours by age is a save-worthy chart."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "GROWTH KE LIYE",
+      "KITNA",
+      "SOYEIN?"
+     ],
+     "hi": [
+      "KITNA"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "ग्रोथ के लिए कितना सोएँ?",
+     "caption": "Growth ke liye kitna soyein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "पहले जानो, रात को बॉडी क्या करती है।",
+     "caption": "Pehle jaano, raat ko body kya karti hai.",
+     "highlight": [
+      "raat"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.56
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "RAAT KO CHARGING"
+    },
+    {
+     "type": "clock",
+     "x": 420,
+     "y": 880,
+     "r": 150,
+     "from": 21,
+     "to": 30,
+     "sweep": 4.5,
+     "label": "NEEND",
+     "label_size": 34,
+     "t0": 0.3
+    },
+    {
+     "type": "meter",
+     "label": "BODY",
+     "x": 800,
+     "y": 1010,
+     "w": 250,
+     "h": 400,
+     "v0": 0.12,
+     "v1": 0.95,
+     "ramp": [
+      0.8,
+      6.0
+     ],
+     "show_pct": false,
+     "t0": 0.4
+    },
+    {
+     "type": "source",
+     "text": "NICHD (NIH), About Sleep",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "जैसे फ़ोन रात को चार्ज होता है, वैसे ही नींद में बॉडी तैयार होती है।",
+     "caption": "Jaise phone raat ko charge hota hai, waise hi neend mein body taiyaar hoti hai.",
+     "highlight": [
+      "charge"
+     ],
+     "fact": "sleep-repair"
+    },
+    {
+     "speaker": "narrator",
+     "text": "नींद में बॉडी, बढ़ने का सिग्नल भी बनाती है।",
+     "caption": "Neend mein body, badhne ka signal bhi banati hai.",
+     "highlight": [
+      "signal"
+     ],
+     "fact": "sleep-gh"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "KITNE GHANTE?"
+    },
+    {
+     "type": "pill",
+     "text": "6-12 SAAL",
+     "y": 760,
+     "color": "#FF6B5B",
+     "t0": 0.2,
+     "size": 50
+    },
+    {
+     "type": "big",
+     "text": "9-12 GHANTE",
+     "y": 930,
+     "size": 124,
+     "color": "#FFC93C",
+     "t0": 1.4,
+     "fact": "aasm-kids"
+    },
+    {
+     "type": "pill",
+     "text": "13-18 SAAL",
+     "y": 1110,
+     "color": "#FF6B5B",
+     "t0": 2.8,
+     "size": 50
+    },
+    {
+     "type": "big",
+     "text": "8-10 GHANTE",
+     "y": 1280,
+     "size": 124,
+     "color": "#FFC93C",
+     "t0": 3.9,
+     "fact": "aasm-teens"
+    },
+    {
+     "type": "source",
+     "text": "AASM 2016 (sleep doctors)",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "छह से बारह साल के हो? नौ से बारह घंटे।",
+     "caption": "6 se 12 saal ke ho? 9 se 12 ghante.",
+     "highlight": [
+      "9",
+      "12"
+     ],
+     "fact": "aasm-kids"
+    },
+    {
+     "speaker": "narrator",
+     "text": "तेरह से अठारह? आठ से दस घंटे।",
+     "caption": "13 se 18? 8 se 10 ghante.",
+     "highlight": [
+      "8",
+      "10"
+     ],
+     "fact": "aasm-teens"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 420,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    },
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 680,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  SONE KA EK FIX TIME",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 5.5
+    },
+    {
+     "type": "pill",
+     "text": "2  PHONE 1 GHANTA PEHLE BAND",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 6.9,
+     "fact": "iap-screen"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "PHONE BHI SOYE,",
+      "TUM BHI SO JAO!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 8.0
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 8.9
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हाइट कितनी, ये ज़्यादातर जीन्स तय करते हैं। पर बढ़ती बॉडी को पूरी नींद चाहिए।",
+     "caption": "Height kitni, ye zyaadatar genes tay karte hain. Par badhti body ko poori neend chahiye.",
+     "highlight": [
+      "genes",
+      "poori",
+      "neend"
+     ],
+     "fact": [
+      "medline-genes",
+      "aasm-kids",
+      "sleep-gh"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "तो सोने का एक टाइम रखो, और एक घंटा पहले फ़ोन बंद!",
+     "caption": "To sone ka ek time rakho, aur ek ghanta pehle phone band!",
+     "highlight": [
+      "ek",
+      "time",
+      "phone",
+      "band"
+     ],
+     "fact": "iap-screen"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें ग्रोथ, पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "sleep-gh",
+   "claim": "Growth hormone is produced during sleep and is essential for growth (said on screen as 'badhne ka signal').",
+   "source": "NICHD (NIH), About Sleep",
+   "url": "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo",
+   "quote": "Growth hormone, for example, is produced during sleep, and it is essential for growth and development."
+  },
+  {
+   "id": "sleep-repair",
+   "claim": "During sleep the body makes hormones that help it grow and repair; the phone-charging line is an everyday comparison for this.",
+   "source": "NICHD (NIH), About Sleep",
+   "url": "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo",
+   "quote": "the body produces hormones that help the body grow and, throughout life, build muscle, fight illnesses"
+  },
+  {
+   "id": "aasm-kids",
+   "claim": "Children 6-12 should sleep 9-12 hours.",
+   "source": "Paruthi S et al., AASM consensus, J Clin Sleep Med 2016",
+   "url": "https://jcsm.aasm.org/doi/10.5664/jcsm.5866",
+   "quote": "Children 6 to 12 years of age should sleep 9 to 12 hours per 24 hours on a regular basis to promote optimal health."
+  },
+  {
+   "id": "aasm-teens",
+   "claim": "Teenagers 13-18 should sleep 8-10 hours.",
+   "source": "Paruthi S et al., AASM consensus, J Clin Sleep Med 2016",
+   "url": "https://jcsm.aasm.org/doi/10.5664/jcsm.5866",
+   "quote": "Teenagers 13 to 18 years of age should sleep 8 to 10 hours per 24 hours on a regular basis to promote optimal health."
+  },
+  {
+   "id": "medline-genes",
+   "claim": "About 80 percent of height is determined by inherited DNA variations.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "Scientists estimate that about 80 percent of an individual’s height is determined by the DNA sequence variations they have inherited"
+  },
+  {
+   "id": "iap-screen",
+   "claim": "Screens off 1 hour before bedtime.",
+   "source": "IAP Guidelines on Screen Time and Digital Wellness, Indian Pediatr 2022",
+   "url": "https://www.indianpediatrics.net/mar2022/235.pdf",
+   "quote": "Screens should be switched off 1 hour before bedtime"
+  }
+ ],
+ "caption": {
+  "text": "Growth ke liye kitna soyein? 🌙\n\nSleep by age (AASM):\n6-12 saal: 9-12 ghante\n13-18 saal: 8-10 ghante\n\nWhy it matters: growth hormone, the body's \"time to grow\" signal, is produced during sleep. How tall you get is still mostly genes (about 80%), and extra sleep doesn't add extra inches. But a growing body needs its full night.\n\nAaj se 2 kaam:\n1. Sone ka ek fix time\n2. Sone se 1 ghanta pehle phone band\n\nTrouble sleeping, or worried about growth? Talk to your paediatrician.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: NICHD (NIH), About Sleep; AASM consensus, J Clin Sleep Med 2016; MedlinePlus Genetics (NIH); Indian Academy of Pediatrics screen time guidelines.\n\n[kids sleep hours by age, bachche kitna soye, growth and sleep, bedtime routine for kids]",
+  "hashtags": [
+   "#growthworks",
+   "#kidsgrowth",
+   "#kidssleep",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
