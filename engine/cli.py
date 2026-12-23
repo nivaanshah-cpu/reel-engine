@@ -3,7 +3,8 @@
   plan      --niche N            today's brief: scout outliers, learnings, topic candidates (for the writer)
   check     EPISODE.json [--online]   fact + claim + format gate
   build     EPISODE.json [--stills]   render reel.mp4, cover.jpg, caption.txt into output/
-  review    EPISODE.json         upload the build to a private GitHub pre-release + open the approval PR
+            [--saved-voice]   use the voice track committed with the episode instead of the TTS model
+  review    EPISODE.json         commit the episode + its voice track and open the approval PR
   scout-ingest FILE.json --niche N    validate + store a scout report (from the laptop browser task)
   scout-graph  [--niche N]       pull watched accounts via IG Graph API business_discovery
   hooks     [--niche N]          rebuild data/<n>/HOOKS.md (hook patterns ranked by outlier score)
@@ -26,13 +27,13 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("plan"); s.add_argument("--niche", required=True); s.add_argument("--json", action="store_true")
     s = sub.add_parser("check"); s.add_argument("episodes", nargs="+"); s.add_argument("--online", action="store_true")
-    s = sub.add_parser("build"); s.add_argument("episode"); s.add_argument("--stills", action="store_true"); s.add_argument("--workers", type=int)
+    s = sub.add_parser("build"); s.add_argument("episode"); s.add_argument("--stills", action="store_true"); s.add_argument("--saved-voice", action="store_true"); s.add_argument("--workers", type=int)
     s = sub.add_parser("review"); s.add_argument("episode"); s.add_argument("--base", default="main")
     s = sub.add_parser("scout-ingest"); s.add_argument("file"); s.add_argument("--niche", required=True)
     s = sub.add_parser("scout-graph"); s.add_argument("--niche")
     s = sub.add_parser("hooks"); s.add_argument("--niche")
     s = sub.add_parser("digest"); s.add_argument("--niche")
-    s = sub.add_parser("publish"); s.add_argument("--niche"); s.add_argument("--due", action="store_true"); s.add_argument("--episode"); s.add_argument("--dry-run", action="store_true")
+    s = sub.add_parser("publish"); s.add_argument("--niche"); s.add_argument("--due", action="store_true"); s.add_argument("--episode"); s.add_argument("--dry-run", action="store_true"); s.add_argument("--needs-render", action="store_true")
     s = sub.add_parser("insights"); s.add_argument("--niche")
     s = sub.add_parser("learn"); s.add_argument("--niche")
     sub.add_parser("status")
@@ -54,7 +55,7 @@ def main(argv=None):
         ep = load_episode(a.episode); errs, warns = check(ep, Niche(ep["niche"]))
         if errs:
             print("check failed:", *errs, sep="\n  x "); sys.exit(1)
-        build(a.episode, workers=a.workers, stills_only=a.stills); return
+        build(a.episode, workers=a.workers, stills_only=a.stills, saved_voice=a.saved_voice); return
     if a.cmd == "review":
         from .review import send
         send(a.episode, base=a.base); return
@@ -81,7 +82,9 @@ def main(argv=None):
             print(status(n)); print("  hooks:", hb(n)); print("  learn:", load(n).get("summary", "no posts measured yet").replace("\n", "\n         "))
         return
     if a.cmd == "publish":
-        from .publish.instagram import publish_due
+        from .publish.instagram import publish_due, needs_render
+        if a.needs_render:   # last line is true/false for the workflow
+            print(str(any([needs_render(n, episode_id=a.episode, dry=a.dry_run, only_due=a.due) for n in _niches(a)])).lower()); return
         for n in _niches(a): publish_due(n, episode_id=a.episode, dry=a.dry_run, only_due=a.due)
         return
     if a.cmd == "insights":

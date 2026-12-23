@@ -45,8 +45,8 @@ flowchart TD
 | 5 | **Voice** | Turns the script into a Hindi voice with a free text-to-speech model. | The engine |
 | 6 | **Render** | Draws the 2D characters and props frame by frame, adds word-by-word captions, music and sound effects, and makes a 9:16 video. | The engine (about 3 minutes) |
 | 7 | **Cover + caption** | Makes the cover image, the post caption with sources, and hashtags. | The engine |
-| 8 | **Approve** | Opens a "pull request" on GitHub: an approval request with the video link. You watch and decide. | **You**, on your phone |
-| 9 | **Publish** | At the page's post time, posts the exact video you approved to Instagram. | A GitHub job (every 30 min, 17:30–22:00 IST) |
+| 8 | **Approve** | Opens a "pull request" on GitHub: an approval request with a video preview. You watch and decide. | **You**, on your phone |
+| 9 | **Publish** | At the page's post time, builds the reel you approved (same script, same voice recording) and posts it to Instagram. | A GitHub job (every 30 min, 17:30–22:00 IST) |
 | 10 | **Measure** | Pulls views, reach, saves, shares and watch time. | A GitHub job (daily) |
 | 11 | **Learn** | Scores each choice (topic, hook style, format, voice) and writes the results to a notes file that tomorrow's plan reads. | A GitHub job (daily) |
 
@@ -80,7 +80,7 @@ flowchart LR
 | **Pull request (PR)** | A "please approve this change" request. Each daily reel arrives as one. |
 | **Merge** | Accepting a PR. For a reel PR, merging = **approve this reel to post**. |
 | **Close** | Rejecting a PR. Leave a one-line reason; tomorrow's writer reads it. |
-| **Release** | A GitHub download page. Each reel's video, cover and caption are attached to one. |
+| **Render preview** | A check on each reel's PR. GitHub builds the video there; its Summary page has the download. |
 | **GitHub Actions** | Jobs that run on a timer inside GitHub (posting, stats). |
 | **Secret** | A password stored safely in GitHub settings (like the Instagram token). Nobody can read it back, not even admins. |
 | **Template / format** | The style of a reel: `story_2d` (2D explainer), `age_chart`, `quiz`, `myth_fact`, `swap_cards`, `list_cards`. |

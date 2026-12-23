@@ -42,7 +42,7 @@ flowchart TB
     end
     subgraph SHIP["3 · Approve and publish"]
         direction LR
-        PR["Review PR<br/>+ release video"] --> H{"Human<br/>on phone"}
+        PR["Review PR<br/>+ rendered preview"] --> H{"Human<br/>on phone"}
         H -- "merge" --> PUB["Publish<br/>IG Graph API"]
     end
     subgraph LEARN["4 · Learn (GitHub Actions)"]
@@ -68,8 +68,8 @@ flowchart TB
 - **Config, not code, per page.** `niches/<slug>/niche.yaml` holds audience, language, voice, palette,
   fonts, templates, CTA, post time and secrets prefix. The engine never mentions a page by name.
 - **Human-in-the-loop via Git.** The approval step is a pull request. Merging it is the approval, so
-  every posted reel has an audit trail (who approved what, when, and the exact file). The video that
-  gets posted is the same release asset the reviewer watched.
+  every posted reel has an audit trail (who approved what, when, and the exact file). The video is
+  rendered on GitHub from the merged episode and the exact voice track that was reviewed.
 - **Facts are data.** Every number or claim in an episode points to a fact entry with a source URL and a
   verbatim quote; `engine check --online` fetches the page and confirms the quote is really there.
   Rule files (`engine/rules/*.yaml`, `niches/<slug>/rules.yaml`) ban medical claims, body/weight talk
@@ -97,7 +97,7 @@ flowchart TB
 | Video | FFmpeg, parallel chunked rendering (about 1.5–3 min per 30 s reel on 4 CPUs) |
 | Data | YAML niche packs, JSON episodes, JSONL logs committed to the repo |
 | Publishing | Instagram Graph API (resumable upload → container → `media_publish`), insights, `business_discovery` |
-| Review | GitHub REST API: pre-release per reel + approval pull request |
+| Review | GitHub REST API: approval pull request; GitHub Actions renders a preview from the saved voice track |
 | Tests / CI | `pytest` (learning + length cap), `check.yml` runs the fact/claim checker on every PR |
 
 ## Repo layout
@@ -112,14 +112,14 @@ engine/            shared pipeline (python -m engine ...)
   visuals/         2D scene renderer, props, workers, stock + fallback backgrounds
   templates/       formats: story_2d, age_chart(_2d), swap_cards, list_cards, quiz, myth_fact
   render.py        frames → FFmpeg → mix → cover
-  review.py        release + approval PR
+  review.py        saved voice track + approval PR
   publish/ insights.py learn.py
 niches/<slug>/     one folder per Instagram page (niche.yaml, topics.yaml, watch.yaml, rules.yaml, episodes/)
 niches/_template/  copy this to start a new page
 data/<slug>/       scout results, post log, insights, LEARNINGS.md, HOOKS.md (written by the pipeline)
 ops/               DAILY_RUN.md (the daily run's instructions), PHONE.md (approving from a phone)
 docs/              GUIDE.md, NEW_PAGE.md, SETUP.md, COSTS.md
-.github/workflows/ check.yml, daily-data.yml, publish.yml
+.github/workflows/ check.yml, preview.yml, daily-data.yml, publish.yml
 ```
 
 ## Stage by stage
@@ -136,7 +136,7 @@ docs/              GUIDE.md, NEW_PAGE.md, SETUP.md, COSTS.md
 | Templates | `engine/templates/` | `story_2d`, `age_chart`, `age_chart_2d`, `swap_cards`, `list_cards`, `quiz`, `myth_fact` |
 | Hook library | `engine/scout/hooks.py` | hooks from scouting tagged by pattern, ranked by outlier → `data/<page>/HOOKS.md` |
 | Render | `engine/render.py` | Pillow + skia + FFmpeg, parallel chunks |
-| Review | `engine/review.py` | GitHub pre-release with the exact mp4 + an approval PR |
+| Review | `engine/review.py` | commits the voice track + opens an approval PR; `preview.yml` renders the video on it |
 | Publish | `engine/publish/instagram.py` | resumable upload (no public URL needed) → publish → log |
 | Insights | `engine/insights.py` | day 1/3/7 snapshots: views, reach, saves, shares, watch time |
 | Learn | `engine/learn.py` | per-feature scores → `data/<page>/LEARNINGS.md` |

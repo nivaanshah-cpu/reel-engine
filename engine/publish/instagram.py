@@ -1,7 +1,8 @@
 """Publish approved reels to Instagram (runs in GitHub Actions; see .github/workflows/publish.yml).
 
-Approval = merging the episode PR. Episodes on main with status "ready" are approved. The video that gets posted is the exact
-file that was reviewed: the GitHub release asset attached to the review (reel-<niche>-<id>).
+Approval = merging the episode PR. Episodes on main with status "ready" are approved. The video is rendered
+here from the episode and the voice track committed with it (review.voice). Older reels that were reviewed as a
+GitHub release asset (review.release_tag) still post that file.
 Flow: resumable upload (no public URL needed) -> wait for processing -> media_publish -> log.
 """
 import datetime as dt, json, os, subprocess, tempfile
@@ -29,14 +30,22 @@ def _release_asset(tag, name, dest):
     return dest
 
 
+def _reel_files(ep, tmp):
+    """(video path, caption text) for an approved episode."""
+    tag = ep["review"].get("release_tag")
+    if tag:
+        video = _release_asset(tag, "reel.mp4", tmp / "reel.mp4")
+        return video, Path(_release_asset(tag, "caption.txt", tmp / "caption.txt")).read_text(encoding="utf-8")
+    from ..render import build
+    out = build(ep["_path"], saved_voice=True)
+    return out / "reel.mp4", (out / "caption.txt").read_text(encoding="utf-8")
+
+
 def publish_episode(niche, ep, dry=False):
     uid, tok = niche.secret("IG_USER_ID"), niche.secret("IG_TOKEN")
     if not (uid and tok):
         print(f"{niche.slug}: missing IG_USER_ID_/IG_TOKEN_ secrets, not posting"); return None
-    tag = ep["review"]["release_tag"]
-    tmp = Path(tempfile.mkdtemp())
-    video = _release_asset(tag, "reel.mp4", tmp / "reel.mp4")
-    caption = Path(_release_asset(tag, "caption.txt", tmp / "caption.txt")).read_text(encoding="utf-8")
+    video, caption = _reel_files(ep, Path(tempfile.mkdtemp()))
     if dry:
         print(f"[dry-run] would post {ep['id']} ({video.stat().st_size/1e6:.1f} MB)"); return None
     c = requests.post(f"{meta_api.GRAPH}/{uid}/media", headers={"Authorization": f"Bearer {tok}"},
@@ -64,10 +73,11 @@ def post_slots(niche):
     return sorted(niche.get("post_times_ist") or [niche["post_time_ist"]])
 
 
-def publish_due(niche, episode_id=None, dry=False, only_due=True):
+def pick_due(niche, episode_id=None, dry=False, only_due=True):
+    """The approved episode to post now, or None (and says why)."""
     if not niche.get("publish", True) and not dry:   # page-level switch (niche.yaml publish: false)
         print(f"{niche.slug}: publishing is off (niche.yaml publish: false); not posting"); return
-    eps = [e for e in niche.episodes() if e.get("status") == "ready" and e.get("review", {}).get("release_tag")]
+    eps = [e for e in niche.episodes() if e.get("status") == "ready" and (e.get("review", {}).get("voice") or e.get("review", {}).get("release_tag"))]
     if episode_id: eps = [e for e in eps if e["id"] == episode_id]
     if not eps:
         print(f"{niche.slug}: nothing merged + ready to post"); return
@@ -82,4 +92,18 @@ def publish_due(niche, episode_id=None, dry=False, only_due=True):
         done = sum(p["posted_at"][:10] == today for p in posts)
         if done >= passed:   # one post per slot that has passed (2 slots = up to 2 reels a day)
             print(f"{niche.slug}: already posted {done} today (slots passed: {passed} of {len(slots)})"); return
-    publish_episode(niche, eps[0], dry=dry)
+    return eps[0]
+
+
+def needs_render(niche, **kw):
+    """True if the episode due now has to be rendered first (the workflow then installs the render tools)."""
+    if not (niche.secret("IG_USER_ID") and niche.secret("IG_TOKEN")):
+        return False   # publish will stop at the missing secrets, no point rendering
+    ep = pick_due(niche, **kw)
+    return bool(ep and not ep["review"].get("release_tag"))
+
+
+def publish_due(niche, **kw):
+    ep = pick_due(niche, **kw)
+    if ep:
+        publish_episode(niche, ep, dry=kw.get("dry", False))

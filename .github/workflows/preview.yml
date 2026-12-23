@@ -1,0 +1,40 @@
+name: render preview
+# Renders the reel in an approval PR from its episode + saved voice track, so it can be watched before merging.
+# Open the run's Summary page and download the "reel" file.
+on:
+  pull_request:
+    paths: ["niches/*/voice/**", "niches/*/episodes/*.json"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: find reels with a saved voice
+        id: find
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          list=""
+          for f in $(git diff --name-only --diff-filter=d "origin/$BASE...HEAD" -- 'niches/*/episodes/*.json'); do
+            d="$(dirname "$(dirname "$f")")/voice/$(basename "$f" .json)"
+            [ -f "$d/voice.flac" ] && list="$list $f"
+          done
+          echo "episodes=$list" >> "$GITHUB_OUTPUT"
+      - name: render
+        if: steps.find.outputs.episodes != ''
+        env:
+          EPISODES: ${{ steps.find.outputs.episodes }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libegl1 libgl1
+          pip install -r requirements-render.txt
+          FONTS_ONLY=1 ./scripts/setup_vendor.sh
+          for f in $EPISODES; do python -m engine build "$f" --saved-voice; done
+      - uses: actions/upload-artifact@v4
+        if: steps.find.outputs.episodes != ''
+        with: {name: reel, path: output/, retention-days: 30, if-no-files-found: error}

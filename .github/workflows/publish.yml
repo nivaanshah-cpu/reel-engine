@@ -8,7 +8,7 @@ on:
     inputs:
       niche: {description: "page slug (blank = all)", required: false}
       episode: {description: "episode id to post now (skips the time slot)", required: false}
-      dry_run: {description: "download only, don't post", type: boolean, default: false}
+      dry_run: {description: "render or download only, don't post", type: boolean, default: false}
 permissions:
   contents: write
 concurrency: {group: publish, cancel-in-progress: false}
@@ -20,6 +20,24 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements-publish.txt
+      - name: anything to render?
+        id: due
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          NICHE: ${{ inputs.niche }}
+          EPISODE: ${{ inputs.episode }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          args=(--due); [ -n "$EPISODE" ] && args=(--episode "$EPISODE")
+          [ -n "$NICHE" ] && args+=(--niche "$NICHE"); [ "$DRY" = "true" ] && args+=(--dry-run)
+          python -m engine publish "${args[@]}" --needs-render | tee due.txt
+          echo "render=$(tail -n 1 due.txt)" >> "$GITHUB_OUTPUT"; rm due.txt
+      - name: render tools
+        if: steps.due.outputs.render == 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libegl1 libgl1
+          pip install -r requirements-render.txt
+          FONTS_ONLY=1 ./scripts/setup_vendor.sh
       - name: publish
         env:
           SECRETS_JSON: ${{ toJSON(secrets) }}

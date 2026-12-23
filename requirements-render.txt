@@ -1,0 +1,8 @@
+# Rendering from a saved voice track (GitHub Actions preview + publish): no TTS packages
+pyyaml>=6
+numpy>=1.26
+scipy>=1.11
+pillow>=10.3
+soundfile>=0.12
+requests>=2.31
+skia-python>=138

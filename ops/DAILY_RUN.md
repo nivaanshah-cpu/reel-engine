@@ -24,8 +24,11 @@ in a fork that runs its own pages, see `pages.example.yaml`):
 4. `python -m engine check <episode> --online` until it PASSES (fix, don't argue with the checker).
 5. `python -m engine build <episode> --stills`, look at the stills (hook legible? chart readable? nothing
    under the Instagram buttons?), fix, then `python -m engine build <episode>`.
-6. `python -m engine review <episode>` → opens the approval PR with the video link.
-7. Report the PR link(s) in one short message.
+6. `python -m engine review <episode>` → commits the episode + its voice track (`niches/<page>/voice/<id>/`) and opens the
+   approval PR. GitHub renders the video from those (the "render preview" check on the PR, and again when it posts), so
+   nothing is uploaded from here. The cloud session is not allowed to create GitHub releases; don't try.
+   If you change a spoken line after the build, build and review again (a stale voice is refused).
+7. Report the PR link(s) in one short message, with the built reel.mp4 files attached so they can be watched right away.
 
 If the build printed "using fallback narrator", say so at the top of the PR description (the page's
 main voice, e.g. ElevenLabs, wasn't reachable).
