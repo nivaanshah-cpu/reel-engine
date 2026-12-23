@@ -1,0 +1,367 @@
+{
+ "id": "2026-12-24-body-haddi-se-calcium-churati-hai",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "body-borrows-calcium",
+ "features": {
+  "topic_cluster": "bones",
+  "hook_style": "myth_check",
+  "angle": "myth",
+  "visual": "bone_gullak"
+ },
+ "source_signal": {
+  "reason": "Week 1 plan pick for the day (bones cluster); myth/fact format differs from the 17:00 reel."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "surprised",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.7
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "MYTH YA FACT?",
+      "BODY HADDI SE",
+      "CALCIUM",
+      "CHURATI HAI?"
+     ],
+     "hi": [
+      "MYTH",
+      "FACT"
+     ],
+     "y": 490,
+     "t0": 0.05,
+     "word_step": 0.1,
+     "size": 100
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "मिथ या फ़ैक्ट? बॉडी, हड्डी से कैल्शियम चुराती है!",
+     "caption": "Myth ya fact? Body haddi se calcium churati hai!",
+     "highlight": [],
+     "no_caption": true
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.56
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "HADDI = GULLAK"
+    },
+    {
+     "type": "bone_site",
+     "x": 600,
+     "y": 915,
+     "w": 640,
+     "v0": 0.15,
+     "v1": 0.9,
+     "ramp": [
+      0.6,
+      4.0
+     ],
+     "t0": 0.2
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "x": 640,
+     "y": 1345,
+     "scale": 1.0,
+     "action": "carry",
+     "t0": 0.6
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS, Calcium",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "सोचो, हड्डी एक गुल्लक है। बॉडी अपना कैल्शियम इसी में जमा रखती है।",
+     "caption": "Socho, haddi ek gullak hai. Body apna calcium isi mein jama rakhti hai.",
+     "highlight": [
+      "gullak"
+     ],
+     "fact": "ods-store"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "UDHAAR KAB?"
+    },
+    {
+     "type": "bone_site",
+     "x": 540,
+     "y": 915,
+     "w": 760,
+     "v0": 0.9,
+     "v1": 0.5,
+     "ramp": [
+      1.6,
+      4.6
+     ]
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "y": 1345,
+     "scale": 1.0,
+     "walk": [
+      [
+       420,
+       850
+      ],
+      [
+       2.2,
+       4.6
+      ]
+     ],
+     "mood": "worried",
+     "action": "carry"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "FACT!"
+     ],
+     "y": 1260,
+     "x": 300,
+     "angle": -8,
+     "t0": 4.5,
+     "size": 90
+    },
+    {
+     "type": "source",
+     "text": "NIAMS (NIH), Kids and Their Bones",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "जब खाने में कैल्शियम कम पड़ता है, तो बॉडी इसी गुल्लक से निकाल लेती है।",
+     "caption": "Jab khane mein calcium kam padta hai, to body isi gullak se nikaal leti hai.",
+     "highlight": [
+      "nikaal"
+     ],
+     "fact": "niams-takes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "तो ये है, फ़ैक्ट!",
+     "caption": "To ye hai, FACT!",
+     "highlight": [
+      "FACT"
+     ],
+     "fact": "niams-takes"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "happy",
+     "pos": 420,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    },
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": 680,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  DOODH, DAHI YA PANEER",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 1.6,
+     "fact": "niams-dairy"
+    },
+    {
+     "type": "pill",
+     "text": "2  ROZ KOODO, KHELO",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 3.6,
+     "fact": [
+      "niams-active",
+      "niams-jump"
+     ]
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "GULLAK",
+      "ROZ BHARO!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 5.4
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 6.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो गुल्लक रोज़ भरो! दूध, दही, या पनीर खाओ।",
+     "caption": "To gullak roz bharo! Doodh, dahi, ya paneer khao.",
+     "highlight": [
+      "roz",
+      "bharo"
+     ],
+     "fact": "niams-dairy"
+    },
+    {
+     "speaker": "narrator",
+     "text": "और रोज़ कूदो, खेलो। इससे भी हड्डी मज़बूत बनती है।",
+     "caption": "Aur roz koodo, khelo. Isse bhi haddi mazboot banti hai.",
+     "highlight": [
+      "koodo",
+      "khelo"
+     ],
+     "fact": [
+      "niams-active",
+      "niams-jump"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें ग्रोथ, पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "ods-store",
+   "claim": "Almost all of the body's calcium is stored in the bones.",
+   "source": "NIH Office of Dietary Supplements, Calcium Fact Sheet for Health Professionals",
+   "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+   "quote": "Almost all (98%) calcium in the body is stored in the bones"
+  },
+  {
+   "id": "niams-takes",
+   "claim": "When the diet is short on calcium, the body takes calcium from the bones.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "If we don’t get enough calcium in our diets, our body takes calcium we need from our bones."
+  },
+  {
+   "id": "niams-dairy",
+   "claim": "Milk and dairy are the best food sources of calcium.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "The best food sources of calcium are milk and other dairy products, like cheese and yogurt."
+  },
+  {
+   "id": "niams-active",
+   "claim": "Active children gain more bone mass.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Physically active children gain more bone mass than less active children, and their bone mass typically stays high when they become adults."
+  },
+  {
+   "id": "niams-jump",
+   "claim": "Hopping, skipping and jumping are bone-building activities.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Hopping, skipping, and jumping (including jumping rope)."
+  }
+ ],
+ "caption": {
+  "text": "Myth ya fact: body haddi se calcium churati hai? 🦴\n\nFACT. Think of your bones as a gullak (piggy bank): almost all of the body's calcium is stored there. When there isn't enough calcium in our food, the body takes what it needs from the bones.\n\nSo gullak roz bharo:\n1. Doodh, dahi ya paneer\n2. Roz koodo, khelo (hopping, skipping, jumping)\n\nDoodh pasand nahi? Leafy green vegetables and some fish have calcium too. Can't have dairy, or have a worry? Ask your doctor.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: NIAMS (NIH), Kids and Their Bones; NIH Office of Dietary Supplements, Calcium fact sheet.\n\n[calcium for kids, strong bones for kids, haddi mazboot kaise kare, calcium foods for children]",
+  "hashtags": [
+   "#growthworks",
+   "#bonehealth",
+   "#kidsnutrition",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
