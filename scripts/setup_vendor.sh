@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 # Download models + fonts the renderer needs into vendor/ (gitignored). Safe to re-run.
+# FONTS_ONLY=1 skips the voice model (GitHub renders from a saved voice track, so it never needs it).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p vendor/fonts
-get() { [ -s "$2" ] || curl -sSfL --retry 3 -o "$2" "$1"; }
+# Download to .part first, so a broken connection never leaves half a file that looks finished.
+get() { [ -s "$2" ] || { curl -sSfL --retry 5 --retry-all-errors -o "$2.part" "$1" && mv "$2.part" "$2"; }; }
+if [ -z "${FONTS_ONLY:-}" ]; then
 get https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx vendor/kokoro-v1.0.onnx
 get https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin vendor/voices-v1.0.bin
+fi
 G=https://raw.githubusercontent.com/google/fonts/main/ofl
 for f in poppins/Poppins-Black.ttf poppins/Poppins-ExtraBold.ttf poppins/Poppins-Bold.ttf poppins/Poppins-SemiBold.ttf \
          mukta/Mukta-ExtraBold.ttf mukta/Mukta-Bold.ttf anton/Anton-Regular.ttf; do

@@ -44,5 +44,5 @@ GitHub pauses scheduled workflows in a public repo after 60 days without commits
 keep it active.
 
 ## Good to know: this repo is public
-Anyone can read the code, the niche packs and the review videos (each reel's release page). Don't put
+Anyone can read the code, the niche packs and the review videos (the "render preview" downloads on each PR). Don't put
 passwords, tokens, phone numbers or private notes in files, PRs or comments; use GitHub secrets.

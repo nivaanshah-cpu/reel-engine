@@ -6,6 +6,7 @@ import hashlib, json, math, multiprocessing as mp, os, shutil, subprocess, time
 from pathlib import Path
 from . import HARD_MAX_S
 from . import BUILD, ROOT, templates, voice, visuals
+from .voice import saved  # noqa: F401 - used as voice.saved
 from .audio import music, sfx
 from .templates.base import W, H, FPS
 from .config import Niche, load_episode
@@ -32,13 +33,17 @@ def _chunk(args):
     return out
 
 
-def build(ep_path, workers=None, stills_only=False):
+def build(ep_path, workers=None, stills_only=False, saved_voice=False):
+    """saved_voice=True renders from the voice track committed with the episode (engine/voice/saved.py): no TTS
+    model needed, and the reel gets the exact voice take that was reviewed."""
     ep = load_episode(ep_path); niche = Niche(ep["niche"])
     work = BUILD / niche.slug / ep["id"]; work.mkdir(parents=True, exist_ok=True)
     out = ROOT / "output" / niche.slug / ep["id"]; out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     import os, json as _json
-    if os.environ.get("REEL_REUSE_VOICE") and (work / "timeline.json").exists() and (work / "voice.wav").exists():
+    if saved_voice:
+        tl = voice.saved.restore(ep, niche, work)
+    elif os.environ.get("REEL_REUSE_VOICE") and (work / "timeline.json").exists() and (work / "voice.wav").exists():
         # visuals-only re-render (lines unchanged): skip the slow TTS and reuse the last voice track
         tl = _json.load(open(work / "timeline.json", encoding="utf-8"))
     else:
