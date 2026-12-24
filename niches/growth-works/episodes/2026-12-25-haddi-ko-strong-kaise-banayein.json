@@ -1,0 +1,398 @@
+{
+ "id": "2026-12-25-haddi-ko-strong-kaise-banayein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "bone-bank-peak",
+ "features": {
+  "topic_cluster": "bones",
+  "hook_style": "question",
+  "angle": "quiz",
+  "visual": "bone_building"
+ },
+ "source_signal": {
+  "reason": "Week 1 plan pick for the day (bones cluster); Friday quiz format, different from the 17:00 reel."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "HADDI KO",
+      "STRONG KAISE",
+      "BANAYEIN?"
+     ],
+     "hi": [
+      "STRONG"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हड्डी को strong कैसे बनाएँ?",
+     "caption": "Haddi ko strong kaise banayein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "पहले एक क्विज़ खेलते हैं!",
+     "caption": "Pehle ek quiz khelte hain!",
+     "highlight": [
+      "quiz"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "shrug",
+     "pos": 800,
+     "look": "camera",
+     "scale": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "QUIZ TIME"
+    },
+    {
+     "type": "pill",
+     "text": "A   10 SAAL",
+     "x": 330,
+     "y": 800,
+     "size": 56,
+     "color": "#FF6B5B",
+     "t0": 2.5,
+     "fact": [
+      "niams-peak"
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "B   25-30 SAAL",
+     "x": 330,
+     "y": 950,
+     "size": 56,
+     "color": "#4FC3F7",
+     "text_color": "#00004F",
+     "t0": 3.2,
+     "fact": [
+      "niams-peak"
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "C   50 SAAL",
+     "x": 330,
+     "y": 1100,
+     "size": 56,
+     "color": "#B38CFF",
+     "text_color": "#00004F",
+     "t0": 4.3,
+     "fact": [
+      "niams-peak"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हड्डी सबसे मज़बूत किस उम्र में होती है?",
+     "caption": "Haddi sabse mazboot kis umar mein hoti hai?",
+     "highlight": [
+      "umar"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "दस साल, पच्चीस से तीस, या पचास?",
+     "caption": "10 saal, 25 se 30, ya 50?",
+     "highlight": [
+      "10",
+      "25",
+      "30",
+      "50"
+     ],
+     "fact": [
+      "niams-peak"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "JAWAB: B"
+    },
+    {
+     "type": "bone_site",
+     "x": 540,
+     "y": 915,
+     "w": 760,
+     "v0": 0.25,
+     "v1": 0.8,
+     "ramp": [
+      1.4,
+      6.6
+     ],
+     "t0": 0.2
+    },
+    {
+     "type": "worker",
+     "role": "calcium",
+     "y": 1345,
+     "scale": 1.0,
+     "walk": [
+      [
+       250,
+       820
+      ],
+      [
+       1.2,
+       6.4
+      ]
+     ],
+     "action": "carry"
+    },
+    {
+     "type": "source",
+     "text": "NIAMS (NIH), Kids and Their Bones",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "जवाब है बी, पच्चीस से तीस।",
+     "caption": "Jawab hai B, 25 se 30.",
+     "highlight": [
+      "B"
+     ],
+     "fact": [
+      "niams-peak"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "तब तक हड्डी एक बिल्डिंग है, जो बन रही है।",
+     "caption": "Tab tak haddi ek building hai, jo ban rahi hai.",
+     "highlight": [
+      "building"
+     ],
+     "fact": [
+      "niams-peak"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "आज जितनी मज़बूत बनेगी, आगे उतनी काम आएगी।",
+     "caption": "Aaj jitni mazboot banegi, aage utni kaam aayegi.",
+     "highlight": [
+      "aaj",
+      "aage"
+     ],
+     "fact": "niams-life"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 420,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    },
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 680,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  DOODH, DAHI YA PANEER",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 1.8,
+     "fact": "niams-dairy"
+    },
+    {
+     "type": "pill",
+     "text": "2  RASSI KOODO, KHELO",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 3.6,
+     "fact": [
+      "niams-active",
+      "niams-jump"
+     ]
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "BUILDING ABHI",
+      "BAN RAHI HAI!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 4.5
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 5.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो ईंटें रोज़ भेजो! दूध, दही, या पनीर खाओ।",
+     "caption": "To eentein roz bhejo! Doodh, dahi, ya paneer khao.",
+     "highlight": [
+      "roz"
+     ],
+     "fact": "niams-dairy"
+    },
+    {
+     "speaker": "narrator",
+     "text": "और रस्सी कूदो, दौड़ो, खेलो!",
+     "caption": "Aur rassi koodo, daudo, khelo!",
+     "highlight": [
+      "koodo",
+      "khelo"
+     ],
+     "fact": [
+      "niams-active",
+      "niams-jump"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें ग्रोथ, पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "niams-peak",
+   "claim": "Bones reach maximum strength by the mid- to late 20s (shown as 25-30).",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "In most people, the amount of bone tissue in the skeleton (bone mass) peaks by the mid- to late 20s, when bones reach their maximum strength and density."
+  },
+  {
+   "id": "niams-life",
+   "claim": "The peak reached helps determine bone health for life.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "The amount of peak bone mass that one achieves can help determine their bone health for the rest of their lives."
+  },
+  {
+   "id": "niams-dairy",
+   "claim": "Milk and dairy like cheese and yogurt are the best food sources of calcium.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "The best food sources of calcium are milk and other dairy products, like cheese and yogurt."
+  },
+  {
+   "id": "niams-active",
+   "claim": "Physically active children gain more bone mass; hopping, skipping and jumping build bones.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Physically active children gain more bone mass than less active children, and their bone mass typically stays high when they become adults."
+  },
+  {
+   "id": "niams-jump",
+   "claim": "Hopping, skipping and jumping rope are bone-building activities.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Hopping, skipping, and jumping (including jumping rope)."
+  }
+ ],
+ "caption": {
+  "text": "Haddi ko strong kaise banayein? 🦴🏗️\n\nQuiz: haddi sabse mazboot kis umar mein hoti hai? 10, 25-30 ya 50?\n\nJawab: B. In most people, bones reach their maximum strength by the mid to late 20s. Until then, think of your bones as a building that is still going up. How strong it gets now can help decide your bone health for the rest of your life.\n\nAaj se 2 kaam:\n1. Doodh, dahi ya paneer\n2. Rassi koodo, daudo, khelo\n\nDoodh pasand nahi? Leafy green vegetables and some fish have calcium too. Can't have dairy, or have a worry? Ask your doctor.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSource: NIAMS (NIH), Kids and Their Bones.\n\n[haddi mazboot kaise kare, strong bones for kids, bone health, calcium foods for children, rope jumping]",
+  "hashtags": [
+   "#growthworks",
+   "#bonehealth",
+   "#kidsnutrition",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
