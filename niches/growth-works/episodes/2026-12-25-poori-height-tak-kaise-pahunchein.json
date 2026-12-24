@@ -1,0 +1,364 @@
+{
+ "id": "2026-12-25-poori-height-tak-kaise-pahunchein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "well-nourished-active-child",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "question",
+  "angle": "how_to",
+  "visual": "plant_comparison"
+ },
+ "source_signal": {
+  "reason": "Week 1 plan pick for the day (growth cluster, two-things format)."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "POORI HEIGHT",
+      "TAK KAISE",
+      "PAHUNCHEIN?"
+     ],
+     "hi": [
+      "POORI",
+      "HEIGHT"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "अपनी पूरी हाइट तक कैसे पहुँचें?",
+     "caption": "Apni poori height tak kaise pahunchein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "चलो, एक पौधे से समझते हैं।",
+     "caption": "Chalo, ek paudhe se samajhte hain.",
+     "highlight": [
+      "paudhe"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.56
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "BEEJ = GENES"
+    },
+    {
+     "type": "plant",
+     "x": 690,
+     "y": 1400,
+     "h": 440,
+     "t0": 0.2,
+     "ramp": [
+      0.9,
+      4.2
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "BEEJ",
+     "x": 465,
+     "y": 1350,
+     "color": "#FFC93C",
+     "text_color": "#00004F",
+     "t0": 2.0,
+     "size": 44
+    },
+    {
+     "type": "pill",
+     "text": "MUMMY-PAPA SE MILE GENES",
+     "x": 640,
+     "y": 715,
+     "size": 42,
+     "color": "#FF6B5B",
+     "t0": 4.6,
+     "fact": "medline-genes"
+    },
+    {
+     "type": "source",
+     "text": "MedlinePlus Genetics (NIH)",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पौधा कितना बड़ा होगा, ये ज़्यादातर बीज तय करता है।",
+     "caption": "Paudha kitna bada hoga, ye zyaadatar beej tay karta hai.",
+     "highlight": [
+      "beej"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "तुम्हारा बीज है जीन्स, जो मम्मी पापा से मिले।",
+     "caption": "Tumhara beej hai genes, jo mummy papa se mile.",
+     "highlight": [
+      "genes"
+     ],
+     "fact": "medline-genes"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "PAANI AUR DHOOP"
+    },
+    {
+     "type": "icon",
+     "icon": "drop",
+     "label": "PAANI",
+     "x": 320,
+     "y": 830,
+     "r": 105,
+     "ring": "#4FC3F7",
+     "t0": 0.9
+    },
+    {
+     "type": "icon",
+     "icon": "sun",
+     "label": "DHOOP",
+     "x": 760,
+     "y": 830,
+     "r": 105,
+     "ring": "#FFC93C",
+     "t0": 1.5
+    },
+    {
+     "type": "icon",
+     "icon": "plate",
+     "label": "ACHHA KHANA",
+     "x": 320,
+     "y": 1190,
+     "r": 105,
+     "ring": "#FF6B5B",
+     "t0": 4.0,
+     "fact": "medline-nourished"
+    },
+    {
+     "type": "icon",
+     "icon": "ball",
+     "label": "ROZ KA KHEL",
+     "x": 760,
+     "y": 1190,
+     "r": 105,
+     "ring": "#3DDC97",
+     "t0": 5.0,
+     "fact": "medline-nourished"
+    },
+    {
+     "type": "source",
+     "text": "MedlinePlus Genetics (NIH)",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पर बीज को पानी और धूप भी तो चाहिए।",
+     "caption": "Par beej ko paani aur dhoop bhi to chahiye.",
+     "highlight": [
+      "paani",
+      "dhoop"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "वैसे ही तुम्हें चाहिए अच्छा खाना, और रोज़ का खेल।",
+     "caption": "Waise hi tumhein chahiye achha khana, aur roz ka khel.",
+     "highlight": [
+      "khana",
+      "khel"
+     ],
+     "fact": "medline-nourished"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "happy",
+     "pos": 420,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    },
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": 680,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  DAL, SABZI, ROTI, DAHI",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 2.7,
+     "fact": "medline-nourished"
+    },
+    {
+     "type": "pill",
+     "text": "2  ROZ BAHAR KHELO",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 5.3,
+     "fact": "medline-nourished"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "APNE PAUDHE KA",
+      "KHAYAL RAKHO!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 6.2
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 7.2
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "बीज नहीं बदलता, पर ख्याल तुम रख सकते हो।",
+     "caption": "Beej nahi badalta, par khayal tum rakh sakte ho.",
+     "highlight": [
+      "khayal"
+     ],
+     "fact": "medline-genes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "थाली में दाल, सब्ज़ी, रोटी, दही। और रोज़ बाहर खेलो!",
+     "caption": "Thaali mein dal, sabzi, roti, dahi. Aur roz bahar khelo!",
+     "highlight": [
+      "roz",
+      "khelo"
+     ],
+     "fact": "medline-nourished"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें ग्रोथ, पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "medline-genes",
+   "claim": "About 80 percent of height is determined by inherited DNA variations.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "Scientists estimate that about 80 percent of an individual’s height is determined by the DNA sequence variations they have inherited"
+  },
+  {
+   "id": "medline-nourished",
+   "claim": "A well-nourished, healthy, active child is likely to be taller as an adult than a child with a poor diet.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "A well-nourished, healthy, and active child is likely to be taller as an adult than will be a child with a poor diet, infectious diseases, or inadequate health care."
+  }
+ ],
+ "caption": {
+  "text": "Apni poori height tak kaise pahunchein? 🌱\n\nThink of a plant. The seed decides most of how big it can get. For kids, that seed is genes: scientists estimate about 80% of height comes from the DNA we inherit from mummy and papa.\n\nBut a seed still needs water and sunlight. A well-nourished, healthy, active child is more likely to reach their full height than a child with a poor diet or frequent illness.\n\nAaj se 2 kaam:\n1. Thaali mein dal, sabzi, roti, dahi\n2. Roz bahar khelo\n\nNo food or game adds extra inches beyond the genes, and every child grows at their own pace. Worried about growth? Ask your paediatrician to check the growth chart.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSource: MedlinePlus Genetics (NIH), Is height determined by genetics?\n\n[height kaise badhti hai, kids growth, genes and height, balanced diet for kids, outdoor play]",
+  "hashtags": [
+   "#growthworks",
+   "#kidsgrowth",
+   "#heightfacts",
+   "#hindiparenting",
+   "#kidsnutrition"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

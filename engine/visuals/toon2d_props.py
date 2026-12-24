@@ -22,6 +22,7 @@ A scene lists them in "props":
   {"type": "brand_tag", "name": "GROWTH WORKS", "by": ""}      always-on page tag, optional brand line (top-left)
   {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood|bone|milk", "props": [...]}   x-ray lens with workers inside
   {"type": "worker", "role": "calcium", ...} / {"type": "bone_site", ...}   see toon2d_workers.py
+  {"type": "plant", "x": 640, "y": 1400, "h": 520, "ramp": [0.8, 4.0]}   seed in a pot that grows into a plant (y = pot base)
 Times are scene-relative. x/y are in the 1080x1920 frame (props are drawn after the camera, so they
 stay put while the camera moves).
 """
@@ -566,6 +567,46 @@ def _growth_bone(cv, p, t, sc, W, H):
 
 PROPS.update({"clock": _clock, "brand_tag": _brand_tag, "growth_bone": _growth_bone})
 
+
+def _plant(cv, p, t, sc, W, H):
+    """A seed in a clay pot that sprouts into a leafy plant: the everyday comparison for growing up."""
+    x, y, h = p.get("x", 640), p.get("y", 1400), p.get("h", 520)
+    r0, r1 = p.get("ramp", [p.get("t0", 0) + 0.6, p.get("t0", 0) + 3.5])
+    g = smooth((t - r0) / max(0.01, r1 - r0)); pot_h = 150; soil = -pot_h + 14
+    stem, leaf, leaf_hi = col("#2FA866"), col("#3DDC97"), col("#8FF0C4")
+
+    def sway(k):   # sideways bend of the stem at height fraction k
+        return 14 * math.sin(t * 1.5) * k * k
+
+    def d():
+        oval(cv, 0, -h * 0.45, 210, h * 0.5, fill(col("#3DDC97", 45), blur=50))
+        top = h * g
+        if g > 0.01:
+            q = skia.Path(); q.moveTo(0, soil)
+            for i in range(1, 13):
+                q.lineTo(sway(g * i / 12), soil - top * i / 12)
+            cv.drawPath(q, stroke(stem, 16))
+            for i in range(5):   # leaf pairs open once the stem has passed them
+                at = 0.2 + 0.19 * i; k = clamp((g - at) / 0.16)
+                if k <= 0:
+                    continue
+                size = (112 - 13 * i) * smooth(k)
+                for side in (-1, 1):
+                    cv.save(); cv.translate(sway(at), soil - h * at); cv.rotate(side * (-28 + 4 * math.sin(t * 1.8 + i)))
+                    lf = skia.Path(); lf.moveTo(0, 0)
+                    lf.quadTo(side * size * 0.5, -size * 0.5, side * size, 0); lf.quadTo(side * size * 0.5, size * 0.34, 0, 0)
+                    cv.drawPath(lf, fill(leaf)); lin(cv, side * size * 0.12, 0, side * size * 0.8, 0, stroke(leaf_hi, 4))
+                    cv.restore()
+            oval(cv, sway(g), soil - top - 10, 15, 24, fill(leaf_hi))
+        rrect(cv, -112, -pot_h, 112, -pot_h + 42, 10, fill(col("#E0764F")))
+        pot = skia.Path(); pot.moveTo(-94, -pot_h + 42); pot.lineTo(94, -pot_h + 42); pot.lineTo(70, 0); pot.lineTo(-70, 0); pot.close()
+        cv.drawPath(pot, fill(col("#C75F3C")))
+        oval(cv, 0, -50, 21, 30, fill(col("#FFC93C"))); oval(cv, -6, -58, 5, 9, fill(col("#FFF1C2")))   # the seed, always visible
+    _with(cv, x, y, sc, d)
+
+
+PROPS.update({"plant": _plant})
+
 from .toon2d_workers import draw_worker as _worker, draw_bone_site as _bone_site  # noqa: E402
 PROPS.update({"worker": _worker, "bone_site": _bone_site})
 
@@ -622,7 +663,7 @@ def top_captions(cv, lines, t, W, y=300, size=54, max_words=3, backing=False):
 EVENT_KIND = {"pill": "pop", "icon": "pop", "stat": "pop_big", "big": "stamp", "chapter": "swish", "meter": "riser",
               "grid": "pop", "ruler": "swish", "slider": "swish", "stamp": "stamp", "cta": "ding", "question": "word",
               "xray": "scan", "source": None, "badge": None,
-              "clock": "pop_big", "growth_bone": "riser", "brand_tag": None}
+              "clock": "pop_big", "growth_bone": "riser", "plant": "riser", "brand_tag": None}
 
 
 def prop_events(props, dur, _depth=0):
