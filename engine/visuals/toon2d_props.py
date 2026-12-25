@@ -135,6 +135,19 @@ def icon(cv, name, c):
         for dx in (-8, 0, 8): lin(cv, 0, -16, dx, -32, stroke(c, 5))
     elif name == "lock":
         rrect(cv, -20, -4, 20, 26, 5, s); p = skia.Path(); p.addArc(skia.Rect.MakeLTRB(-12, -24, 12, 4), 180, 180); cv.drawPath(p, s)
+    elif name == "milk":     # a glass of milk
+        g = skia.Path(); g.moveTo(-20, -32); g.lineTo(20, -32); g.lineTo(15, 32); g.lineTo(-15, 32); g.close()
+        m = skia.Path(); m.moveTo(-18, -16); m.lineTo(18, -16); m.lineTo(14, 30); m.lineTo(-14, 30); m.close()
+        cv.drawPath(m, fill(col("#FFFFFF"))); cv.drawPath(g, stroke(col("#8FD8F8"), 5))
+    elif name == "bowl":     # a bowl of dahi
+        oval(cv, 0, -4, 32, 11, fill(col("#FFFFFF"))); oval(cv, -6, -9, 13, 6, fill(col("#E6E9EE")))
+        b = skia.Path(); b.moveTo(-34, -4); b.quadTo(-28, 30, 0, 30); b.quadTo(28, 30, 34, -4); b.quadTo(0, 14, -34, -4); b.close()
+        cv.drawPath(b, fill(col("#E0764F")))
+    elif name == "cricket":  # bat and ball
+        cv.save(); cv.rotate(38)
+        rrect(cv, -4, -40, 4, -12, 3, fill(col("#FF6B5B"))); rrect(cv, -10, -14, 10, 36, 6, fill(col("#E9C48A")))
+        lin(cv, 0, -8, 0, 30, stroke(col("#C99A5B"), 3)); cv.restore()
+        oval(cv, 22, 20, 10, 10, fill(col("#E5484D"))); lin(cv, 16, 14, 28, 26, stroke(col("#FFFFFF"), 2))
     else:
         oval(cv, 0, 0, 20, 20, f)
 

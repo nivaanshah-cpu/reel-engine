@@ -1,0 +1,358 @@
+{
+ "id": "2026-12-26-doodh-pasand-nahi-kya-karein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "teens-skip-dairy",
+ "features": {
+  "topic_cluster": "bones",
+  "hook_style": "question",
+  "angle": "how_to",
+  "visual": "cricket_powerplay"
+ },
+ "source_signal": {
+  "reason": "Week 1 plan pick for the day (bones cluster, two-things format); different cluster and angle from the 17:00 reel."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "arms_crossed",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 TAREEKE",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "DOODH PASAND",
+      "NAHI?",
+      "KYA KAREIN?"
+     ],
+     "hi": [
+      "DOODH"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दूध पसंद नहीं? तो क्या करें?",
+     "caption": "Doodh pasand nahi? To kya karein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "कोई बात नहीं, दो आसान तरीके हैं।",
+     "caption": "Koi baat nahi, do aasaan tareeke hain.",
+     "highlight": [
+      "do"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.56
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 TAREEKE",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "HADDI KA POWERPLAY"
+    },
+    {
+     "type": "bone_site",
+     "x": 640,
+     "y": 930,
+     "w": 620,
+     "v0": 0.2,
+     "v1": 0.85,
+     "ramp": [
+      2.6,
+      5.4
+     ],
+     "t0": 0.2
+    },
+    {
+     "type": "icon",
+     "icon": "cricket",
+     "x": 660,
+     "y": 1270,
+     "r": 110,
+     "ring": "#4FC3F7",
+     "t0": 1.2
+    },
+    {
+     "type": "source",
+     "text": "NIAMS (NIH), Kids and Their Bones",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "क्रिकेट जैसा, अभी तुम्हारी हड्डियों का पावरप्ले है।",
+     "caption": "Cricket jaisa, abhi tumhari haddiyon ka powerplay hai.",
+     "highlight": [
+      "powerplay"
+     ],
+     "fact": "niams-build"
+    },
+    {
+     "speaker": "narrator",
+     "text": "इस उम्र में, बहुत हड्डी बनती है।",
+     "caption": "Is umar mein, bahut haddi banti hai.",
+     "highlight": [
+      "bahut",
+      "haddi"
+     ],
+     "fact": "niams-build"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "shrug",
+     "pos": 800,
+     "look": "camera",
+     "scale": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 TAREEKE",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "DOODH KAM HO GAYA?"
+    },
+    {
+     "type": "icon",
+     "icon": "milk",
+     "label": "DOODH",
+     "x": 250,
+     "y": 850,
+     "r": 115,
+     "ring": "#4FC3F7",
+     "t0": 1.4,
+     "fact": "niams-teens"
+    },
+    {
+     "type": "icon",
+     "icon": "bowl",
+     "label": "DAHI",
+     "x": 250,
+     "y": 1200,
+     "r": 115,
+     "ring": "#B38CFF",
+     "t0": 1.9,
+     "fact": "niams-teens"
+    },
+    {
+     "type": "source",
+     "text": "NIAMS (NIH), Kids and Their Bones",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पर बड़े होते होते, कई बच्चे दूध दही कम कर देते हैं।",
+     "caption": "Par bade hote hote, kai bachche doodh dahi kam kar dete hain.",
+     "highlight": [
+      "kam"
+     ],
+     "fact": "niams-teens"
+    },
+    {
+     "speaker": "narrator",
+     "text": "यानी पावरप्ले में, बैटिंग ही नहीं!",
+     "caption": "Yaani powerplay mein, batting hi nahi!",
+     "highlight": [
+      "batting"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "happy",
+     "pos": 420,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    },
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": 680,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 TAREEKE",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  DAHI, CHAAS YA PANEER",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 0.8,
+     "fact": "niams-dairy"
+    },
+    {
+     "type": "pill",
+     "text": "2  HARE PATTE WALI SABZI",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 3.6,
+     "fact": "niams-green"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "POWERPLAY",
+      "MISS MAT KARO!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 5.0
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 6.2
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दूध नहीं? तो दही, छाछ, या पनीर खाओ।",
+     "caption": "Doodh nahi? To dahi, chaas, ya paneer khao.",
+     "highlight": [
+      "dahi",
+      "chaas",
+      "paneer"
+     ],
+     "fact": "niams-dairy"
+    },
+    {
+     "speaker": "narrator",
+     "text": "और पालक, मेथी जैसी हरी सब्ज़ी भी!",
+     "caption": "Aur palak, methi jaisi hari sabzi bhi!",
+     "highlight": [
+      "hari",
+      "sabzi"
+     ],
+     "fact": "niams-green"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें ग्रोथ, पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "niams-build",
+   "claim": "In childhood and adolescence much more new bone is made than lost; the cricket powerplay is an everyday comparison for this.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "During childhood and adolescence, much more new bone is deposited than taken out as the skeleton grows"
+  },
+  {
+   "id": "niams-teens",
+   "claim": "Teens eat and drink fewer dairy products than younger children.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Many teens don’t get enough vitamin D, probably because they don’t eat and drink as many dairy products as younger children."
+  },
+  {
+   "id": "niams-dairy",
+   "claim": "Milk and other dairy products are the best food sources of calcium.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "The best food sources of calcium are milk and other dairy products, like cheese and yogurt."
+  },
+  {
+   "id": "niams-green",
+   "claim": "Leafy green vegetables also have calcium.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Other foods that have calcium include fish (such as salmon and tuna), leafy green vegetables, and foods made with grains (such as bread)."
+  }
+ ],
+ "caption": {
+  "text": "Doodh pasand nahi? Kya karein? 🥛🏏\n\nThink of the growing years as a cricket powerplay for your bones: in childhood and the teens, much more new bone is made than lost. But many teens eat and drink less dairy than they did when they were younger.\n\nDoodh nahi? 2 aasaan tareeke:\n1. Dahi, chaas ya paneer\n2. Hare patte wali sabzi, jaise palak ya methi\n\nMilk and other dairy foods are the best food sources of calcium, and leafy greens, fish and foods made with grains add some too. Dairy se allergy ya pet kharab hota hai? Ask your doctor what to eat instead.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSource: NIAMS (NIH), Kids and Their Bones.\n\n[doodh pasand nahi kya kare, calcium foods for kids, milk alternatives for kids, haddi mazboot kaise kare, teen nutrition]",
+  "hashtags": [
+   "#growthworks",
+   "#bonehealth",
+   "#kidsnutrition",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
