@@ -427,6 +427,60 @@ def _xray(cv, p, t, sc, W, H):
 PROPS.update({"question": _question, "xray": _xray})
 
 
+def _sunbeam(cv, p, t, sc, W, H):
+    """Sunlight travelling from a sun to a target. "panel": the light lands and the solar panel lights up.
+    "window": the light is stopped at the glass. "on" = scene second when the light sets off.
+    {"type": "sunbeam", "sun": [800, 800], "to": [620, 1290], "target": "panel", "on": 1.5}"""
+    (sx, sy), (tx, ty) = p.get("sun", [800, 800]), p.get("to", [620, 1290])
+    on = p.get("on", 0.6); go = clamp((t - on) / 0.7); lit = smooth((t - on - 0.6) / 0.5)
+    yellow, orange = col("#FFC93C"), col("#FF9F43")
+    dx, dy = tx - sx, ty - sy; n = max(1.0, math.hypot(dx, dy)); ux, uy = dx / n, dy / n
+
+    def beams():
+        a, b = 150, n - (105 if p.get("target") == "panel" else 24)
+        for off in (-84, -28, 28, 84):
+            for i in range(6):
+                k = (i / 6 + t * 0.35) % 1.0
+                if k > go: continue
+                q = a + (b - a) * k; x0, y0 = sx + ux * q - uy * off, sy + uy * q + ux * off
+                fade = int(255 * min(1, k * 6, (1 - k) * 8))
+                lin(cv, x0, y0, x0 + ux * 34, y0 + uy * 34, stroke(skia.ColorSetA(yellow, fade), 11))
+
+    def sun():
+        oval(cv, 0, 0, 170, 170, fill(col("#FFC93C", 80), blur=40))
+        cv.save(); cv.rotate(t * 14)
+        for i in range(12):
+            r = math.radians(i * 30); g = 118 + 7 * math.sin(t * 4 + i)
+            lin(cv, 98 * math.cos(r), 98 * math.sin(r), g * math.cos(r), g * math.sin(r), stroke(orange, 14))
+        cv.restore()
+        oval(cv, 0, 0, 80, 80, fill(yellow))
+        for e in (-26, 26): oval(cv, e, -10, 8, 10, fill(col("#3A2300")))
+        m = skia.Path(); m.moveTo(-22, 16); m.quadTo(0, 40, 22, 16); cv.drawPath(m, stroke(col("#3A2300"), 7))
+
+    def panel():
+        oval(cv, 0, 0, 260, 150, fill(col("#FFC93C", int(110 * lit)), blur=45))
+        rrect(cv, -12, 80, 12, 150, 4, fill(col("#8A93A3"))); rrect(cv, -80, 142, 80, 160, 8, fill(col("#AEB6C4")))
+        face = skia.Path(); face.moveTo(-150, -90); face.lineTo(190, -90); face.lineTo(150, 90); face.lineTo(-190, 90); face.close()
+        cv.drawPath(face, fill(col("#1C5FA8"))); cv.drawPath(face, fill(col("#4FC3F7", int(190 * lit))))
+        for i in range(1, 4): lin(cv, -150 + 85 * i, -90, -190 + 85 * i, 90, stroke(col("#D5DAE3"), 5))
+        for i in range(1, 3): lin(cv, -150 - 40 * i / 3, -90 + 60 * i, 190 - 40 * i / 3, -90 + 60 * i, stroke(col("#D5DAE3"), 5))
+        cv.drawPath(face, stroke(col("#F2F4F8"), 10))
+
+    def window():
+        rrect(cv, -140, -200, 140, 200, 14, fill(col("#8FD8F8", 90)))
+        for o in (-60, 30): lin(cv, o - 30, 90, o + 50, -60, stroke(col("#FFFFFF", 110), 10))
+        lin(cv, 0, -200, 0, 200, stroke(col("#E9DFC9"), 14)); lin(cv, -140, 0, 140, 0, stroke(col("#E9DFC9"), 14))
+        rrect(cv, -140, -200, 140, 200, 14, stroke(col("#E9DFC9"), 22)); rrect(cv, -170, 200, 170, 228, 8, fill(col("#C98A4B")))
+
+    if p.get("target") == "panel": _with(cv, tx, ty, sc, panel)
+    else: _with(cv, tx, ty, sc, window)
+    if t >= on: beams()
+    _with(cv, sx, sy, sc, sun)
+
+
+PROPS.update({"sunbeam": _sunbeam})
+
+
 
 def moon_swirl(cv, x, y, r, c, glow=None, swirl=True):
     """Crescent moon with a swirl tail (Growth Works / night emblem)."""
