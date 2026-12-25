@@ -1,0 +1,374 @@
+{
+ "id": "2026-12-26-vitamin-d-kaise-badhayein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "vitamin-d-sunshine",
+ "features": {
+  "topic_cluster": "nutrients",
+  "hook_style": "question",
+  "angle": "myth",
+  "visual": "skin_solar_panel"
+ },
+ "source_signal": {
+  "reason": "Week 1 plan pick for the day (nutrients cluster); how-to hook with a sunlight-through-the-window myth check."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "VITAMIN D",
+      "KAISE",
+      "BADHAYEIN?"
+     ],
+     "hi": [
+      "VITAMIN",
+      "D"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "विटामिन डी कैसे बढ़ाएँ?",
+     "caption": "Vitamin D kaise badhayein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "राज़ तुम्हारी skin में छुपा है!",
+     "caption": "Raaz tumhari skin mein chhupa hai!",
+     "highlight": [
+      "skin"
+     ],
+     "fact": "ods-skin"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.56
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "SKIN = SOLAR PANEL"
+    },
+    {
+     "type": "sunbeam",
+     "sun": [
+      800,
+      800
+     ],
+     "to": [
+      620,
+      1290
+     ],
+     "target": "panel",
+     "t0": 0.2,
+     "on": 2.4
+    },
+    {
+     "type": "worker",
+     "role": "vitamin_d",
+     "x": 900,
+     "y": 1400,
+     "scale": 0.95,
+     "action": "wave",
+     "item": "none",
+     "t0": 3.9
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS, Vitamin D",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "सोचो, तुम्हारी skin एक solar panel है।",
+     "caption": "Socho, tumhari skin ek solar panel hai.",
+     "highlight": [
+      "solar",
+      "panel"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "धूप पड़ी, और बॉडी ने विटामिन डी बना लिया!",
+     "caption": "Dhoop padi, aur body ne vitamin D bana liya!",
+     "highlight": [
+      "Dhoop",
+      "vitamin",
+      "D"
+     ],
+     "fact": "ods-skin"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "shrug",
+     "pos": 800,
+     "look": "camera",
+     "scale": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "KHIDKI SE CHALEGA?"
+    },
+    {
+     "type": "sunbeam",
+     "sun": [
+      190,
+      800
+     ],
+     "to": [
+      430,
+      1160
+     ],
+     "target": "window",
+     "t0": 0.2,
+     "on": 0.6
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "NAHI!"
+     ],
+     "x": 470,
+     "y": 840,
+     "angle": -8,
+     "size": 76,
+     "t0": 2.6
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS, Vitamin D",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "खिड़की के अंदर से धूप ली, तो चलेगा? नहीं!",
+     "caption": "Khidki ke andar se dhoop li, to chalega? Nahi!",
+     "highlight": [
+      "Nahi"
+     ],
+     "fact": "ods-window"
+    },
+    {
+     "speaker": "narrator",
+     "text": "काँच से आई धूप से, विटामिन डी नहीं बनता।",
+     "caption": "Kaanch se aayi dhoop se, vitamin D nahi banta.",
+     "highlight": [
+      "nahi"
+     ],
+     "fact": "ods-window"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 420,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    },
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 680,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  ROZ BAHAR KHELO",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 1.8,
+     "fact": "ods-skin"
+    },
+    {
+     "type": "pill",
+     "text": "2  SUNSCREEN LAGAO",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 3.3,
+     "fact": "ods-screen"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "PANEL KO",
+      "BAHAR LAO!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 4.5
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 5.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो panel को बाहर लाओ! रोज़ थोड़ी देर बाहर खेलो।",
+     "caption": "To panel ko bahar lao! Roz thodi der bahar khelo.",
+     "highlight": [
+      "bahar",
+      "khelo"
+     ],
+     "fact": "ods-skin"
+    },
+    {
+     "speaker": "narrator",
+     "text": "देर तक खेलो, तो सनस्क्रीन लगाओ।",
+     "caption": "Der tak khelo, to sunscreen lagao.",
+     "highlight": [
+      "sunscreen"
+     ],
+     "fact": [
+      "ods-screen"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें ग्रोथ, पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "ods-skin",
+   "claim": "The body makes vitamin D when bare skin is exposed to the sun; the solar panel is an everyday comparison for this.",
+   "source": "NIH Office of Dietary Supplements, Vitamin D Fact Sheet for Consumers",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+   "quote": "Your body makes vitamin D when your bare skin is exposed to the sun."
+  },
+  {
+   "id": "ods-window",
+   "claim": "Sunlight through a window does not make vitamin D in the skin.",
+   "source": "NIH Office of Dietary Supplements, Vitamin D Fact Sheet for Consumers",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+   "quote": "Also, your skin does not make vitamin D from sunlight through a window."
+  },
+  {
+   "id": "ods-screen",
+   "claim": "Use sunscreen when out in the sun for more than a few minutes.",
+   "source": "NIH Office of Dietary Supplements, Vitamin D Fact Sheet for Consumers",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+   "quote": "Although sunscreen limits vitamin D production, health experts recommend using sunscreen with a sun protection factor (SPF) of 15 or more when you're out in the sun for more than a few minutes."
+  },
+  {
+   "id": "ods-few",
+   "claim": "Very few foods naturally contain vitamin D (post caption only).",
+   "source": "NIH Office of Dietary Supplements, Vitamin D Fact Sheet for Consumers",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+   "quote": "Very few foods naturally contain vitamin D."
+  },
+  {
+   "id": "niams-d",
+   "claim": "Vitamin D helps absorb the calcium in food (post caption only).",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Helps absorb the calcium we get from food."
+  }
+ ],
+ "caption": {
+  "text": "Vitamin D kaise badhayein? ☀️\n\nThink of your skin as a solar panel. When sunlight falls on bare skin, the body makes vitamin D. Very few foods naturally contain it, so time outdoors matters.\n\nMyth check: sitting in the sun behind a closed window? That doesn't work. Skin does not make vitamin D from sunlight through a window.\n\nWhy bones care: vitamin D helps the body absorb the calcium we get from food.\n\nAaj se 2 kaam:\n1. Roz thodi der bahar khelo\n2. Zyada der dhoop mein ho, to sunscreen lagao (SPF 15 or more)\n\nHow much vitamin D the skin makes varies with skin tone, clouds and smog. Too much sun is harmful, so don't overdo it. Worried about vitamin D? Ask your doctor before giving anything extra.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: NIH Office of Dietary Supplements, Vitamin D fact sheet; NIAMS (NIH), Kids and Their Bones.\n\n[vitamin D kaise badhaye, vitamin D for kids, dhoop ke fayde, sunlight vitamin D, outdoor play for kids]",
+  "hashtags": [
+   "#growthworks",
+   "#vitamind",
+   "#kidsnutrition",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
