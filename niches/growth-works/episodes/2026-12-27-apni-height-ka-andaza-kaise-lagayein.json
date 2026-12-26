@@ -1,0 +1,431 @@
+{
+ "id": "2026-12-27-apni-height-ka-andaza-kaise-lagayein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "mid-parental-height",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "question",
+  "angle": "calculator",
+  "visual": "weather_forecast"
+ },
+ "source_signal": {
+  "reason": "Week 1 plan pick for the day (growth cluster, two-things format)."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 STEP",
+      "KA FORMULA"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "APNI HEIGHT KA",
+      "ANDAZA KAISE",
+      "LAGAYEIN?"
+     ],
+     "hi": [
+      "ANDAZA"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "अपनी हाइट का अंदाज़ा कैसे लगाएँ?",
+     "caption": "Apni height ka andaza kaise lagayein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "बस मम्मी और पापा की हाइट चाहिए।",
+     "caption": "Bas mummy aur papa ki height chahiye.",
+     "highlight": [
+      "mummy",
+      "papa"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 270,
+     "look": "camera",
+     "scale": 0.5
+    },
+    {
+     "who": "pari",
+     "pose": "happy",
+     "pos": 810,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 STEP",
+      "KA FORMULA"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "JODO AUR AADHA KARO"
+    },
+    {
+     "type": "pill",
+     "text": "MUMMY",
+     "x": 300,
+     "y": 690,
+     "color": "#FFC93C",
+     "t0": 0.9,
+     "size": 52,
+     "fact": "msd-boys",
+     "text_color": "#00004F"
+    },
+    {
+     "type": "big",
+     "text": "+",
+     "x": 540,
+     "y": 715,
+     "size": 84,
+     "t0": 1.4
+    },
+    {
+     "type": "pill",
+     "text": "PAPA",
+     "x": 780,
+     "y": 690,
+     "color": "#FFC93C",
+     "t0": 1.5,
+     "size": 52,
+     "fact": "msd-boys",
+     "text_color": "#00004F"
+    },
+    {
+     "type": "pill",
+     "text": "LADKA: +13 CM",
+     "x": 290,
+     "y": 830,
+     "color": "#4FC3F7",
+     "t0": 3.6,
+     "size": 44,
+     "fact": "msd-boys",
+     "text_color": "#00004F"
+    },
+    {
+     "type": "pill",
+     "text": "LADKI: −13 CM",
+     "x": 790,
+     "y": 830,
+     "color": "#B38CFF",
+     "t0": 5.6,
+     "size": 44,
+     "fact": "msd-girls",
+     "text_color": "#00004F"
+    },
+    {
+     "type": "big",
+     "text": "÷ 2",
+     "x": 540,
+     "y": 1000,
+     "size": 120,
+     "t0": 7.4,
+     "fact": "msd-boys"
+    },
+    {
+     "type": "source",
+     "text": "MSD Manual, Height Potential",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दोनों की हाइट, सेंटीमीटर में जोड़ो।",
+     "caption": "Dono ki height, centimetre mein jodo.",
+     "highlight": [
+      "jodo"
+     ],
+     "fact": "msd-boys"
+    },
+    {
+     "speaker": "narrator",
+     "text": "लड़का? तो तेरह और जोड़ो। लड़की? तो तेरह घटाओ।",
+     "caption": "Ladka? To 13 aur jodo. Ladki? To 13 ghatao.",
+     "highlight": [
+      "13"
+     ],
+     "fact": [
+      "msd-boys",
+      "msd-girls"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "अब इसका आधा कर दो। बस!",
+     "caption": "Ab iska aadha kar do. Bas!",
+     "highlight": [
+      "aadha"
+     ],
+     "fact": "msd-boys"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "shrug",
+     "pos": 800,
+     "look": "camera",
+     "scale": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 STEP",
+      "KA FORMULA"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "YE PAKKA NAHI HAI"
+    },
+    {
+     "type": "forecast",
+     "x": 330,
+     "y": 820,
+     "t0": 0.3
+    },
+    {
+     "type": "height_range",
+     "x": 330,
+     "y0": 1400,
+     "y1": 1010,
+     "t0": 2.7,
+     "label": "ANDAZA",
+     "fact": "msd-range"
+    },
+    {
+     "type": "source",
+     "text": "MSD Manual, Height Potential",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पर ये मौसम के अंदाज़े जैसा है, पक्का नहीं।",
+     "caption": "Par ye mausam ke andaze jaisa hai, pakka nahi.",
+     "highlight": [
+      "mausam"
+     ],
+     "fact": "msd-range"
+    },
+    {
+     "speaker": "narrator",
+     "text": "असली हाइट, इससे थोड़ी ऊपर या नीचे हो सकती है।",
+     "caption": "Asli height, isse thodi upar ya neeche ho sakti hai.",
+     "highlight": [
+      "upar",
+      "neeche"
+     ],
+     "fact": "msd-range"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "happy",
+     "pos": 420,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    },
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": 680,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "FORMULA",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "GENES = SABSE BADA HISSA",
+     "x": 540,
+     "y": 620,
+     "color": "#FF6B5B",
+     "t0": 0.6,
+     "size": 44,
+     "fact": "medline-genes",
+     "t1": 2.6
+    },
+    {
+     "type": "pill",
+     "text": "1  ROZ ACHHA KHANA",
+     "x": 540,
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 3.9,
+     "size": 44,
+     "fact": "medline-nourished"
+    },
+    {
+     "type": "pill",
+     "text": "2  ROZ BAHAR KHEL",
+     "x": 540,
+     "y": 665,
+     "color": "#00004F",
+     "t0": 4.9,
+     "size": 44,
+     "fact": "medline-nourished"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "ANDAZA HAI,",
+      "RESULT NAHI!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 5.5
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 6.2
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "ज़्यादातर हाइट, जीन्स तय करते हैं।",
+     "caption": "Zyaadatar height, genes tay karte hain.",
+     "highlight": [
+      "genes"
+     ],
+     "fact": "medline-genes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "तुम्हारा काम? रोज़ अच्छा खाओ, और बाहर खेलो!",
+     "caption": "Tumhara kaam? Roz achha khao, aur bahar khelo!",
+     "highlight": [
+      "khao",
+      "khelo"
+     ],
+     "fact": "medline-nourished"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें ग्रोथ, पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "msd-boys",
+   "claim": "Estimate for boys: add 13 cm to the mother's height and average with the father's height, which equals (mother + father + 13) / 2.",
+   "source": "MSD Manual, Height Potential (midparental height)",
+   "url": "https://www.msdmanuals.com/medical-calculators/heightpotential.htm",
+   "quote": "For boys: add 13 cm (5.12 inches) to the mother's height and average with the father's height."
+  },
+  {
+   "id": "msd-girls",
+   "claim": "Estimate for girls: subtract 13 cm from the father's height and average with the mother's height, which equals (mother + father - 13) / 2.",
+   "source": "MSD Manual, Height Potential (midparental height)",
+   "url": "https://www.msdmanuals.com/medical-calculators/heightpotential.htm",
+   "quote": "For girls: subtract 13 cm (5.12 inches) from the father's height and average with the mother's height."
+  },
+  {
+   "id": "msd-range",
+   "claim": "The estimate is the middle of a likely range, 8.5 cm on either side; the weather forecast is an everyday comparison for this.",
+   "source": "MSD Manual, Height Potential (midparental height)",
+   "url": "https://www.msdmanuals.com/medical-calculators/heightpotential.htm",
+   "quote": "For both girls and boys, 8.5 cm (3.35 inches) on either side of this calculated value (target height)"
+  },
+  {
+   "id": "medline-genes",
+   "claim": "About 80 percent of height is determined by inherited DNA variations.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "Scientists estimate that about 80 percent of an individual’s height is determined by the DNA sequence variations they have inherited"
+  },
+  {
+   "id": "medline-nourished",
+   "claim": "Good food, health and activity help a child reach their own adult height, compared with a poor diet or illness.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "A well-nourished, healthy, and active child is likely to be taller as an adult than will be a child with a poor diet, infectious diseases, or inadequate health care."
+  }
+ ],
+ "caption": {
+  "text": "Apni height ka andaza kaise lagayein? 📏\n\nDoctors call this the mid-parental height. All you need is mummy and papa's height in cm:\n\nLadka: (mummy + papa + 13) ÷ 2\nLadki: (mummy + papa − 13) ÷ 2\n\nExample: mummy 156 cm, papa 170 cm. Ladka: 169.5 cm. Ladki: 156.5 cm.\n\nLike a weather forecast, it's an estimate and not a result. The likely range is about 8.5 cm on either side, and every child grows at their own pace. Genes decide most of it: scientists estimate about 80%.\n\nJo tumhare haath mein hai:\n1. Roz achha khana\n2. Roz bahar khel\n\nWorried about growth? Ask your paediatrician to check the growth chart.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: MSD Manual, Height Potential; MedlinePlus Genetics (NIH), Is height determined by genetics?\n\n[height kitni hogi, height calculator for kids, mid-parental height formula, bachche ki height, genes and height]",
+  "hashtags": [
+   "#growthworks",
+   "#kidsgrowth",
+   "#heightfacts",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

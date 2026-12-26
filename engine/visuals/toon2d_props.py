@@ -428,6 +428,44 @@ PROPS.update({"question": _question, "xray": _xray})
 
 
 
+def _forecast(cv, p, t, sc, W, H):
+    """Weather-forecast picture: a sun half behind a drifting cloud, a few drops and a "?" on the cloud.
+    {"type": "forecast", "x": 330, "y": 820}"""
+    def d():
+        cv.save(); cv.translate(-62, -58); cv.rotate(t * 12)
+        for i in range(10):
+            r = i * math.pi / 5; lin(cv, 82 * math.cos(r), 82 * math.sin(r), 104 * math.cos(r), 104 * math.sin(r), stroke(col("#FF9F43"), 12))
+        cv.restore(); oval(cv, -62, -58, 66, 66, fill(col("#FFC93C")))
+        cv.save(); cv.translate(8 * math.sin(t * 1.4), 0)
+        c = skia.Path(); c.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-130, 0, 140, 80), 40, 40))
+        for cx, cy, r in ((-50, 0, 58), (36, -18, 76)):
+            o = skia.Path(); o.addCircle(cx, cy, r); c = skia.Op(c, o, skia.PathOp.kUnion_PathOp)
+        cv.drawPath(c, fill(col("#F2F4F8"))); draw_text(cv, "?", 14, 46, font(104, "Poppins-Black.ttf"), col("#000078"))
+        cv.restore()
+        for i, dx in enumerate((-70, 0, 70)):
+            f = (t * 0.9 + i * 0.33) % 1.0
+            lin(cv, dx, 96 + 34 * f, dx - 6, 116 + 34 * f, stroke(col("#4FC3F7", int(255 * (1 - f))), 9))
+    _with(cv, p.get("x", 330), p.get("y", 820), sc, d)
+
+
+def _height_range(cv, p, t, sc, W, H):
+    """Height scale with the estimate as a yellow line inside a soft mint band; a marker drifts up and down in
+    the band. No numbers, so it never reads as a promise. {"type": "height_range", "x": 330, "y0": 1400, "y1": 1010}"""
+    x, y0, y1 = p.get("x", 330), p.get("y0", 1400), p.get("y1", 1010); mid, half = (y0 + y1) / 2, (y0 - y1) * 0.3
+    g = smooth(clamp((t - p.get("t0", 0) - 0.3) / 0.7)); hb = half * g
+    rrect(cv, x - 190, mid - hb, x + 190, mid + hb, 18, fill(col("#3DDC97", 110))); rrect(cv, x - 190, mid - hb, x + 190, mid + hb, 18, stroke(col("#3DDC97"), 5))
+    lin(cv, x - 210, y0, x - 210, y1, stroke(col("#D5DAE3"), 8))
+    for i in range(13): lin(cv, x - 210, y0 + (y1 - y0) * i / 12, x - (166 if i % 3 == 0 else 184), y0 + (y1 - y0) * i / 12, stroke(col("#D5DAE3"), 5))
+    lin(cv, x - 190, mid, x + 190, mid, stroke(col("#FFC93C"), 9))
+    f = font(36, "Poppins-Black.ttf"); txt = p.get("label", "ANDAZA"); w = text_w(txt, f) + 36
+    rrect(cv, x - w / 2 - 30, mid - 28, x + w / 2 - 30, mid + 28, 28, fill(col("#FFC93C"))); draw_text(cv, txt, x - 30, mid + 13, f, col("#00004F"))
+    m = mid - hb * 0.75 * math.sin(t * 2.2)
+    q = skia.Path(); q.moveTo(x + 150, m); q.lineTo(x + 200, m - 26); q.lineTo(x + 200, m + 26); q.close(); cv.drawPath(q, fill(col("#FF6B5B")))
+
+
+PROPS.update({"forecast": _forecast, "height_range": _height_range})
+
+
 def moon_swirl(cv, x, y, r, c, glow=None, swirl=True):
     """Crescent moon with a swirl tail (Growth Works / night emblem)."""
     if glow is not None:
