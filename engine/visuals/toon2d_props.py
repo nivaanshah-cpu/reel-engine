@@ -125,6 +125,13 @@ def icon(cv, name, c):
         lin(cv, -24, 4, 24, 4, stroke(c, 5))
     elif name == "ball":
         oval(cv, 0, 0, 28, 28, s); lin(cv, -28, 0, 28, 0, stroke(c, 5)); p = skia.Path(); p.addArc(skia.Rect.MakeLTRB(-14, -28, 14, 28), 90, 180); cv.drawPath(p, stroke(c, 5))
+    elif name == "lemon":    # a lemon with a leaf
+        cv.save(); cv.rotate(-20)
+        b = skia.Path(); b.moveTo(-38, 0); b.cubicTo(-28, -8, -22, -26, 0, -26); b.cubicTo(22, -26, 28, -8, 38, 0)
+        b.cubicTo(28, 8, 22, 26, 0, 26); b.cubicTo(-22, 26, -28, 8, -38, 0); b.close()
+        cv.drawPath(b, fill(col("#FFD93C"))); oval(cv, -8, -10, 10, 5, fill(col("#FFFFFF", 150)))
+        lf = skia.Path(); lf.moveTo(32, -4); lf.quadTo(26, -30, 46, -34); lf.quadTo(50, -14, 32, -4); lf.close()
+        cv.drawPath(lf, fill(col("#3DBB6C"))); cv.restore()
     elif name == "heart":
         p = skia.Path(); p.moveTo(0, 26); p.cubicTo(-40, -2, -18, -38, 0, -14); p.cubicTo(18, -38, 40, -2, 0, 26); cv.drawPath(p, f)
     elif name == "eye":
@@ -426,6 +433,30 @@ def _xray(cv, p, t, sc, W, H):
 
 PROPS.update({"question": _question, "xray": _xray})
 
+
+
+def _gate(cv, p, t, sc, W, H):
+    """A double gate, feet at y, a little open at first; it swings wide over "open" [t_a, t_b] and warm light
+    comes out. {"type": "gate", "x": 760, "y": 1400, "open": [4.0, 5.2], "label": "BODY"}"""
+    a, b = p.get("open", [1.0, 2.0]); k = 0.14 + 0.86 * smooth(clamp((t - a) / max(0.01, b - a)))
+    w, h = p.get("w", 360), p.get("h", 520); hw = w / 2
+    def d():
+        oval(cv, 0, -h / 2, w * 0.8, h * 0.6, fill(col("#FFC93C", int(110 * k)), blur=50))
+        rrect(cv, -hw, -h, hw, 0, 10, fill(col("#FFE9A8")))
+        for i in range(3):   # light rays from inside
+            oval(cv, 0, -h * 0.45, hw * (0.85 - 0.25 * i), h * (0.42 - 0.12 * i), fill(col("#FFFFFF", 70)))
+        for sg in (-1, 1):   # doors hinge on the outer posts and foreshorten as they open
+            inner = sg * hw * k; skew = 34 * k
+            q = skia.Path(); q.moveTo(sg * hw, -h); q.lineTo(inner, -h + skew); q.lineTo(inner, -skew * 0.4); q.lineTo(sg * hw, 0); q.close()
+            cv.drawPath(q, fill(col("#1C5FA8"))); cv.drawPath(q, stroke(col("#4FC3F7"), 7))
+            if k < 0.75: oval(cv, inner + sg * 24, -h * 0.45, 10, 10, fill(col("#FFC93C")))
+            rrect(cv, sg * (hw + 20) - 22, -h - 24, sg * (hw + 20) + 22, 6, 8, fill(col("#D5DAE3")))
+        rrect(cv, -hw - 62, -h - 84, hw + 62, -h - 12, 16, fill(col("#D5DAE3")))
+        draw_text(cv, p.get("label", ""), 0, -h - 32, font(46, "Poppins-Black.ttf"), col("#000078"))
+    _with(cv, p.get("x", 760), p.get("y", 1400), sc, d)
+
+
+PROPS.update({"gate": _gate})
 
 
 def moon_swirl(cv, x, y, r, c, glow=None, swirl=True):

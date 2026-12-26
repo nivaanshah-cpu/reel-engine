@@ -1,0 +1,424 @@
+{
+ "id": "2026-12-27-dal-ka-poora-fayda-kaise-lein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "iron-vitamin-c",
+ "features": {
+  "topic_cluster": "nutrients",
+  "hook_style": "question",
+  "angle": "quiz",
+  "visual": "gate_opens"
+ },
+ "source_signal": {
+  "reason": "Week 1 plan pick for the day (nutrients cluster); quiz format, so it differs from the 17:00 formula reel."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "QUIZ",
+      "JAWAB AAGE"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "DAL KA POORA",
+      "FAYDA KAISE",
+      "LEIN?"
+     ],
+     "hi": [
+      "DAL"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दाल का पूरा फ़ायदा कैसे लें?",
+     "caption": "Dal ka poora fayda kaise lein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "चलो, एक क्विज़ खेलते हैं!",
+     "caption": "Chalo, ek quiz khelte hain!",
+     "highlight": [
+      "quiz"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "shrug",
+     "pos": 800,
+     "look": "camera",
+     "scale": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "QUIZ",
+      "JAWAB AAGE"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "IRON KA DOST KAUN?"
+    },
+    {
+     "type": "icon",
+     "icon": "plate",
+     "label": "DAL",
+     "x": 330,
+     "y": 900,
+     "r": 130,
+     "ring": "#FFC93C",
+     "t0": 0.3,
+     "t1": 4.3,
+     "fact": "ods-lentils"
+    },
+    {
+     "type": "pill",
+     "text": "IRON WALI",
+     "x": 330,
+     "y": 1175,
+     "color": "#FF6B5B",
+     "t0": 1.0,
+     "size": 48,
+     "fact": "ods-lentils",
+     "t1": 4.3
+    },
+    {
+     "type": "pill",
+     "text": "A   PAPAD",
+     "x": 330,
+     "y": 800,
+     "color": "#FF6B5B",
+     "t0": 4.8,
+     "size": 56
+    },
+    {
+     "type": "pill",
+     "text": "B   NIMBU",
+     "x": 330,
+     "y": 950,
+     "color": "#4FC3F7",
+     "t0": 5.5,
+     "size": 56,
+     "text_color": "#00004F"
+    },
+    {
+     "type": "pill",
+     "text": "C   NAMAK",
+     "x": 330,
+     "y": 1100,
+     "color": "#B38CFF",
+     "t0": 6.3,
+     "size": 56,
+     "text_color": "#00004F"
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS, Iron fact sheet",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दाल में है आयरन, जो बढ़ती बॉडी को चाहिए।",
+     "caption": "Dal mein hai iron, jo badhti body ko chahiye.",
+     "highlight": [
+      "iron"
+     ],
+     "fact": [
+      "ods-lentils",
+      "ods-growth"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "इस आयरन का दोस्त कौन? पापड़, नींबू, या नमक?",
+     "caption": "Is iron ka dost kaun? Papad, nimbu, ya namak?",
+     "highlight": [
+      "papad",
+      "nimbu",
+      "namak"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "QUIZ",
+      "JAWAB AAGE"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "JAWAB: B, NIMBU"
+    },
+    {
+     "type": "gate",
+     "x": 760,
+     "y": 1340,
+     "open": [
+      5.6,
+      6.6
+     ],
+     "t0": 0.2,
+     "label": "BODY"
+    },
+    {
+     "type": "worker",
+     "role": "iron",
+     "y": 1340,
+     "scale": 0.95,
+     "walk": [
+      [
+       210,
+       430
+      ],
+      [
+       1.6,
+       3
+      ]
+     ],
+     "item": "none",
+     "t0": 0.3,
+     "t1": 6.6
+    },
+    {
+     "type": "worker",
+     "role": "iron",
+     "y": 1340,
+     "scale": 0.95,
+     "walk": [
+      [
+       430,
+       760
+      ],
+      [
+       6.6,
+       7.699999999999999
+      ]
+     ],
+     "item": "none",
+     "t0": 6.35
+    },
+    {
+     "type": "icon",
+     "icon": "lemon",
+     "label": "NIMBU",
+     "x": 270,
+     "y": 850,
+     "r": 105,
+     "ring": "#FFC93C",
+     "t0": 0.8,
+     "fact": "ods-vitc"
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS, Iron fact sheet",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "सही जवाब है, नींबू!",
+     "caption": "Sahi jawab hai, nimbu!",
+     "highlight": [
+      "nimbu"
+     ],
+     "fact": "ods-vitc"
+    },
+    {
+     "speaker": "narrator",
+     "text": "सोचो, दाल का आयरन बॉडी के गेट पर खड़ा है।",
+     "caption": "Socho, dal ka iron body ke gate par khada hai.",
+     "highlight": [
+      "gate"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "नींबू का विटामिन सी, गेट और खोल देता है!",
+     "caption": "Nimbu ka vitamin C, gate aur khol deta hai!",
+     "highlight": [
+      "vitamin",
+      "c"
+     ],
+     "fact": "ods-vitc"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 420,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    },
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 680,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "QUIZ",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  DAL PAR NIMBU",
+     "x": 540,
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 0.8,
+     "size": 44,
+     "fact": "ods-vitc"
+    },
+    {
+     "type": "pill",
+     "text": "2  YA SAATH MEIN TAMATAR",
+     "x": 540,
+     "y": 665,
+     "color": "#00004F",
+     "t0": 3.4,
+     "size": 44,
+     "fact": "ods-vitc"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "NIMBU NICHODO,",
+      "PHIR KHAO!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 4.3
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 5.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो आज, दाल पर नींबू निचोड़ो!",
+     "caption": "To aaj, dal par nimbu nichodo!",
+     "highlight": [
+      "nimbu"
+     ],
+     "fact": "ods-vitc"
+    },
+    {
+     "speaker": "narrator",
+     "text": "नींबू नहीं है? तो साथ में टमाटर खाओ।",
+     "caption": "Nimbu nahi hai? To saath mein tamatar khao.",
+     "highlight": [
+      "tamatar"
+     ],
+     "fact": "ods-vitc"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें ग्रोथ, पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "ods-growth",
+   "claim": "The body needs iron for growth and development.",
+   "source": "NIH Office of Dietary Supplements, Iron Fact Sheet for Consumers",
+   "url": "https://ods.od.nih.gov/factsheets/Iron-Consumer/",
+   "quote": "Iron is a mineral that the body needs for growth and development."
+  },
+  {
+   "id": "ods-lentils",
+   "claim": "Lentils (dal) are a plant food with iron.",
+   "source": "NIH Office of Dietary Supplements, Iron Fact Sheet for Consumers",
+   "url": "https://ods.od.nih.gov/factsheets/Iron-Consumer/",
+   "quote": "White beans, lentils, spinach, kidney beans, and peas"
+  },
+  {
+   "id": "ods-vitc",
+   "claim": "Iron from plant foods is taken in better when eaten with vitamin C foods such as citrus fruits (nimbu) and tomatoes; the gate opening wider is an everyday comparison for this.",
+   "source": "NIH Office of Dietary Supplements, Iron Fact Sheet for Consumers",
+   "url": "https://ods.od.nih.gov/factsheets/Iron-Consumer/",
+   "quote": "foods that contain vitamin C, such as citrus fruits, strawberries, sweet peppers, tomatoes, and broccoli"
+  }
+ ],
+ "caption": {
+  "text": "Dal ka poora fayda kaise lein? 🍋\n\nQuiz: dal ke iron ka dost kaun? Papad, nimbu ya namak? Jawab: nimbu!\n\nThe body needs iron for growth and development, and dal has it. But the body takes in iron from plant foods better when you eat them with vitamin C foods. Think of it as nimbu opening the gate a little wider.\n\nAaj se:\n1. Dal, chana ya rajma par nimbu\n2. Nimbu nahi? Saath mein kachcha tamatar\n\nThis is about everyday food, not iron tablets. If your child is often tired or you're worried about iron, ask your doctor before giving anything extra.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSource: NIH Office of Dietary Supplements, Iron fact sheet for consumers.\n\n[dal ke fayde, dal par nimbu kyun, iron rich food for kids, vitamin C and iron, kids nutrition india]",
+  "hashtags": [
+   "#growthworks",
+   "#kidsnutrition",
+   "#vitaminc",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
