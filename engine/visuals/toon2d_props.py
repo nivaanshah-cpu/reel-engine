@@ -19,10 +19,10 @@ A scene lists them in "props":
   {"type": "question", "lines": ["DAL PAR NIMBU", "KYUN?"], "hi": ["NIMBU"], "y": 520}   big bold question hook
   {"type": "clock", "from": 20.5, "to": 21, "label": "9:00 PM", "x": 540, "y": 900}   night clock (Growth Works)
   {"type": "growth_bone", "l0": 560, "l1": 640, "ramp": [0.6, 2.4], "close_at": null}   bone with growth plates
-  {"type": "bone_buddy", "x": 690, "y": 1420, "h": 470, "hop": [3.2, 99]}   bone with a face; hops between the two times
-  {"type": "jump_rope", "x": 300, "y": 1440, "period": 0.62, "scale": 0.6}   rope for a character with a matching "hop"
   {"type": "brand_tag", "name": "GROWTH WORKS", "by": ""}      always-on page tag, optional brand line (top-left)
   {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood|bone|milk", "props": [...]}   x-ray lens with workers inside
+  {"type": "bone_buddy", "x": 690, "y": 1420, "h": 470, "hop": [3.2, 99]}   bone with a face; hops between the two times
+  {"type": "jump_rope", "x": 300, "y": 1440, "period": 0.62, "scale": 0.6}   rope for a character with a matching "hop"
   {"type": "worker", "role": "calcium", ...} / {"type": "bone_site", ...}   see toon2d_workers.py
 Times are scene-relative. x/y are in the 1080x1920 frame (props are drawn after the camera, so they
 stay put while the camera moves).
@@ -688,6 +688,8 @@ EVENT_KIND = {"pill": "pop", "icon": "pop", "stat": "pop_big", "big": "stamp", "
               "grid": "pop", "ruler": "swish", "slider": "swish", "stamp": "stamp", "cta": "ding", "question": "word",
               "xray": "scan", "source": None, "badge": None,
               "clock": "pop_big", "growth_bone": "riser", "brand_tag": None}
+
+
 EVENT_KIND.update({"bone_buddy": "pop_big", "jump_rope": None})
 
 
