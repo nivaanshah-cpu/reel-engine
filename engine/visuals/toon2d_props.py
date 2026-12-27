@@ -19,6 +19,8 @@ A scene lists them in "props":
   {"type": "question", "lines": ["DAL PAR NIMBU", "KYUN?"], "hi": ["NIMBU"], "y": 520}   big bold question hook
   {"type": "clock", "from": 20.5, "to": 21, "label": "9:00 PM", "x": 540, "y": 900}   night clock (Growth Works)
   {"type": "growth_bone", "l0": 560, "l1": 640, "ramp": [0.6, 2.4], "close_at": null}   bone with growth plates
+  {"type": "then_now", "x": 690, "y": 1420, "grow": [3, 4.5], "labels": ["TAB", "AB"]}   two kids' height bars, no numbers
+  {"type": "road_car", "y": 1130, "smooth_at": [3, 3.8], "label": "GENES"}   same car: bumpy road, then a smooth one
   {"type": "brand_tag", "name": "GROWTH WORKS", "by": ""}      always-on page tag, optional brand line (top-left)
   {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood|bone|milk", "props": [...]}   x-ray lens with workers inside
   {"type": "worker", "role": "calcium", ...} / {"type": "bone_site", ...}   see toon2d_workers.py
@@ -485,6 +487,68 @@ def _logo(path):
     return skia.Image.open(str(Path(__file__).resolve().parents[2] / path))
 
 
+def _bar_face(cv, x, y, s, happy=True):
+    """Simple dot-eyed smiling face, s = eye spacing."""
+    ink = col("#00004F")
+    for sg in (-1, 1):
+        oval(cv, x + sg * s, y, s * 0.3, s * 0.4, fill(ink)); oval(cv, x + sg * s + s * 0.08, y - s * 0.14, s * 0.1, s * 0.12, fill(col("#FFFFFF")))
+        oval(cv, x + sg * s * 1.55, y + s * 0.62, s * 0.32, s * 0.2, fill(col("#FF6B5B", 120)))
+    m = skia.Path(); m.moveTo(x - s * 0.55, y + s * 0.6); m.quadTo(x, y + s * (1.3 if happy else 0.5), x + s * 0.55, y + s * 0.6)
+    cv.drawPath(m, stroke(ink, max(4, s * 0.16)))
+
+
+def _then_now(cv, p, t, sc, W, H):
+    """Two friendly height bars at the same age, then and now. No numbers, so it never reads as a promise."""
+    x, y = p.get("x", 690), p.get("y", 1420); a, b = p.get("grow", [3.0, 4.5]); g = smooth(clamp((t - a) / max(0.01, b - a)))
+    la, lb = p.get("labels", ["TAB", "AB"]); f = font(44, "Poppins-Black.ttf"); h0 = 400
+    def bar(cx, h, c, txt):
+        rrect(cv, cx - 78, -h, cx + 78, 0, 70, fill(col(c))); _bar_face(cv, cx, -h + 88, 27)
+        draw_text(cv, txt, cx, -40, f, col("#00004F"))
+    def d():
+        rrect(cv, -230, 0, 230, 12, 6, fill(col("#D5DAE3")))
+        if g > 0:
+            for i in range(9): lin(cv, -190 + i * 44, -h0, -168 + i * 44, -h0, stroke(col("#FFFFFF", int(200 * g)), 5))
+        bar(-110, h0, "#4FC3F7", la); bar(110, h0 + 92 * g, "#FFC93C", lb)
+    _with(cv, x, y, sc, d)
+
+
+def _road_car(cv, p, t, sc, W, H):
+    """One car across the frame, always the same car: it shakes on a bumpy road, then the road turns smooth
+    and it glides. {"y": road level, "smooth_at": [t_a, t_b], "label": text on the car door}"""
+    y = p.get("y", 1130); a, b = p.get("smooth_at", [3.0, 3.8]); k = smooth(clamp((t - a) / max(0.01, b - a))); cx = p.get("x", W / 2)
+    roll = t * 330   # road scroll in px
+    def bump(wx): return (1 - k) * (22 * math.sin(wx * 0.021) + 13 * math.sin(wx * 0.053 + 1))
+    q = skia.Path(); q.moveTo(0, y + 260)
+    for i in range(0, W + 21, 20): q.lineTo(i, y - bump(i + roll))
+    q.lineTo(W, y + 260); q.close()
+    cv.drawPath(q, fill(col("#3A4270")))
+    e = skia.Path(); e.moveTo(0, y - bump(roll))
+    for i in range(20, W + 21, 20): e.lineTo(i, y - bump(i + roll))
+    cv.drawPath(e, stroke(col("#D5DAE3") if k > 0.5 else col("#8A93A3"), 10))
+    for i in range(8):   # lane dashes appear on the good road
+        dx = (i * 180 - roll) % (W + 180) - 120; rrect(cv, dx, y + 110, dx + 96, y + 124, 7, fill(col("#FFC93C", int(255 * k))))
+        if k < 1:
+            px = (i * 180 + 70 - roll) % (W + 180) - 90; oval(cv, px, y + 90 + 40 * (i % 3), 36, 13, fill(col("#00004F", int(150 * (1 - k)))))
+    r = 58; bl, br = bump(cx - 150 + roll), bump(cx + 150 + roll); ang = math.degrees(math.atan2(bl - br, 300))
+    cv.save(); cv.translate(cx, y - (bl + br) / 2 - r); cv.rotate(ang)
+    c = skia.Path(); c.moveTo(-250, 14); c.quadTo(-262, -84, -190, -96); c.lineTo(-130, -104); c.quadTo(-92, -206, 0, -206)
+    c.quadTo(96, -206, 136, -104); c.quadTo(250, -96, 254, 14); c.close()
+    cv.drawPath(c, fill(col("#FF6B5B"))); rrect(cv, -256, -14, 260, 22, 14, fill(col("#C94A3D")))
+    for x0, x1 in ((-98, -8), (10, 104)):
+        g = skia.Path(); s0 = 34 if x0 < 0 else 0; s1 = 34 if x0 > 0 else 0
+        g.moveTo(x0, -108); g.lineTo(x0 + s0, -182); g.lineTo(x1 - s1, -182); g.lineTo(x1, -108); g.close(); cv.drawPath(g, fill(col("#CFEFFF")))
+    oval(cv, 236, -52, 16, 20, fill(col("#FFE9A8")))
+    draw_text(cv, p.get("label", ""), 0, -36, font(52, "Poppins-Black.ttf"), col("#FFFFFF"))
+    for wx in (-150, 150):
+        oval(cv, wx, 0, r, r, fill(col("#10151F"))); oval(cv, wx, 0, r * 0.55, r * 0.55, fill(col("#D5DAE3")))
+        for j in range(4):
+            an = roll / r + j * math.pi / 2; lin(cv, wx, 0, wx + 28 * math.cos(an), 28 * math.sin(an), stroke(col("#8A93A3"), 6))
+    cv.restore()
+
+
+PROPS.update({"then_now": _then_now, "road_car": _road_car})
+
+
 def _brand_tag(cv, p, t, sc, W, H):
     """Small always-on page tag, top-left ("GROWTH WORKS"), with an optional brand line ("by"). A page that
     is labelled as a brand's (ASCI) sets "by" so the disclosure stays on screen for the whole reel."""
@@ -653,3 +717,6 @@ def prop_events(props, dur, _depth=0):
 
 
 W_DEFAULT = 1080
+
+
+EVENT_KIND.update({"then_now": "pop_big", "road_car": "swish"})
