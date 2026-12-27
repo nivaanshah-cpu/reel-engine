@@ -21,6 +21,8 @@ A scene lists them in "props":
   {"type": "growth_bone", "l0": 560, "l1": 640, "ramp": [0.6, 2.4], "close_at": null}   bone with growth plates
   {"type": "brand_tag", "name": "GROWTH WORKS", "by": ""}      always-on page tag, optional brand line (top-left)
   {"type": "xray", "x": 540, "y": 1180, "r": 230, "inside": "blood|bone|milk", "props": [...]}   x-ray lens with workers inside
+  {"type": "bone_buddy", "x": 690, "y": 1420, "h": 470, "hop": [3.2, 99]}   bone with a face; hops between the two times
+  {"type": "jump_rope", "x": 300, "y": 1440, "period": 0.62, "scale": 0.6}   rope for a character with a matching "hop"
   {"type": "worker", "role": "calcium", ...} / {"type": "bone_site", ...}   see toon2d_workers.py
 Times are scene-relative. x/y are in the 1080x1920 frame (props are drawn after the camera, so they
 stay put while the camera moves).
@@ -127,6 +129,16 @@ def icon(cv, name, c):
         oval(cv, 0, 0, 28, 28, s); lin(cv, -28, 0, 28, 0, stroke(c, 5)); p = skia.Path(); p.addArc(skia.Rect.MakeLTRB(-14, -28, 14, 28), 90, 180); cv.drawPath(p, stroke(c, 5))
     elif name == "heart":
         p = skia.Path(); p.moveTo(0, 26); p.cubicTo(-40, -2, -18, -38, 0, -14); p.cubicTo(18, -38, 40, -2, 0, 26); cv.drawPath(p, f)
+    elif name == "rope":     # skipping rope with two handles
+        p = skia.Path(); p.moveTo(-26, -20); p.cubicTo(-40, 44, 40, 44, 26, -20); cv.drawPath(p, stroke(c, 6))
+        for x in (-26, 26): rrect(cv, x - 6, -36, x + 6, -12, 4, fill(col("#FF6B5B")))
+    elif name == "shoe":     # running shoe
+        p = skia.Path(); p.moveTo(-34, -18); p.lineTo(-10, -18); p.quadTo(0, 2, 26, 4); p.quadTo(38, 8, 36, 18); p.lineTo(-34, 18); p.close()
+        cv.drawPath(p, fill(col("#3DDC97"))); rrect(cv, -36, 16, 37, 25, 4, fill(col("#FFFFFF")))
+        for x in (-8, 2, 12): lin(cv, x - 4, -4 + (x + 8) * 0.3, x + 5, -11 + (x + 8) * 0.45, stroke(col("#FFFFFF"), 4))
+    elif name == "note":     # music note (dance)
+        for x, y in ((-16, 20), (20, 12)): oval(cv, x, y, 11, 8, f)
+        lin(cv, -7, 20, -7, -24, s); lin(cv, 29, 12, 29, -32, s); lin(cv, -7, -24, 29, -32, stroke(c, 11))
     elif name == "eye":
         p = skia.Path(); p.moveTo(-36, 0); p.quadTo(0, -34, 36, 0); p.quadTo(0, 34, -36, 0); p.close()
         cv.drawPath(p, s); oval(cv, 0, 0, 12, 12, f)
@@ -572,6 +584,59 @@ PROPS.update({"worker": _worker, "bone_site": _bone_site})
 
 # ------------------------------------------------------------- top word captions (Parent Project style)
 
+def _bone_face(cv, x, y, s, happy=True):
+    """Simple dot-eyed smiling face, s = eye spacing."""
+    ink = col("#00004F")
+    for sg in (-1, 1):
+        oval(cv, x + sg * s, y, s * 0.3, s * 0.4, fill(ink)); oval(cv, x + sg * s + s * 0.08, y - s * 0.14, s * 0.1, s * 0.12, fill(col("#FFFFFF")))
+        oval(cv, x + sg * s * 1.55, y + s * 0.62, s * 0.32, s * 0.2, fill(col("#FF6B5B", 120)))
+    m = skia.Path(); m.moveTo(x - s * 0.55, y + s * 0.6); m.quadTo(x, y + s * (1.3 if happy else 0.5), x + s * 0.55, y + s * 0.6)
+    cv.drawPath(m, stroke(ink, max(4, s * 0.16)))
+
+
+def _bone_buddy(cv, p, t, sc, W, H):
+    """A bone with a face, feet at y. Sleepy-still at first, then hops between hop[0] and hop[1] with impact
+    rings on the ground, and its glow gets brighter: bones respond to being used."""
+    x, y, h = p.get("x", 690), p.get("y", 1420), p.get("h", 470); w = h * 0.3
+    a, b = p.get("hop", [2.0, 99]); per = p.get("period", 0.62); on = a <= t <= b
+    ph = ((t - a) / per) % 1.0 if on else 0.0; up = math.sin(math.pi * ph) if on else 0.0
+    k = max(0.0, 1 - up * 4) if on else 0.0; g = smooth(clamp((t - a) / 3.0))
+    bone, edge = col(THEME.get("bone", "#FFF3DD")), col(THEME.get("bone_edge", "#C9B48E"))
+    def d():
+        oval(cv, 0, -h * 0.5, w * 1.5, h * 0.6, fill(col("#FFC93C", int(30 + 100 * g)), blur=45))
+        oval(cv, 0, 4, w * (0.8 - 0.25 * up), 13, fill(col("#000000", 90), blur=8))
+        if on and t - a > per * 0.9:   # landing rings
+            q = clamp(ph / 0.6); oval(cv, 0, 4, w * (0.7 + 0.9 * q), 14 + 16 * q, stroke(col("#FFC93C", int(230 * (1 - q))), 7))
+        cv.save(); cv.translate(0, -70 * up); cv.scale(1 + 0.05 * k, 1 - 0.07 * k)
+        path = skia.Path(); path.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-w * 0.36, -h + w * 0.4, w * 0.36, -w * 0.4), 22, 22))
+        for yy in (-h + w * 0.42, -w * 0.42):
+            for dx in (-w * 0.32, w * 0.32):
+                c = skia.Path(); c.addCircle(dx, yy, w * 0.42); path = skia.Op(path, c, skia.PathOp.kUnion_PathOp)
+        for sg in (-1, 1):   # arms go up while hopping
+            q = skia.Path(); q.moveTo(sg * w * 0.32, -h * 0.5); q.quadTo(sg * w * 0.8, -h * (0.46 + 0.05 * g), sg * w * 0.95, -h * (0.36 + 0.34 * g))
+            cv.drawPath(q, stroke(edge, 26)); cv.drawPath(q, stroke(bone, 18))
+        cv.drawPath(path, fill(bone)); cv.drawPath(path, stroke(edge, 5))
+        _bone_face(cv, 0, -h * 0.62, w * 0.17, happy=t > a - 0.2)
+        cv.restore()
+    _with(cv, x, y, sc, d)
+
+
+def _jump_rope(cv, p, t, sc, W, H):
+    """Rope turning around a hopping character (feet at y). It is under the feet at the top of each hop and
+    overhead on landing. Drawn faint while it is behind the character."""
+    x, y, s, per = p.get("x", 300), p.get("y", 1440), p.get("scale", 0.6), p.get("period", 0.62)
+    hop = 46 * abs(math.sin(math.pi * t / per)); th = 2 * math.pi * (t / per - 0.5)   # 0 = under the feet
+    hx, hy = 182 * s / 0.6, y - 240 * s / 0.6 - hop; low = math.cos(th); front = math.sin(th) <= 0.05
+    end = (y + 4) if low >= 0 else (y - 660 * s / 0.6); reach = hy + (end - hy) * abs(low)
+    q = skia.Path(); q.moveTo(x - hx, hy); bulge = 50 * s / 0.6
+    cy = hy + (reach - hy) * 4 / 3; q.cubicTo(x - hx - bulge, cy, x + hx + bulge, cy, x + hx, hy)
+    cv.drawPath(q, stroke(col("#FFC93C", 255 if front or low > 0.6 else 110), 9))
+    for sg in (-1, 1): lin(cv, x + sg * (hx - 16), hy + 4, x + sg * (hx + 12), hy - 3, stroke(col("#FF6B5B"), 17))
+
+
+PROPS.update({"bone_buddy": _bone_buddy, "jump_rope": _jump_rope})
+
+
 def top_captions(cv, lines, t, W, y=300, size=54, max_words=3, backing=False):
     """Shows 1-3 words at a time near the top; the word being spoken is bold white, the rest grey.
     Uses line['caption'] (e.g. Roman Hinglish) if given, spread across the line, else the words list."""
@@ -623,6 +688,9 @@ EVENT_KIND = {"pill": "pop", "icon": "pop", "stat": "pop_big", "big": "stamp", "
               "grid": "pop", "ruler": "swish", "slider": "swish", "stamp": "stamp", "cta": "ding", "question": "word",
               "xray": "scan", "source": None, "badge": None,
               "clock": "pop_big", "growth_bone": "riser", "brand_tag": None}
+
+
+EVENT_KIND.update({"bone_buddy": "pop_big", "jump_rope": None})
 
 
 def prop_events(props, dur, _depth=0):

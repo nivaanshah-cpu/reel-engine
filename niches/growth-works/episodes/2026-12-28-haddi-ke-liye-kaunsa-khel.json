@@ -1,0 +1,409 @@
+{
+ "id": "2026-12-28-haddi-ke-liye-kaunsa-khel",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "jump-for-bones",
+ "features": {
+  "topic_cluster": "bones",
+  "hook_style": "question",
+  "angle": "two_things",
+  "visual": "bone_buddy_hop"
+ },
+ "source_signal": {
+  "reason": "Bones topic from the week 1 plan that had no reel yet; pairs with the growth reel in the other slot so the day has two clusters."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "KHEL LIST",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "HADDI KE LIYE",
+      "KAUNSA KHEL",
+      "KHELEIN?"
+     ],
+     "hi": [
+      "KHEL"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हड्डी के लिए कौन सा खेल खेलें?",
+     "caption": "Haddi ke liye kaunsa khel khelein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "पहले, हड्डी का एक राज़ सुनो।",
+     "caption": "Pehle, haddi ka ek raaz suno.",
+     "highlight": [
+      "raaz"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 250,
+     "look": "camera",
+     "scale": 0.56
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "KHEL LIST",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "HADDI KO BHI KAAM DO"
+    },
+    {
+     "type": "bone_buddy",
+     "x": 690,
+     "y": 1420,
+     "h": 470,
+     "hop": [
+      2.2,
+      99
+     ],
+     "t0": 0.3,
+     "fact": "ni-use"
+    },
+    {
+     "type": "source",
+     "text": "NIAMS (NIH), Kids and Their Bones",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "मसल्स काम करने से मज़बूत होती हैं।",
+     "caption": "Muscles kaam karne se mazboot hoti hain.",
+     "highlight": [
+      "kaam"
+     ],
+     "fact": "ni-use"
+    },
+    {
+     "speaker": "narrator",
+     "text": "हड्डी भी बिल्कुल वैसी है!",
+     "caption": "Haddi bhi bilkul waisi hai!",
+     "highlight": [
+      "Haddi"
+     ],
+     "fact": "ni-use"
+    },
+    {
+     "speaker": "narrator",
+     "text": "उसे भी खेल कूद चाहिए।",
+     "caption": "Use bhi khel kood chahiye.",
+     "highlight": [
+      "khel",
+      "kood"
+     ],
+     "fact": "ni-active"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "happy",
+     "pos": 300,
+     "look": "camera",
+     "scale": 0.6,
+     "hop": [
+      0.62,
+      46
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "KHEL LIST",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "YE KHEL KHELO"
+    },
+    {
+     "type": "jump_rope",
+     "x": 300,
+     "y": 1440,
+     "period": 0.62,
+     "scale": 0.6
+    },
+    {
+     "type": "icon",
+     "icon": "rope",
+     "label": "RASSI KOODNA",
+     "x": 790,
+     "y": 735,
+     "r": 62,
+     "ring": "#FFC93C",
+     "t0": 2.9,
+     "fact": "ni-list"
+    },
+    {
+     "type": "icon",
+     "icon": "shoe",
+     "label": "DAUDNA",
+     "x": 790,
+     "y": 940,
+     "r": 62,
+     "ring": "#3DDC97",
+     "t0": 3.95,
+     "fact": "ni-list"
+    },
+    {
+     "type": "icon",
+     "icon": "note",
+     "label": "NAACHNA",
+     "x": 790,
+     "y": 1145,
+     "r": 62,
+     "ring": "#B38CFF",
+     "icon_color": "#FF6B5B",
+     "t0": 4.7,
+     "fact": "ni-list"
+    },
+    {
+     "type": "icon",
+     "icon": "ball",
+     "label": "FOOTBALL",
+     "x": 790,
+     "y": 1350,
+     "r": 62,
+     "ring": "#4FC3F7",
+     "icon_color": "#FFFFFF",
+     "t0": 5.9,
+     "fact": "ni-list"
+    },
+    {
+     "type": "source",
+     "text": "NIAMS (NIH), Kids and Their Bones",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "वो खेल चुनो, जिसमें पैर ज़मीन पर पड़ें।",
+     "caption": "Woh khel chuno, jismein pair zameen par padein.",
+     "highlight": [
+      "pair",
+      "zameen"
+     ],
+     "fact": "ni-weight"
+    },
+    {
+     "speaker": "narrator",
+     "text": "रस्सी कूदो! दौड़ो! या नाचो!",
+     "caption": "Rassi koodo, daudo, ya naacho!",
+     "highlight": [
+      "Rassi"
+     ],
+     "fact": "ni-list"
+    },
+    {
+     "speaker": "narrator",
+     "text": "टीम के साथ, फुटबॉल भी बढ़िया है।",
+     "caption": "Team ke saath, football bhi badhiya hai.",
+     "highlight": [
+      "football"
+     ],
+     "fact": "ni-list"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    },
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "KHEL LIST",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  THODA THODA, ROZ",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 1.4,
+     "size": 44,
+     "fact": "ni-blocks"
+    },
+    {
+     "type": "pill",
+     "text": "2  AAJ RASSI SE SHURU",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 3.2,
+     "size": 44,
+     "fact": "ni-list"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "KOODO, DAUDO,",
+      "NAACHO!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 4.1
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 4.9
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "टाइम कम है? तो दिन में थोड़ा थोड़ा खेलो।",
+     "caption": "Time kam hai? To din mein thoda thoda khelo.",
+     "highlight": [
+      "thoda"
+     ],
+     "fact": "ni-blocks"
+    },
+    {
+     "speaker": "narrator",
+     "text": "आज शाम, रस्सी से शुरू करो!",
+     "caption": "Aaj shaam, rassi se shuru karo!",
+     "highlight": [
+      "rassi"
+     ],
+     "fact": "ni-list"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें ग्रोथ, पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "ni-use",
+   "claim": "Bones get stronger with use, just like muscles.",
+   "quote": "Muscles get stronger when we use them, and the same is true for bones.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones"
+  },
+  {
+   "id": "ni-active",
+   "claim": "Exercise in childhood matters for growing healthy bones; active children build more bone.",
+   "quote": "Physically active children gain more bone mass than less active children, and their bone mass typically stays high when they become adults.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones"
+  },
+  {
+   "id": "ni-weight",
+   "claim": "The best activities for children's bones are weight-bearing ones (feet hitting the ground) and resistance exercises.",
+   "quote": "The best physical activity options for children's bones are weight-bearing and resistance exercises.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones"
+  },
+  {
+   "id": "ni-list",
+   "claim": "Good options include hopping, skipping, rope jumping, running, dancing and team sports; football is one everyday example of a team sport.",
+   "quote": "Hopping, skipping, and jumping (including jumping rope).",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones"
+  },
+  {
+   "id": "ni-blocks",
+   "claim": "Activity can be split into a few short blocks across the day.",
+   "quote": "Plan a few short exercise blocks (10 or 15 minutes) at different times of the day.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones"
+  }
+ ],
+ "caption": {
+  "text": "Haddi ke liye kaunsa khel khelein? 🦴\n\nMuscles get stronger when we use them, and the same is true for bones. The best picks are \"weight-bearing\" games, where your feet carry you and hit the ground:\n\n✅ Rassi koodna, hopping, skipping\n✅ Running\n✅ Dancing\n✅ Team sports like football\n\nTime kam hai? Split it up: a few short blocks of 10 to 15 minutes at different times of the day.\n\nThis is about strong, healthy bones, not about adding height. Pain or an old injury? Ask your doctor before starting something new.\n\nAaj shaam kaunsa khel? Tell us below, and comment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSource: NIAMS (NIH), Kids and Their Bones.\n\n[haddi mazboot karne ke liye khel, rassi koodne ke fayde, bone health for kids, exercise for kids, skipping rope for kids]",
+  "hashtags": [
+   "#growthworks",
+   "#bonehealth",
+   "#skippingrope",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

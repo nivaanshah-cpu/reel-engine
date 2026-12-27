@@ -8,7 +8,8 @@ scene = {
   "bg": "living_room_evening",          # see BACKGROUNDS; or assets_dir/bg/<name>.png
   "camera": "static" | "push_in" | "pan" | "close_<who>",
   "characters": [{"who": "pari", "pose": "talking", "pos": "left"|"right"|"center"|<x px>,
-                  "expr": optional, "look": "<who>"|"camera" (optional)}],
+                  "expr": optional, "look": "<who>"|"camera" (optional),
+                  "hop": [period_s, height_px] (optional, hops on the spot)}],
 }
 lines = [{"speaker": "pari", "t0": 0.2, "t1": 2.1, "text": "...", "words": [{"w","t0","t1"}] (optional),
           "pose": optional pose for the speaker during this line, "expr": optional}]
@@ -216,6 +217,7 @@ class Character:
         self.lit = False          # quality pass: cel shadow + rim light on face/torso
         self.rim = "warm"
         self.enter = None         # scene time the character drops in (squash on landing)
+        self.hop = None           # [period_s, height_px]: keeps hopping on the spot (e.g. with a jump_rope prop)
         self.phase = (hash(who) % 100) / 17.0
         self.rng = np.random.default_rng(abs(hash(who)) % 2 ** 32)
         self.blinks = self._blink_times(120)
@@ -313,6 +315,9 @@ class Character:
                 cv.translate(0, -2.2 * u * (1 - max(0, d) / 0.2) ** 2); cv.scale(0.92, 1.1)
             else:
                 sx_, sy_ = squash(t, self.enter + 0.2, 0.14, 20, 7); cv.scale(sx_, sy_)
+        if self.hop:   # up while the rope passes under the feet (see _jump_rope), small squash on landing
+            up = abs(math.sin(math.pi * t / self.hop[0])); cv.translate(0, -self.hop[1] * up / max(0.01, self.scale))
+            k = max(0.0, 1 - up * 4); cv.scale(1 + 0.04 * k, 1 - 0.05 * k)
         if self.lit and talk_pulse:
             cv.scale(1 - 0.012 * talk_pulse, 1 + 0.02 * talk_pulse)
         hair = s.get("hair", {})
@@ -1136,6 +1141,7 @@ def render(scene, lines, duration, out_path, assets_dir=None, size=(1080, 1920),
         ch.lit = scene.get("lit", True)
         ch.rim = rim
         ch.enter = c.get("enter", 0.0 if minimal else None)
+        ch.hop = c.get("hop")
         chars.append((ch, c))
     for p in scene.get("props") or []:   # rim colour of workers follows the stage light
         if p.get("type") in ("worker",) and "rim" not in p:
