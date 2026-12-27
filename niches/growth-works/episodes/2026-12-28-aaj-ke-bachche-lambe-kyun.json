@@ -1,0 +1,375 @@
+{
+ "id": "2026-12-28-aaj-ke-bachche-lambe-kyun",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "next-generation-taller",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "question",
+  "angle": "explainer",
+  "visual": "same_car_better_road"
+ },
+ "source_signal": {
+  "reason": "Week 1 plan pick for the 20:30 slot. Same car on a better road is the one everyday comparison."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "ASLI WAJAH",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "AAJ KE BACHCHE",
+      "LAMBE",
+      "KYUN?"
+     ],
+     "hi": [
+      "LAMBE"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "आज के बच्चे लंबे क्यों?",
+     "caption": "Aaj ke bachche lambe kyun?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "चलो, एक गाड़ी से समझते हैं।",
+     "caption": "Chalo, ek gaadi se samajhte hain.",
+     "highlight": [
+      "gaadi"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "pointing",
+     "pos": 220,
+     "look": "camera",
+     "scale": 0.52
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "ASLI WAJAH",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "MUMMY PAPA SE AAGE"
+    },
+    {
+     "type": "then_now",
+     "x": 690,
+     "y": 1420,
+     "t0": 0.4,
+     "grow": [
+      4.4,
+      5.4
+     ],
+     "labels": [
+      "TAB",
+      "AB"
+     ],
+     "fact": "dl-taller"
+    },
+    {
+     "type": "source",
+     "text": "Indian Pediatrics 2017, Delhi study",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दिल्ली में, बच्चों की हाइट मम्मी पापा के बचपन से मिलाई गई।",
+     "caption": "Delhi mein, bachchon ki height mummy papa ke bachpan se milayi gayi.",
+     "highlight": [
+      "bachpan"
+     ],
+     "fact": "dl-taller"
+    },
+    {
+     "speaker": "narrator",
+     "text": "उसी उम्र में, बच्चे ज़्यादा लंबे निकले!",
+     "caption": "Usi umar mein, bachche zyaada lambe nikle!",
+     "highlight": [
+      "zyaada",
+      "lambe"
+     ],
+     "fact": "dl-taller"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "ASLI WAJAH",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "GAADI WAHI, SADAK BEHTAR"
+    },
+    {
+     "type": "road_car",
+     "y": 1130,
+     "smooth_at": [
+      2.9,
+      3.8
+     ],
+     "t0": 0.1,
+     "label": "GENES",
+     "fact": "ml-next"
+    },
+    {
+     "type": "pill",
+     "text": "ACHHA KHANA",
+     "y": 760,
+     "color": "#3DDC97",
+     "t0": 4.1,
+     "size": 44,
+     "x": 300,
+     "text_color": "#00004F",
+     "fact": "ml-next"
+    },
+    {
+     "type": "pill",
+     "text": "ACHHE DOCTOR",
+     "y": 760,
+     "color": "#4FC3F7",
+     "t0": 5.0,
+     "size": 44,
+     "x": 780,
+     "text_color": "#00004F",
+     "fact": "ml-next"
+    },
+    {
+     "type": "source",
+     "text": "MedlinePlus Genetics (NIH)",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "जीन्स वही हैं, जैसे वही पुरानी गाड़ी।",
+     "caption": "Genes wahi hain, jaise wahi purani gaadi.",
+     "highlight": [
+      "Genes"
+     ],
+     "fact": "ml-genes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "पर अब सड़क अच्छी है: अच्छा खाना, और अच्छे डॉक्टर।",
+     "caption": "Par ab sadak achhi hai: achha khana, aur achhe doctor.",
+     "highlight": [
+      "sadak"
+     ],
+     "fact": [
+      "ml-next",
+      "dl-living"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "happy",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "ASLI WAJAH",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "GENES = SABSE BADA HISSA",
+     "y": 620,
+     "color": "#FF6B5B",
+     "t0": 0.6,
+     "size": 44,
+     "t1": 2.8,
+     "fact": "ml-genes"
+    },
+    {
+     "type": "pill",
+     "text": "1  ROZ ACHHA KHANA",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 4.9,
+     "size": 44,
+     "fact": "ml-nourished"
+    },
+    {
+     "type": "pill",
+     "text": "2  ROZ BAHAR KHEL",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 6.0,
+     "size": 44,
+     "fact": "ml-nourished"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "APNI SADAK",
+      "ACHHI RAKHO!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 6.6
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 7.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तुम्हारी हाइट, ज़्यादातर जीन्स तय करते हैं।",
+     "caption": "Tumhari height, zyaadatar genes tay karte hain.",
+     "highlight": [
+      "genes"
+     ],
+     "fact": "ml-genes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "पर सड़क अच्छी रखो: रोज़ अच्छा खाओ, और बाहर खेलो!",
+     "caption": "Par sadak achhi rakho: roz achha khao, aur bahar khelo!",
+     "highlight": [
+      "khao,",
+      "khelo!"
+     ],
+     "fact": "ml-nourished"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें ग्रोथ, पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "dl-taller",
+   "claim": "In a New Delhi study, children (under 10) were taller than their own parents had been at the same ages.",
+   "quote": "Children were significantly (P<0.001) taller and heavier than their parents at corresponding ages.",
+   "source": "Sinha et al. 2017, Indian Pediatrics (New Delhi Birth Cohort)",
+   "url": "https://www.indianpediatrics.net/mar2017/mar-185-192.htm"
+  },
+  {
+   "id": "dl-living",
+   "claim": "The study's authors put the change in one generation down to better general living conditions; the better road is an everyday comparison for this.",
+   "quote": "reasonable to ascribe these intergenerational gains to improvements in general living conditions",
+   "source": "Sinha et al. 2017, Indian Pediatrics (New Delhi Birth Cohort)",
+   "url": "https://www.indianpediatrics.net/mar2017/mar-185-192.htm"
+  },
+  {
+   "id": "ml-next",
+   "claim": "Better access to good food and healthcare can influence the height of the next generation.",
+   "quote": "moving to a country with better access to nutritious food, healthcare, and employment opportunities can have a substantial influence on the height of the next generation",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/"
+  },
+  {
+   "id": "ml-genes",
+   "claim": "About 80 percent of a person's height is determined by inherited DNA variations.",
+   "quote": "Scientists estimate that about 80 percent of an individual’s height is determined by the DNA sequence variations they have inherited",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/"
+  },
+  {
+   "id": "ml-nourished",
+   "claim": "Good food, health and activity help a child reach their own adult height, compared with a poor diet or illness.",
+   "quote": "A well-nourished, healthy, and active child is likely to be taller as an adult than will be a child with a poor diet, infectious diseases, or inadequate health care.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/"
+  }
+ ],
+ "caption": {
+  "text": "Aaj ke bachche lambe kyun? 🚗\n\nIn a New Delhi study, children under 10 were taller than their own parents had been at the same ages. The researchers put it down to better living conditions, not new genes.\n\nThink of the same car on a better road: the genes come from the family, but food and healthcare have improved.\n\nThis is about groups of children, not a promise for one child. In any one person, genes still decide most of the height (scientists estimate about 80%), and every child grows at their own pace. Not every family or place has seen the same change.\n\nApni sadak achhi rakho:\n1. Roz achha khana\n2. Roz bahar khel\n\nWorried about growth? Ask your paediatrician to check the growth chart.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: Sinha et al. 2017, Indian Pediatrics (New Delhi Birth Cohort); MedlinePlus Genetics (NIH), Is height determined by genetics?\n\n[aaj ke bachche lambe kyun, height genes, bachchon ki height, kids growth india, height kaise badhti hai]",
+  "hashtags": [
+   "#growthworks",
+   "#kidsgrowth",
+   "#heightfacts",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
