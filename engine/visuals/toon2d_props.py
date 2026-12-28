@@ -570,6 +570,61 @@ from .toon2d_workers import draw_worker as _worker, draw_bone_site as _bone_site
 PROPS.update({"worker": _worker, "bone_site": _bone_site})
 
 
+def _food(cv, kind, s):
+    """Small food drawings for calcium_paper, in a box of about 2s, centre 0,0."""
+    if kind == "milk":
+        g = skia.Path(); g.moveTo(-s * 0.55, -s * 0.8); g.lineTo(s * 0.55, -s * 0.8); g.lineTo(s * 0.42, s * 0.8); g.lineTo(-s * 0.42, s * 0.8); g.close()
+        cv.drawPath(g, fill(col("#CFE8FA")))
+        m = skia.Path(); m.moveTo(-s * 0.5, -s * 0.45); m.lineTo(s * 0.5, -s * 0.45); m.lineTo(s * 0.4, s * 0.72); m.lineTo(-s * 0.4, s * 0.72); m.close()
+        cv.drawPath(m, fill(col("#FFFFFF"))); cv.drawPath(g, stroke(col("#4FA3D8"), s * 0.09))
+    elif kind == "dahi":
+        oval(cv, 0, -s * 0.12, s * 0.85, s * 0.3, fill(col("#FFFFFF")))
+        b = skia.Path(); b.moveTo(-s * 0.85, -s * 0.1); b.quadTo(-s * 0.7, s * 0.75, 0, s * 0.75); b.quadTo(s * 0.7, s * 0.75, s * 0.85, -s * 0.1)
+        b.quadTo(0, s * 0.35, -s * 0.85, -s * 0.1); b.close(); cv.drawPath(b, fill(col("#E07A3F")))
+        oval(cv, 0, -s * 0.12, s * 0.85, s * 0.3, stroke(col("#B85A28"), s * 0.08))
+    elif kind == "paneer":
+        for dx, dy in ((-0.42, 0.25), (0.42, 0.25), (0.0, -0.35)):
+            x, y, h = dx * s, dy * s, s * 0.36
+            rrect(cv, x - h, y - h, x + h, y + h, s * 0.08, fill(col("#FFF6DC"))); rrect(cv, x - h, y - h, x + h, y + h, s * 0.08, stroke(col("#D9B45A"), s * 0.08))
+    else:   # green leaves
+        for a in (-38, 0, 38):
+            cv.save(); cv.translate(0, s * 0.7); cv.rotate(a)
+            q = skia.Path(); q.moveTo(0, 0); q.quadTo(-s * 0.55, -s * 0.8, 0, -s * 1.45); q.quadTo(s * 0.55, -s * 0.8, 0, 0); q.close()
+            cv.drawPath(q, fill(col("#2FA866"))); lin(cv, 0, 0, 0, -s * 1.1, stroke(col("#1C7A46"), s * 0.07)); cv.restore()
+
+
+def _calcium_paper(cv, p, t, sc, W, H):
+    """A school paper with four questions: "ticks" marks question 1 done by a glass of milk (scene seconds),
+    "foods" brings dahi, paneer and greens in beside questions 2-4 (no tick: portions vary).
+    {"type": "calcium_paper", "x": 690, "y": 1000, "ticks": [4.6], "foods": [3.4, 4.2, 5.0]}"""
+    w, h = 600, 700; ink = col("#00004F"); tick = p.get("ticks", [99])[0]; foods = p.get("foods") or [99, 99, 99]
+    rows = [("milk", "1 GLASS DOODH", tick)] + list(zip(("dahi", "paneer", "greens"), ("DAHI", "PANEER", "HARI SABZI"), foods))
+    def d():
+        cv.rotate(p.get("angle", -2))
+        rrect(cv, -w / 2 + 12, -h / 2 + 16, w / 2 + 12, h / 2 + 16, 18, fill(col("#000000", 90), blur=8))
+        rrect(cv, -w / 2, -h / 2, w / 2, h / 2, 18, fill(col("#FFFDF6")))
+        rrect(cv, -w / 2, -h / 2, w / 2, -h / 2 + 104, 18, fill(col("#4FC3F7"))); cv.drawRect(skia.Rect.MakeLTRB(-w / 2, -h / 2 + 70, w / 2, -h / 2 + 104), fill(col("#4FC3F7")))
+        draw_text(cv, "CALCIUM KA PAPER", 0, -h / 2 + 68, font(44, "Poppins-Black.ttf"), ink)
+        for i, (kind, name, at) in enumerate(rows):
+            yy = -h / 2 + 180 + i * 142; k = clamp((t - at) / 0.3)
+            if i: lin(cv, -w / 2 + 30, yy - 71, w / 2 - 30, yy - 71, stroke(col("#C9D1E0"), 3))
+            oval(cv, -w / 2 + 70, yy, 34, 34, fill(ink)); draw_text(cv, str(i + 1), -w / 2 + 70, yy + 14, font(40, "Poppins-Black.ttf"), col("#FFFFFF"))
+            if k <= 0:
+                lin(cv, -w / 2 + 135, yy + 14, w / 2 - 130, yy + 14, stroke(col("#C9D1E0"), 5))
+                draw_text(cv, "?", w / 2 - 70, yy + 20, font(58, "Poppins-Black.ttf"), col("#A8B0C2")); continue
+            z = 0.6 + 0.4 * smooth(k) + 0.12 * math.sin(k * math.pi)
+            cv.save(); cv.translate(-w / 2 + 165, yy); cv.scale(z, z); _food(cv, kind, 40); cv.restore()
+            draw_text(cv, name, -w / 2 + 225, yy + 14, font(34 if i else 31), ink, anchor="l", alpha=int(255 * k))
+            if i == 0:   # the red-pen tick
+                q = clamp((t - at - 0.15) / 0.3); s = stroke(col("#1FA35C"), 13); x = w / 2 - 88
+                lin(cv, x, yy, x + 20 * min(1, q * 2), yy + 24 * min(1, q * 2), s)
+                if q > 0.5: lin(cv, x + 20, yy + 24, x + 20 + 44 * (q - 0.5) * 2, yy + 24 - 56 * (q - 0.5) * 2, s)
+    _with(cv, p.get("x", W / 2), p.get("y", 1000), sc, d)
+
+
+PROPS.update({"calcium_paper": _calcium_paper})
+
+
 # ------------------------------------------------------------- top word captions (Parent Project style)
 
 def top_captions(cv, lines, t, W, y=300, size=54, max_words=3, backing=False):
