@@ -1,0 +1,356 @@
+{
+ "id": "2026-12-29-ek-glass-doodh-kaafi-hai",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "glass-of-milk-teen",
+ "features": {
+  "topic_cluster": "bones",
+  "hook_style": "myth_check",
+  "angle": "myth",
+  "visual": "four_question_paper"
+ },
+ "source_signal": {
+  "reason": "Bones topic for the 20:30 slot, sourced and unused. A four-question school paper is the one everyday comparison, because one glass covers about a quarter."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "MYTH YA FACT?",
+      "EK GLASS DOODH",
+      "KAAFI HAI!"
+     ],
+     "hi": [
+      "DOODH"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "[मिथ](Myth) या [फ़ैक्ट](Fact)? एक गिलास दूध काफ़ी है!",
+     "caption": "Myth ya fact? Ek glass doodh kaafi hai!",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "चलो, कैल्शियम का पेपर चेक करते हैं।",
+     "caption": "Chalo, calcium ka paper check karte hain.",
+     "highlight": [
+      "calcium"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "pointing",
+     "pos": 190,
+     "look": "camera",
+     "scale": 0.52
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "CHAAR SAWAAL"
+    },
+    {
+     "type": "calcium_paper",
+     "x": 690,
+     "y": 975,
+     "ticks": [
+      4.4
+     ],
+     "t0": 0.2,
+     "fact": "ni-glass"
+    },
+    {
+     "type": "pill",
+     "text": "TEENAGER KE LIYE",
+     "y": 1390,
+     "color": "#FFC93C",
+     "t0": 0.9,
+     "size": 44,
+     "x": 700,
+     "text_color": "#00004F",
+     "fact": "ni-glass"
+    },
+    {
+     "type": "source",
+     "text": "NIAMS (NIH), Kids and Their Bones",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "सोचो, टीनएजर का रोज़ का कैल्शियम, चार सवाल का पेपर है।",
+     "caption": "Socho, teenager ka roz ka calcium, chaar sawaal ka paper hai.",
+     "highlight": [
+      "chaar"
+     ],
+     "fact": "ni-glass"
+    },
+    {
+     "speaker": "narrator",
+     "text": "एक गिलास दूध? बस एक सवाल हुआ!",
+     "caption": "Ek glass doodh? Bas ek sawaal hua!",
+     "highlight": [
+      "ek"
+     ],
+     "fact": "ni-glass"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "BAAKI SAWAAL?"
+    },
+    {
+     "type": "calcium_paper",
+     "x": 540,
+     "y": 1000,
+     "ticks": [
+      -1
+     ],
+     "foods": [
+      4.95,
+      5.5,
+      6.9
+     ],
+     "t0": 0,
+     "fact": [
+      "ni-dairy",
+      "ni-greens"
+     ]
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "MYTH!"
+     ],
+     "x": 810,
+     "y": 590,
+     "angle": 6,
+     "t0": 0.55,
+     "size": 84,
+     "color": "#FF6B5B",
+     "ink": "#FFFFFF"
+    },
+    {
+     "type": "source",
+     "text": "NIAMS (NIH), Kids and Their Bones",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो ये है मिथ! दूध बढ़िया है, पर अकेला काफ़ी नहीं।",
+     "caption": "To ye hai MYTH! Doodh badhiya hai, par akela kaafi nahi.",
+     "highlight": [
+      "MYTH"
+     ],
+     "fact": "ni-glass"
+    },
+    {
+     "speaker": "narrator",
+     "text": "बाकी सवाल? दही, पनीर, और हरी सब्ज़ी!",
+     "caption": "Baaki sawaal? Dahi, paneer, aur hari sabzi!",
+     "highlight": [
+      "dahi,",
+      "paneer,",
+      "sabzi"
+     ],
+     "fact": [
+      "ni-dairy",
+      "ni-greens"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  DOODH + DAHI YA PANEER",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 1.4,
+     "size": 44,
+     "fact": "ni-dairy"
+    },
+    {
+     "type": "pill",
+     "text": "2  HARI SABZI BHI",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 2.95,
+     "size": 44,
+     "fact": "ni-greens"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "POORE PAPER PE",
+      "DHYAAN DO!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 4.3
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 5.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो आज दूध के साथ, दही या पनीर भी खाओ।",
+     "caption": "To aaj doodh ke saath, dahi ya paneer bhi khao.",
+     "highlight": [
+      "dahi",
+      "paneer"
+     ],
+     "fact": "ni-dairy"
+    },
+    {
+     "speaker": "narrator",
+     "text": "और हरी सब्ज़ी, थाली में छोड़ना मत!",
+     "caption": "Aur hari sabzi, thaali mein chhodna mat!",
+     "highlight": [
+      "sabzi"
+     ],
+     "fact": "ni-greens"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "ni-glass",
+   "claim": "One 240 ml glass of milk gives about a quarter of the calcium recommended for teens (about a third for younger children).",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Drinking one 8-ounce glass of milk provides 300 mg of calcium, or about one-third of the recommended intake for younger children and a quarter for teens."
+  },
+  {
+   "id": "ni-dairy",
+   "claim": "Milk and other dairy like cheese and yogurt are the best food sources of calcium.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "The best food sources of calcium are milk and other dairy products, like cheese and yogurt."
+  },
+  {
+   "id": "ni-greens",
+   "claim": "Leafy green vegetables also have calcium.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Other foods that have calcium include fish (such as salmon and tuna), leafy green vegetables, and foods made with grains (such as bread)."
+  }
+ ],
+ "caption": {
+  "text": "Myth ya fact: ek glass doodh kaafi hai? 🥛\n\nMyth! Milk is one of the best calcium foods, but one glass is not the whole day's calcium.\n\nOne 240 ml glass gives about a quarter of the calcium recommended for teens, and about a third for younger children (NIAMS, NIH). That is a US guideline. Targets differ by age and country, so treat \"4 sawaal\" as a simple picture, not an exact count.\n\nBaaki calcium kahan se?\n• Dahi, paneer, chaas\n• Hari patte wali sabzi\n\nYou don't need four glasses of milk. Mix it up across the day's meals.\n\nAaj ke 2 kaam:\n1. Doodh ke saath dahi ya paneer\n2. Hari sabzi thaali mein\n\nMilk allergy or a special diet? Ask your paediatrician what works for your child.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSource: NIAMS (NIH), Kids and Their Bones\n\n[ek glass doodh kaafi hai, calcium kitna chahiye, haddi ke liye kya khayein, kids nutrition india, doodh ke fayde]",
+  "hashtags": [
+   "#growthworks",
+   "#bonehealth",
+   "#kidsnutrition",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
