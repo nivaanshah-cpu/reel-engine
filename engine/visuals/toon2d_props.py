@@ -454,6 +454,81 @@ def arcs_emblem(cv, x, y, s, c):
         cv.drawPath(pth, stroke(c, th, skia.Paint.kButt_Cap))
 
 
+def _alarm(cv, x, y, r, t, ring_at, body):
+    """Little alarm clock with a face: asleep until "ring_at", then it wakes, shakes and rings."""
+    on = t >= ring_at; dt = t - ring_at
+    shake = 9 * math.sin(dt * 42) * (0.35 + 0.65 * math.exp(-dt * 1.1)) if on else 0
+    c = col(body) if on else col("#7C86A6"); ink = col("#00004F")
+    if on:
+        oval(cv, x, y, r * 1.5, r * 1.5, fill(skia.ColorSetA(c, 70), blur=r * 0.35))
+        for side in (-1, 1):   # sound arcs next to the bells
+            for k in range(2):
+                rr = r * (1.42 + 0.2 * k) + 5 * math.sin(dt * 14 + k)
+                arc = skia.Path(); arc.addArc(skia.Rect.MakeLTRB(x - rr, y - rr, x + rr, y + rr), -48 if side > 0 else 198, 30)
+                cv.drawPath(arc, stroke(col("#FFC93C"), r * 0.07))
+    cv.save(); cv.translate(x, y); cv.rotate(shake)
+    for side in (-1, 1):
+        lin(cv, side * r * 0.55, r * 0.75, side * r * 0.8, r * 1.12, stroke(c, r * 0.16))
+        cv.save(); cv.rotate(side * 36); oval(cv, 0, -r * 1.12, r * 0.36, r * 0.24, fill(c)); cv.restore()
+    lin(cv, 0, -r, 0, -r * 1.24, stroke(c, r * 0.1))
+    oval(cv, 0, 0, r, r, fill(c)); oval(cv, 0, 0, r * 0.8, r * 0.8, fill(col("#F2F4F8")))
+    for i in range(12):
+        a = i * math.pi / 6; q = r * 0.7
+        oval(cv, q * math.sin(a), -q * math.cos(a), r * 0.03, r * 0.03, fill(ink))
+    for side in (-1, 1):
+        ex = side * r * 0.27
+        if on:
+            oval(cv, ex, -r * 0.1, r * 0.08, r * 0.11, fill(ink)); oval(cv, side * r * 0.45, r * 0.13, r * 0.1, r * 0.06, fill(col("#FF6B5B", 130)))
+        else:
+            e = skia.Path(); e.addArc(skia.Rect.MakeLTRB(ex - r * 0.12, -r * 0.18, ex + r * 0.12, r * 0.02), 20, 140); cv.drawPath(e, stroke(ink, r * 0.05))
+    m = skia.Path()
+    if on: m.addArc(skia.Rect.MakeLTRB(-r * 0.24, -r * 0.02, r * 0.24, r * 0.4), 10, 160)
+    else: m.addArc(skia.Rect.MakeLTRB(-r * 0.12, r * 0.16, r * 0.12, r * 0.32), 10, 160)
+    cv.drawPath(m, stroke(ink, r * 0.055))
+    cv.restore()
+    if not on:   # sleepy z's
+        for k in range(2):
+            u = (t * 0.5 + k * 0.5) % 1.0
+            draw_text(cv, "z", x + r * (0.95 + 0.25 * u), y - r * (0.85 + 0.6 * u), font(r * 0.36), col("#D5DAE3"), alpha=int(230 * math.sin(u * math.pi)))
+
+
+ALARM_COLORS = ["#FF6B5B", "#3DDC97", "#4FC3F7"]
+
+
+def _alarm_row(cv, p, t, sc, W, H):
+    """Three alarm clocks that wake up at different moments ("every body has its own time").
+    {"type": "alarm_row", "x": 690, "y": 950, "rings": [2.6, 3.7, 4.9]}"""
+    x, y, r = p.get("x", W / 2), p.get("y", 950), p.get("r", 108)
+    def d():
+        for i, (dx, dy) in enumerate([(-175, -190), (170, -60), (-60, 215)]):
+            _alarm(cv, dx, dy, r, t, p.get("rings", [1, 2, 3])[i], ALARM_COLORS[i])
+    _with(cv, x, y, sc, d)
+
+
+def _alarm_track(cv, p, t, sc, W, H):
+    """Two lanes of growing up, each with an alarm clock: the first rings earlier, the second later.
+    {"type": "alarm_track", "y": 860, "labels": ["LADKIYAN", "LADKE"], "at": [0.36, 0.68], "rings": [1.2, 3.8]}"""
+    x0, x1, y = 110, W - 130, p.get("y", 860); gap = p.get("gap", 330)
+    def d():
+        for i, lab in enumerate(p.get("labels", [])):
+            yy = i * gap; c = ALARM_COLORS[i]; xa = x0 + (x1 - x0) * p["at"][i]; ring = p["rings"][i]
+            k = smooth((t - ring + 0.9) / 0.9)   # the lane fills up to the clock, then it rings
+            lin(cv, x0, yy + 110, x1, yy + 110, stroke(col("#FFFFFF", 60), 16))
+            lin(cv, x0, yy + 110, x0 + (xa - x0) * k, yy + 110, stroke(col(c), 16))
+            f = font(40); w = text_w(lab, f) + 44
+            rrect(cv, x0 - 10, yy - 50, x0 - 10 + w, yy + 12, 14, fill(col(c)))
+            draw_text(cv, lab, x0 + 12, yy - 5, f, col("#00004F"), anchor="l")
+            _alarm(cv, xa, yy, 84, t, ring, c)
+        yy = gap * len(p.get("labels", [])) - 90; f = font(34)
+        draw_text(cv, "UMAR", x0, yy + 12, f, col("#D5DAE3"), anchor="l")
+        s = stroke(col("#D5DAE3"), 7); xs = x0 + text_w("UMAR", f) + 24
+        lin(cv, xs, yy, x1, yy, s); lin(cv, x1 - 22, yy - 18, x1, yy, s); lin(cv, x1 - 22, yy + 18, x1, yy, s)
+    cv.save(); cv.translate(0, y); d(); cv.restore()
+
+
+PROPS.update({"alarm_row": _alarm_row, "alarm_track": _alarm_track})
+
+
 def _clock(cv, p, t, sc, W, H):
     """Night clock: cream face, moon-swirl at 12, hands sweep from "from" to "to" (hours, 24h ok),
     a time label under it. {"type": "clock", "from": 20.5, "to": 21, "label": "9:00 PM", "x": 540, "y": 900, "r": 200}"""
@@ -652,4 +727,5 @@ def prop_events(props, dur, _depth=0):
     return out
 
 
+EVENT_KIND.update({"alarm_row": "pop_big", "alarm_track": "swish"})
 W_DEFAULT = 1080
