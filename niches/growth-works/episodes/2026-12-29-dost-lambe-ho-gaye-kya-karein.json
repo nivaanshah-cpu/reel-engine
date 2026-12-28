@@ -1,0 +1,378 @@
+{
+ "id": "2026-12-29-dost-lambe-ho-gaye-kya-karein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "late-bloomers",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "question",
+  "angle": "two_things",
+  "visual": "body_alarm_clocks"
+ },
+ "source_signal": {
+  "reason": "Fresh growth topic for the 17:00 slot: the moment kids notice friends getting taller. A body alarm that rings at different times is the one everyday comparison."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "DOST LAMBE",
+      "HO GAYE?",
+      "KYA KAREIN?"
+     ],
+     "hi": [
+      "LAMBE"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "सब दोस्त लंबे हो गए? क्या करें?",
+     "caption": "Sab dost lambe ho gaye? Kya karein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "टेंशन मत लो, पहले एक राज़ सुनो।",
+     "caption": "Tension mat lo, pehle ek raaz suno.",
+     "highlight": [
+      "raaz"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "pointing",
+     "pos": 190,
+     "look": "camera",
+     "scale": 0.52
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "SABKA ALARM ALAG"
+    },
+    {
+     "type": "alarm_row",
+     "x": 690,
+     "y": 950,
+     "rings": [
+      3.0,
+      3.8,
+      4.6
+     ],
+     "t0": 0.2,
+     "fact": "nem-differ"
+    },
+    {
+     "type": "source",
+     "text": "Nemours KidsHealth",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "सोचो, हर बॉडी में बढ़ने का एक अलार्म है।",
+     "caption": "Socho, har body mein badhne ka ek alarm hai.",
+     "highlight": [
+      "alarm"
+     ],
+     "fact": "nem-differ"
+    },
+    {
+     "speaker": "narrator",
+     "text": "किसी का जल्दी बजता है, किसी का देर से।",
+     "caption": "Kisi ka jaldi bajta hai, kisi ka der se.",
+     "highlight": [
+      "jaldi",
+      "der"
+     ],
+     "fact": "nem-differ"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "KISKA PEHLE?"
+    },
+    {
+     "type": "alarm_track",
+     "y": 820,
+     "rings": [
+      1.7,
+      3.9
+     ],
+     "labels": [
+      "LADKIYAN",
+      "LADKE"
+     ],
+     "at": [
+      0.47,
+      0.79
+     ],
+     "t0": 0.2,
+     "fact": "nem-girls"
+    },
+    {
+     "type": "source",
+     "text": "Nemours KidsHealth",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "लड़कियों का अलार्म, अक्सर पहले बजता है।",
+     "caption": "Ladkiyon ka alarm, aksar pehle bajta hai.",
+     "highlight": [
+      "pehle"
+     ],
+     "fact": "nem-girls"
+    },
+    {
+     "speaker": "narrator",
+     "text": "और लड़कों का, अक्सर बाद में।",
+     "caption": "Aur ladkon ka, aksar baad mein.",
+     "highlight": [
+      "baad"
+     ],
+     "fact": "nem-girls"
+    },
+    {
+     "speaker": "narrator",
+     "text": "और देर से बजना भी, आम बात है।",
+     "caption": "Aur der se bajna bhi, aam baat hai.",
+     "highlight": [
+      "aam"
+     ],
+     "fact": "nem-differ"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "happy",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "GENES = SABSE BADA HISSA",
+     "y": 620,
+     "color": "#FF6B5B",
+     "t0": 0.8,
+     "size": 44,
+     "t1": 2.65,
+     "fact": "ml-genes"
+    },
+    {
+     "type": "pill",
+     "text": "1  DOST SE COMPARE BAND",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 3.2,
+     "size": 44
+    },
+    {
+     "type": "pill",
+     "text": "2  KHAO, KHELO, POORA SO",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 4.5,
+     "size": 44,
+     "fact": [
+      "nem-food",
+      "nem-sleep",
+      "ml-nourished"
+     ]
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "TUMHARA ALARM,",
+      "TUMHARA TIME!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 6.1
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 6.9
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तुम्हारी हाइट, ज़्यादातर जीन्स तय करते हैं।",
+     "caption": "Tumhari height, zyaadatar genes tay karte hain.",
+     "highlight": [
+      "genes"
+     ],
+     "fact": "ml-genes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "तो दोस्त से कंपेयर मत करो। अच्छा खाओ, खेलो, और पूरी नींद लो!",
+     "caption": "To dost se compare mat karo. Achha khao, khelo, aur poori neend lo!",
+     "highlight": [
+      "khao,",
+      "khelo,",
+      "neend"
+     ],
+     "fact": [
+      "nem-food",
+      "nem-sleep",
+      "ml-nourished"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "nem-differ",
+   "claim": "Children grow and develop at different rates; an alarm that rings at different times is an everyday comparison for this.",
+   "source": "Nemours KidsHealth, Your Child's Growth",
+   "url": "https://www.nemours.org/kidshealth/parents/articles/childs-growth.html",
+   "quote": "some kids grow and develop at different rates"
+  },
+  {
+   "id": "nem-girls",
+   "claim": "Girls generally reach puberty, when the big growth spurt comes, earlier than boys.",
+   "source": "Nemours KidsHealth, Your Child's Growth",
+   "url": "https://www.nemours.org/kidshealth/parents/articles/childs-growth.html",
+   "quote": "Generally, girls hit puberty earlier than boys"
+  },
+  {
+   "id": "nem-food",
+   "claim": "A balanced diet helps kids reach their own full growth potential.",
+   "source": "Nemours KidsHealth, Your Child's Growth",
+   "url": "https://www.nemours.org/kidshealth/parents/articles/childs-growth.html",
+   "quote": "A balanced diet full of essential vitamins and minerals will help kids reach their full growth potential."
+  },
+  {
+   "id": "nem-sleep",
+   "claim": "Sleep gives growing bodies the rest they need.",
+   "source": "Nemours KidsHealth, Your Child's Growth",
+   "url": "https://www.nemours.org/kidshealth/parents/articles/childs-growth.html",
+   "quote": "Sleep gives growing bodies the rest they need to grow well."
+  },
+  {
+   "id": "ml-genes",
+   "claim": "About 80 percent of a person's height is determined by inherited DNA variations.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "Scientists estimate that about 80 percent of an individual’s height is determined by the DNA sequence variations they have inherited"
+  },
+  {
+   "id": "ml-nourished",
+   "claim": "Good food, health and activity help a child reach their own adult height, compared with a poor diet or illness.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "A well-nourished, healthy, and active child is likely to be taller as an adult than will be a child with a poor diet, infectious diseases, or inadequate health care."
+  }
+ ],
+ "caption": {
+  "text": "Dost lambe ho gaye? Kya karein? ⏰\n\nEvery body has its own alarm for the big growth spurt, which comes with puberty. For some it rings early, for some it rings later, and both are common.\n\nPuberty usually starts between 8 and 13 in girls and between 10 and 15 in boys (Nemours KidsHealth). So in one class, two friends of the same age can be at very different points.\n\nAdult height is mostly decided by genes (scientists estimate about 80%), so a friend's height says nothing about yours.\n\nAaj ke 2 kaam:\n1. Dost se compare karna band\n2. Achha khana, roz khel, poori neend\n\nParents: if you are worried about growth, or puberty seems very early or very late, ask your paediatrician to check the growth chart.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: Nemours KidsHealth, Your Child's Growth; MedlinePlus Genetics (NIH), Is height determined by genetics?\n\n[dost lambe ho gaye, growth spurt kab aata hai, height kab badhti hai, kids growth india, late bloomer]",
+  "hashtags": [
+   "#growthworks",
+   "#kidsgrowth",
+   "#heightfacts",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
