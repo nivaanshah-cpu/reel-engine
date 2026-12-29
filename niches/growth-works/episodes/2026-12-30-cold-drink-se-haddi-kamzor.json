@@ -1,0 +1,357 @@
+{
+ "id": "2026-12-30-cold-drink-se-haddi-kamzor",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "cold-drink-myth",
+ "features": {
+  "topic_cluster": "bones",
+  "hook_style": "myth_check",
+  "angle": "myth",
+  "visual": "musical_chair"
+ },
+ "source_signal": {
+  "reason": "Bones topic for the 20:30 slot with a question families really argue about. Its missing source was found today (AAP). Musical chairs is the one everyday comparison: one seat, two drinks."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "MYTH YA FACT?",
+      "COLD DRINK SE",
+      "HADDI KAMZOR!"
+     ],
+     "hi": [
+      "COLD",
+      "DRINK"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "[मिथ](Myth) या [फ़ैक्ट](Fact)? कोल्ड ड्रिंक से हड्डी कमज़ोर!",
+     "caption": "Myth ya fact? Cold drink se haddi kamzor!",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "चलो, एक खेल से समझते हैं।",
+     "caption": "Chalo, ek khel se samajhte hain.",
+     "highlight": [
+      "khel"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.52
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "KURSI KA KHEL"
+    },
+    {
+     "type": "drink_chair",
+     "x": 685,
+     "y": 1130,
+     "swap_at": 3.5,
+     "t0": 0.2,
+     "fact": "hc-place"
+    },
+    {
+     "type": "source",
+     "text": "HealthyChildren (AAP), Calcium",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "सोचो, कुर्सी एक है, और खिलाड़ी दो।",
+     "caption": "Socho, kursi ek hai, aur khilaadi do.",
+     "highlight": [
+      "ek"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कोल्ड ड्रिंक बैठ गई, तो दूध बाहर!",
+     "caption": "Cold drink baith gayi, to doodh baahar!",
+     "highlight": [
+      "baahar"
+     ],
+     "fact": "hc-place"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "TO SACH KYA HAI?"
+    },
+    {
+     "type": "drink_chain",
+     "x": 540,
+     "y": 1000,
+     "at": [
+      0.2,
+      1.9,
+      3.2
+     ],
+     "t0": 0.1,
+     "fact": [
+      "hc-place",
+      "hc-bones"
+     ]
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "AADHA SACH!"
+     ],
+     "x": 540,
+     "y": 1370,
+     "angle": -5,
+     "t0": 5.6,
+     "size": 72
+    },
+    {
+     "type": "source",
+     "text": "HealthyChildren (AAP), Calcium",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "कोल्ड ड्रिंक ज़्यादा, तो अक्सर दूध कम। और हड्डी को कैल्शियम भी कम।",
+     "caption": "Cold drink zyaada, to aksar doodh kam. Aur haddi ko calcium bhi kam.",
+     "highlight": [
+      "kam",
+      "kam."
+     ],
+     "fact": [
+      "hc-place",
+      "hc-calcium"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "तो ये है, आधा सच!",
+     "caption": "To ye hai, aadha sach!",
+     "highlight": [
+      "aadha",
+      "sach"
+     ],
+     "fact": [
+      "hc-place",
+      "hc-bones"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  ROZ DOODH, DAHI YA CHAAS",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 1.8,
+     "size": 44,
+     "fact": "ni-dairy"
+    },
+    {
+     "type": "pill",
+     "text": "2  COLD DRINK KABHI-KABHI",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 4.5,
+     "size": 44,
+     "fact": "hs-limit"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "KURSI",
+      "DOODH KI!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 0.6
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 6.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो कुर्सी दूध को दो। रोज़ दूध, दही, या छाछ लो।",
+     "caption": "To kursi doodh ko do. Roz doodh, dahi, ya chaas lo.",
+     "highlight": [
+      "doodh",
+      "doodh,",
+      "dahi,",
+      "chaas"
+     ],
+     "fact": "ni-dairy"
+    },
+    {
+     "speaker": "narrator",
+     "text": "और कोल्ड ड्रिंक? बस कभी कभी।",
+     "caption": "Aur cold drink? Bas kabhi-kabhi.",
+     "highlight": [
+      "kabhi-kabhi"
+     ],
+     "fact": "hs-limit"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "hc-place",
+   "claim": "Soda often takes the place of milk or other calcium-rich drinks; one chair for two players is an everyday comparison for this.",
+   "source": "AAP HealthyChildren, Calcium: The Bone Builder",
+   "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Calcium-the-Bone-Builder-Kids-and-Teens-Need.aspx",
+   "quote": "This may be because sodas often take the place of milk or other calcium-rich drinks."
+  },
+  {
+   "id": "hc-bones",
+   "claim": "Studies link drinking a lot of soda with more bone fractures; the likely reason given is less milk, so 'cold drink weakens bones' is only half the story.",
+   "source": "AAP HealthyChildren, Calcium: The Bone Builder",
+   "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Calcium-the-Bone-Builder-Kids-and-Teens-Need.aspx",
+   "quote": "Studies show that this may make you more prone to bone fractures."
+  },
+  {
+   "id": "hc-calcium",
+   "claim": "Less milk can mean less calcium, because milk and other dairy are the best food sources of calcium.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "The best food sources of calcium are milk and other dairy products, like cheese and yogurt."
+  },
+  {
+   "id": "ni-dairy",
+   "claim": "Milk and other dairy like yogurt are the best food sources of calcium (chaas is thinned yogurt).",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "The best food sources of calcium are milk and other dairy products, like cheese and yogurt."
+  },
+  {
+   "id": "hs-limit",
+   "claim": "Researchers advise children to have soft drinks only in limited amounts.",
+   "source": "J Am Diet Assoc 1999, Soft drink consumption among US children and adolescents",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10207395/",
+   "quote": "Nutrition education messages targeted to children and/or their parents should encourage limited consumption of soft drinks."
+  }
+ ],
+ "caption": {
+  "text": "Myth ya fact: cold drink se haddi kamzor hoti hai? 🥤\n\nAadha sach! Studies link drinking a lot of soda with more bone fractures. The American Academy of Pediatrics says this may be because soda often takes the place of milk or other calcium-rich drinks.\n\nSo one cold drink at a party won't spoil your bones. The habit matters: what is in your glass on most days?\n\nAaj ke 2 kaam:\n1. Roz doodh, dahi ya chaas\n2. Cold drink sirf kabhi-kabhi\n\nDoodh nahi peete? Dahi, paneer aur hari patte wali sabzi mein bhi calcium hota hai. Milk allergy or a special diet? Ask your paediatrician.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: HealthyChildren.org (AAP), Calcium: The Bone Builder Kids and Teens Need; NIAMS (NIH), Kids and Their Bones; J Am Diet Assoc 1999\n\n[cold drink se haddi kamzor, cold drink ke nuksan, haddi ke liye kya piyein, calcium for kids, doodh ya cold drink]",
+  "hashtags": [
+   "#growthworks",
+   "#bonehealth",
+   "#kidsnutrition",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
