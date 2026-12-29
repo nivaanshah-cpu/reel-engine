@@ -441,6 +441,74 @@ def moon_swirl(cv, x, y, r, c, glow=None, swirl=True):
     cv.drawPath(sw, stroke(c, max(3, r * 0.13)))
 
 
+def _drink(cv, kind, s, t=0.0, mood="happy", level=1.0):
+    """A glass of milk or a cup of cold drink with a face (half-height s, centre 0,0)."""
+    milk = kind == "milk"; ink = col("#00004F" if milk else "#FFFFFF")
+    def body(m, top=-0.9):
+        q = skia.Path(); q.moveTo(-s * (0.6 - m), s * top); q.lineTo(s * (0.6 - m), s * top); q.lineTo(s * (0.46 - m), s * (0.95 - m)); q.lineTo(-s * (0.46 - m), s * (0.95 - m)); q.close(); return q
+    if not milk: lin(cv, s * 0.1, -s * 0.8, s * 0.36, -s * 1.5, stroke(col("#FFC93C"), s * 0.1))   # straw
+    cv.drawPath(body(0), fill(col("#D9EEFC" if milk else "#8A3B22")))
+    if milk:
+        cv.save(); cv.clipRect(skia.Rect.MakeLTRB(-s, s * (0.9 - 1.6 * level), s, s)); cv.drawPath(body(0.06), fill(col("#FFFFFF"))); cv.restore()
+    else:
+        for i in range(6):
+            k = (t * 0.5 + i / 6) % 1.0; oval(cv, s * (0.3 - 0.12 * i), s * (0.8 - 1.5 * k), s * 0.045, s * 0.045, fill(col("#E3A58F")))
+    cv.drawPath(body(0), stroke(col("#4FA3D8" if milk else "#5A2110"), s * 0.08))
+    for x in (-0.2, 0.2): oval(cv, x * s, -s * 0.02, s * 0.065, s * 0.09, fill(ink))
+    m = skia.Path(); y0, dy = (0.24, 0.2) if mood == "happy" else (0.4, -0.16)
+    m.moveTo(-s * 0.17, s * y0); m.quadTo(0, s * (y0 + dy), s * 0.17, s * y0); cv.drawPath(m, stroke(ink, s * 0.065))
+
+
+def _drink_tag(cv, s, y, bg, size=34):
+    f = font(size, "Poppins-Black.ttf"); w = text_w(s, f) + 36
+    rrect(cv, -w / 2, y, w / 2, y + size * 1.6, size * 0.8, fill(col(bg))); draw_text(cv, s, 0, y + size * 1.16, f, col("#00004F"))
+
+
+def _drink_chair(cv, p, t, sc, W, H):
+    """Musical chairs with drinks: at "swap_at" the cold drink hops onto the one chair and the milk is left out.
+    {"type": "drink_chair", "x": 660, "y": 1130, "swap_at": 3.4}   y = the chair seat"""
+    k = clamp((t - p.get("swap_at", 3.0)) / 0.55); e = smooth(k); hop = 1 - k
+    def d():
+        oval(cv, 0, 235, 330, 34, fill(col("#000000", 80), blur=10)); c = "#FFC93C"; dk = stroke(col("#B98912"), 6)
+        for x in (-88, 88): lin(cv, x, 10, x * 1.12, 225, stroke(col("#B98912"), 24)); lin(cv, x, 10, x * 1.12, 225, stroke(col(c), 14))
+        for x in (-88, 88): lin(cv, x, 0, x, -330, stroke(col("#B98912"), 24)); lin(cv, x, 0, x, -330, stroke(col(c), 14))
+        rrect(cv, -112, -350, 112, -262, 20, fill(col(c))); rrect(cv, -112, -350, 112, -262, 20, dk)
+        rrect(cv, -128, -16, 128, 26, 14, fill(col(c))); rrect(cv, -128, -16, 128, 26, 14, dk)
+        cv.save(); cv.translate(-235 - 12 * e, 110 + 6 * math.sin(t * 5) * hop); cv.rotate(-7 * e)
+        _drink(cv, "milk", 100, t, "sad" if k > 0.4 else "happy"); _drink_tag(cv, "DOODH", 112, "#FFFFFF"); cv.restore()
+        cv.save(); cv.translate(235 * (1 - e), 110 - 222 * e - 150 * math.sin(math.pi * k) + 6 * math.sin(t * 5 + 2) * hop)
+        _drink(cv, "cola", 100, t);
+        if k < 0.05: _drink_tag(cv, "COLD DRINK", 112, "#FF8A7C")
+        cv.restore()
+        if k >= 1: _drink_tag(cv, "COLD DRINK", 40, "#FF8A7C", 32)
+    _with(cv, p.get("x", 660), p.get("y", 1130), sc, d)
+
+
+def _drink_chain(cv, p, t, sc, W, H):
+    """Three cards that lead to each other: cold drink up, milk down, less calcium for the bone.
+    {"type": "drink_chain", "x": 540, "y": 1000, "at": [0.4, 1.9, 3.2]}   scene seconds each card lands"""
+    cards = [("COLD DRINK", "ZYAADA", "#FF6B5B"), ("DOODH", "KAM", "#4FC3F7"), ("CALCIUM", "KAM", "#FFC93C")]
+    def d():
+        for i, ((a, b, c), at) in enumerate(zip(cards, p.get("at", [0.4, 1.6, 2.8]))):
+            al, z = pop(t, at)
+            if al <= 0.01: continue
+            x = (i - 1) * 322; _alpha_layer(cv, al)
+            if i:
+                q = skia.Path(); q.moveTo(x - 178, -24); q.lineTo(x - 144, 0); q.lineTo(x - 178, 24); q.close(); cv.drawPath(q, fill(col("#FFFFFF"))); cv.drawPath(q, stroke(col("#FFFFFF"), 8))
+            cv.translate(x, 0); cv.scale(z, z)
+            rrect(cv, -132, -210, 132, 230, 28, fill(col("#000000", 90), blur=8)); rrect(cv, -138, -220, 138, 220, 28, fill(col("#0B0B6B"))); rrect(cv, -138, -220, 138, 220, 28, stroke(col(c), 7))
+            cv.save(); cv.translate(0, -50)
+            if i < 2: _drink(cv, ("cola", "milk")[i], 92, t, ("happy", "sad")[i], 1.0 if i == 0 else 1.0 - 0.7 * smooth(clamp((t - at - 0.2) / 0.8)))
+            else:
+                cv.rotate(-35); cv.scale(3.3, 3.3); icon(cv, "bone", col(THEME.get("bone", "#F2F4F8")))
+            cv.restore()
+            draw_text(cv, a, 0, 112, font(36, "Poppins-Black.ttf"), col("#FFFFFF")); draw_text(cv, b, 0, 180, font(56, "Poppins-Black.ttf"), col(c)); cv.restore()
+    _with(cv, p.get("x", W / 2), p.get("y", 1000), sc, d)
+
+
+PROPS.update({"drink_chair": _drink_chair, "drink_chain": _drink_chain})
+
+
 def arcs_emblem(cv, x, y, s, c):
     """Growth Works arc mark: three nested 'C' arcs with straight tails to the right. s = outer height."""
     r_out = s / 2; th = s * 0.11; gap = s * 0.045
@@ -636,6 +704,8 @@ def prop_events(props, dur, _depth=0):
         elif k == "question":
             n = sum(len(l.split()) for l in (p.get("lines") or [p.get("text", "")]))
             ev += [(t0 + i * p.get("word_step", 0.12), "word", 540) for i in range(n)]
+        elif k == "drink_chair": ev += [(t0, "pop", x), (p.get("swap_at", 3.0), "swish", x), (p.get("swap_at", 3.0) + 0.5, "stamp", x)]
+        elif k == "drink_chain": ev += [(a, "pop", x) for a in p.get("at", [0.4, 1.6, 2.8])]
         elif k == "badge":
             if p.get("unlock_at") is not None: ev.append((p["unlock_at"] + 0.05, "unlock", W_DEFAULT - 120))
         elif k == "meter":
