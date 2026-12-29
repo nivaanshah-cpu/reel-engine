@@ -1,0 +1,453 @@
+{
+ "id": "2026-12-30-khel-mein-chot-lagi-kya-karein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "growth-plate-injury",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "question",
+  "angle": "checklist",
+  "visual": "wet_cement"
+ },
+ "source_signal": {
+  "reason": "Sourced, unused growth topic for the 17:00 after-school slot, when kids go out to play. Wet cement is the one everyday comparison: still soft, and easy to smooth if you act quickly."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "surprised",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "KYA KAREIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "KHEL MEIN",
+      "CHOT LAGI?",
+      "KYA KAREIN?"
+     ],
+     "hi": [
+      "CHOT"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "खेल में चोट लगी? क्या करें?",
+     "caption": "Khel mein chot lagi? Kya karein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "पहले हड्डी का एक राज़ सुनो।",
+     "caption": "Pehle haddi ka ek raaz suno.",
+     "highlight": [
+      "raaz"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "pointing",
+     "pos": 190,
+     "look": "camera",
+     "scale": 0.52
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "KYA KAREIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "NARAM HISSA"
+    },
+    {
+     "type": "growth_bone",
+     "x": 600,
+     "y": 1010,
+     "l0": 600,
+     "l1": 650,
+     "ramp": [
+      2.7,
+      4.9
+     ],
+     "label": "GROWTH ZONE",
+     "t0": 0.2,
+     "fact": "oi-where"
+    },
+    {
+     "type": "source",
+     "text": "OrthoInfo (AAOS)",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हड्डी के सिरों के पास, ग्रोथ ज़ोन होता है।",
+     "caption": "Haddi ke siron ke paas, growth zone hota hai.",
+     "highlight": [
+      "growth",
+      "zone"
+     ],
+     "fact": "oi-where"
+    },
+    {
+     "speaker": "narrator",
+     "text": "यहीं से हड्डी बढ़ती है, और ये अभी नरम है।",
+     "caption": "Yahin se haddi badhti hai, aur ye abhi naram hai.",
+     "highlight": [
+      "naram"
+     ],
+     "fact": [
+      "oi-grow",
+      "oi-soft"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "KYA KAREIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "GEELA CEMENT"
+    },
+    {
+     "type": "wet_cement",
+     "x": 540,
+     "y": 960,
+     "step_at": 1.7,
+     "fix_at": 4.3,
+     "t0": 0.2,
+     "fact": [
+      "oi-soft",
+      "oi-heal"
+     ]
+    },
+    {
+     "type": "source",
+     "text": "OrthoInfo (AAOS)",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "सोचो, गीला सीमेंट। पैर पड़ा, तो निशान रह सकता है।",
+     "caption": "Socho, geela cement. Pair pada, to nishaan reh sakta hai.",
+     "highlight": [
+      "nishaan"
+     ],
+     "fact": "oi-soft"
+    },
+    {
+     "speaker": "narrator",
+     "text": "पर जल्दी ठीक करो, तो फिर से बराबर!",
+     "caption": "Par jaldi theek karo, to phir se barabar!",
+     "highlight": [
+      "jaldi"
+     ],
+     "fact": [
+      "oi-prompt",
+      "oi-heal"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": 215,
+     "look": "camera",
+     "scale": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "KYA KAREIN",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 3,
+     "text": "YE DIKHE TO BATAO"
+    },
+    {
+     "type": "pill",
+     "text": "DARD JO JAAYE NAHI",
+     "y": 790,
+     "color": "#FF6B5B",
+     "t0": 0.15,
+     "size": 54,
+     "x": 700,
+     "fact": "oi-pain"
+    },
+    {
+     "type": "pill",
+     "text": "SOOJAN",
+     "y": 935,
+     "color": "#FFC93C",
+     "t0": 1.0,
+     "size": 54,
+     "x": 700,
+     "text_color": "#00004F",
+     "fact": "oi-swell"
+    },
+    {
+     "type": "pill",
+     "text": "CHAL NA PAAO",
+     "y": 1080,
+     "color": "#4FC3F7",
+     "t0": 2.05,
+     "size": 54,
+     "x": 700,
+     "text_color": "#00004F",
+     "fact": "oi-move"
+    },
+    {
+     "type": "source",
+     "text": "OrthoInfo (AAOS)",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दर्द जाए नहीं, सूजन हो, या चल ना पाओ?",
+     "caption": "Dard jaaye nahi, soojan ho, ya chal na paao?",
+     "highlight": [
+      "dard",
+      "soojan",
+      "chal"
+     ],
+     "fact": [
+      "oi-pain",
+      "oi-swell",
+      "oi-move"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "waving",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "happy",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "KYA KAREIN",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  GHAR PE TURANT BATAO",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 0.8,
+     "size": 44
+    },
+    {
+     "type": "pill",
+     "text": "2  DOCTOR KO JALDI DIKHAO",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 2.0,
+     "size": 44,
+     "fact": "oi-doc"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "CHOT",
+      "CHHUPAO MAT!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 3.2
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 7.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो छुपाओ मत! घर पे बताओ, और डॉक्टर को जल्दी दिखाओ।",
+     "caption": "To chhupao mat! Ghar pe batao, aur doctor ko jaldi dikhao.",
+     "highlight": [
+      "batao,",
+      "doctor"
+     ],
+     "fact": "oi-doc"
+    },
+    {
+     "speaker": "narrator",
+     "text": "सही देखभाल से, ज़्यादातर चोट ठीक हो जाती है।",
+     "caption": "Sahi dekhbhaal se, zyaadatar chot theek ho jaati hai.",
+     "highlight": [
+      "theek"
+     ],
+     "fact": "oi-heal"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "oi-where",
+   "claim": "The growth zones (growth plates) sit near the ends of bones.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "Growth plates are areas of cartilage located near the ends of bones."
+  },
+  {
+   "id": "oi-grow",
+   "claim": "Bones get longer at the growth zones near each end.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "Instead, growth occurs at each end of the bone around the growth plate."
+  },
+  {
+   "id": "oi-soft",
+   "claim": "The growth zone is the last part of the bone to harden, so it is easier to injure; wet cement is an everyday comparison for a part that has not set yet.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "Because they are the last portion of a child's bones to harden, growth plates are particularly vulnerable to injury."
+  },
+  {
+   "id": "oi-prompt",
+   "claim": "An injury there needs quick attention.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "Because the growth plate helps determine the future length and shape of the mature bone, this type of fracture usually requires prompt attention."
+  },
+  {
+   "id": "oi-heal",
+   "claim": "With proper treatment, most growth plate fractures heal without complications.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "With proper treatment, most growth plate fractures heal without complications."
+  },
+  {
+   "id": "oi-pain",
+   "claim": "Pain that does not go away is a sign of a growth plate fracture.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "A growth plate fracture usually causes persistent pain."
+  },
+  {
+   "id": "oi-swell",
+   "claim": "Swelling near the end of the bone is a sign.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "Swelling, warmth, and tenderness in the area around the end of the bone, near the joint"
+  },
+  {
+   "id": "oi-move",
+   "claim": "Not being able to move or put weight on the limb is a sign.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "An inability to move or put pressure on the limb"
+  },
+  {
+   "id": "oi-doc",
+   "claim": "A suspected growth plate injury should be seen by a doctor quickly.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "should be examined by a doctor as quickly as possible."
+  }
+ ],
+ "caption": {
+  "text": "Khel mein chot lagi? Kya karein? 🏏\n\nGrowing bones have a soft \"growth zone\" (growth plate) near each end. It is the last part of the bone to harden, so it can get hurt more easily, a bit like cement that hasn't set yet.\n\nYe dikhe to ghar pe batao aur doctor ko jaldi dikhao:\n• Dard jo jaaye nahi\n• Joint ke paas soojan\n• Haath ya pair hila na paao, ya us par wazan na daal paao\n• Haath ya pair tedha lage\n\nGood news: with proper treatment, most growth plate fractures heal without complications (OrthoInfo, AAOS).\n\nNot every bump is a fracture, and only a doctor can tell. This reel is general information, not medical advice.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSource: OrthoInfo (American Academy of Orthopaedic Surgeons), Growth Plate Fractures\n\n[khel mein chot lagi kya karein, growth plate injury, bachchon ki haddi, sports injury kids, cricket injury]",
+  "hashtags": [
+   "#growthworks",
+   "#growthplates",
+   "#bonehealth",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
