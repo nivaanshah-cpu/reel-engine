@@ -480,6 +480,47 @@ def _clock(cv, p, t, sc, W, H):
     _with(cv, x, y, sc, d)
 
 
+def _wet_cement(cv, p, t, sc, W, H):
+    """A tray of wet cement: a shoe steps in at "step_at" and leaves a print, a trowel smooths it at "fix_at"
+    (soft things take a mark, and a quick repair levels it). Scene seconds.
+    {"type": "wet_cement", "x": 540, "y": 960, "step_at": 2.2, "fix_at": 4.8}"""
+    w, h = p.get("w", 780), p.get("h", 480); st, fx = p.get("step_at", 2.0), p.get("fix_at", 4.5)
+    down = smooth(clamp((t - st + 0.35) / 0.35)); up = smooth(clamp((t - st - 0.45) / 0.4)); fix = smooth(clamp((t - fx) / 1.1))
+    def sole(c, grow=0.0, tread=None):
+        rrect(cv, -62 - grow, -150 - grow, 62 + grow, 40 + grow, 62, fill(c)); rrect(cv, -50 - grow, 58 - grow, 50 + grow, 150 + grow, 44, fill(c))
+        if tread is not None:
+            for yy in (-105, -70, -35, 0, 88, 118): lin(cv, -32, yy, 32, yy, stroke(tread, 9))
+    def d():
+        rrect(cv, -w / 2 - 24, -h / 2 - 12, w / 2 + 40, h / 2 + 44, 22, fill(col("#000000", 90), blur=12))
+        rrect(cv, -w / 2 - 30, -h / 2 - 30, w / 2 + 30, h / 2 + 30, 20, fill(col("#C98A4B")))          # wooden frame
+        rrect(cv, -w / 2 - 30, -h / 2 - 30, w / 2 + 30, h / 2 + 30, 20, stroke(col("#8F5C2C"), 6))
+        rrect(cv, -w / 2, -h / 2, w / 2, h / 2, 10, fill(col("#AEB6C4")))
+        for i in range(46):   # speckles
+            oval(cv, -w / 2 + 24 + (i * 137) % (w - 48), -h / 2 + 22 + (i * 89) % (h - 44), 4 + i % 3, 3 + i % 2, fill(col("#8E98AA" if i % 2 else "#C8CFDB")))
+        edge = -w / 2 - 60 + (w + 120) * fix
+        if t >= st:   # the print, wiped away left to right by the trowel
+            cv.save(); cv.clipRect(skia.Rect.MakeLTRB(edge, -h / 2, w / 2, h / 2)); cv.rotate(12)
+            sole(col("#C8CFDB"), 9); sole(col("#7C879B"), 0, col("#97A1B4")); cv.restore()
+        if t >= st - 0.35 and up < 1:   # the shoe comes down, presses, lifts off
+            z = 1.0 + 0.45 * (1 - down) + 0.45 * up; dy = -330 * (1 - down) - 330 * up
+            _alpha_layer(cv, min(down * 2, 1.0) * (1 - up)); cv.translate(0, dy); cv.rotate(12); cv.scale(z, z)
+            sole(col("#00004F"), 12); sole(col("#FF6B5B"), 0, col("#FFFFFF")); cv.restore()
+        if 0 < fix < 1:
+            cv.save(); cv.translate(edge, 0)
+            rrect(cv, -26, -h * 0.42, 26, h * 0.42, 10, fill(col("#E6E9EE"))); rrect(cv, -26, -h * 0.42, 26, h * 0.42, 10, stroke(col("#6F7A8E"), 5))
+            rrect(cv, -16, -70, 16, 70, 16, fill(col("#FFC93C"))); rrect(cv, -16, -70, 16, 70, 16, stroke(col("#B98912"), 4)); cv.restore()
+        if fix >= 1:   # level again: twinkles
+            for i, (sx, sy) in enumerate(((-250, -120), (0, 40), (240, -90), (150, 150), (-160, 130))):
+                s = 26 * abs(math.sin((t - fx) * 3 + i)); q = skia.Path(); q.moveTo(sx, sy - s)
+                q.quadTo(sx, sy, sx + s, sy); q.quadTo(sx, sy, sx, sy + s); q.quadTo(sx, sy, sx - s, sy); q.quadTo(sx, sy, sx, sy - s); cv.drawPath(q, fill(col("#FFC93C")))
+        done = fix >= 1; f = font(44, "Poppins-Black.ttf"); s = "PHIR SE BARABAR!" if done else "ABHI NARAM HAI"; lw = text_w(s, f) + 56
+        rrect(cv, -lw / 2, h / 2 + 62, lw / 2, h / 2 + 134, 36, fill(col("#3DDC97" if done else "#FFC93C"))); draw_text(cv, s, 0, h / 2 + 114, f, col("#00004F"))
+    _with(cv, p.get("x", W / 2), p.get("y", 960), sc, d)
+
+
+PROPS.update({"wet_cement": _wet_cement})
+
+
 @functools.lru_cache(None)
 def _logo(path):
     return skia.Image.open(str(Path(__file__).resolve().parents[2] / path))
@@ -638,6 +679,7 @@ def prop_events(props, dur, _depth=0):
             ev += [(t0 + i * p.get("word_step", 0.12), "word", 540) for i in range(n)]
         elif k == "badge":
             if p.get("unlock_at") is not None: ev.append((p["unlock_at"] + 0.05, "unlock", W_DEFAULT - 120))
+        elif k == "wet_cement": ev += [(t0, "pop", x), (p.get("step_at", 2.0), "stamp", x), (p.get("fix_at", 4.5), "swish", x), (p.get("fix_at", 4.5) + 1.1, "ding", x)]
         elif k == "meter":
             r0, r1 = p.get("ramp", [t0 + 0.3, t0 + 1.5]); ev += [(t0, "pop", x), (r0, "riser", x)]
         elif EVENT_KIND.get(k):
