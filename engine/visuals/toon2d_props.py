@@ -360,6 +360,54 @@ PROPS = {"pill": _pill, "big": _big, "meter": _meter, "icon": _icon, "stat": _st
          "ruler": _ruler, "slider": _slider, "badge": _badge, "chapter": _chapter, "source": _source,
          "stamp": _stamp, "cta": _cta}
 
+def _shop_shutter(cv, p, t, sc, W, H):
+    """A little shop with a growing bone inside; the shutter rolls down over "close" [t_a, t_b] (growth done).
+    {"type": "shop_shutter", "x": 660, "y": 1400, "grow": [0.6, 3.0], "close": [1.0, 2.2], "label": "GROWTH ZONE"}
+    y = the ground. Leave "close" out for a shop that stays open."""
+    w, h = p.get("w", 540), p.get("h", 620); hw = w / 2
+    k = smooth(clamp((t - p["close"][0]) / max(0.01, p["close"][1] - p["close"][0]))) if p.get("close") else 0.0
+    g0, g1 = p.get("grow", [0.5, 2.5]); g = smooth(clamp((t - g0) / max(0.01, g1 - g0)))
+    def d():
+        oval(cv, 0, 6, hw * 1.15, 26, fill(col("#000000", 90), blur=10))
+        rrect(cv, -hw, -h, hw, 0, 14, fill(col("#D5DAE3")))
+        ix, top, bot = hw - 34, -h + 190, -14
+        rrect(cv, -ix, top, ix, bot, 6, fill(col("#FFE9A8")))
+        cv.save(); cv.clipRect(skia.Rect.MakeLTRB(-ix, top, ix, bot))
+        oval(cv, 0, (top + bot) / 2, ix * 0.9, 190, fill(col("#FFFFFF", 150), blur=40))
+        L = 170 + 80 * g; cy = (top + bot) / 2 - 24; bw = 40; bc, be = col(THEME.get("bone", "#F2F4F8")), stroke(col("#8A93A3"), 6)
+        b = skia.Path(); b.addRect(skia.Rect.MakeLTRB(-bw / 2, cy - L / 2, bw / 2, cy + L / 2))
+        for sy in (-1, 1):
+            for sx in (-1, 1):
+                q = skia.Path(); q.addCircle(sx * 24, cy + sy * L / 2, 32); b = skia.Op(b, q, skia.PathOp.kUnion_PathOp)
+        cv.drawPath(b, fill(bc)); cv.drawPath(b, be)
+        for sy in (-1, 1): rrect(cv, -26, cy + sy * (L / 2 - 46) - 9, 26, cy + sy * (L / 2 - 46) + 9, 6, fill(col("#FF6B5B")))
+        if g0 < t < g1 + 0.6 and k == 0:   # arrows: it is getting longer
+            for sx in (-1, 1):
+                x = sx * 130; o = 10 * math.sin(t * 6)
+                lin(cv, x, cy + 70, x, cy - 60 - o, stroke(col("#1FA971"), 14))
+                lin(cv, x - 28, cy - 34 - o, x, cy - 64 - o, stroke(col("#1FA971"), 14)); lin(cv, x + 28, cy - 34 - o, x, cy - 64 - o, stroke(col("#1FA971"), 14))
+        ye = top + 26 + (bot - top - 26) * k   # shutter edge
+        cv.drawRect(skia.Rect.MakeLTRB(-ix, top, ix, ye), fill(col("#4FC3F7")))
+        yy = ye - 30
+        while yy > top: lin(cv, -ix, yy, ix, yy, stroke(col("#2387B8"), 5)); yy -= 34
+        cv.drawRect(skia.Rect.MakeLTRB(-ix, ye - 14, ix, ye), fill(col("#1C5FA8")))
+        cv.restore()
+        n = 6; aw = (w + 60) / n   # striped awning
+        for i in range(n):
+            x0 = -hw - 30 + i * aw; c = "#FF6B5B" if i % 2 == 0 else "#FFFFFF"
+            q = skia.Path(); q.moveTo(x0 + (hw - x0 - aw / 2) * 0.02, top - 74); q.lineTo(x0 + aw, top - 74); q.lineTo(x0 + aw, top - 8)
+            q.quadTo(x0 + aw / 2, top + 34, x0, top - 8); q.lineTo(x0, top - 74); q.close(); cv.drawPath(q, fill(col(c)))
+        rrect(cv, -hw - 10, -h - 6, hw + 10, top - 70, 16, fill(col("#00004F"))); rrect(cv, -hw - 10, -h - 6, hw + 10, top - 70, 16, stroke(col("#FFC93C"), 6))
+        draw_text(cv, p.get("label", "GROWTH ZONE"), 0, (-h + top - 76) / 2 + 20, font(54, "Poppins-Black.ttf"), col("#FFC93C"))
+        done = k > 0.97; txt = "BAND" if done else "KHULI HAI"; f = font(40, "Poppins-Black.ttf"); tw = text_w(txt, f) + 44
+        if done or not p.get("close") or t < p["close"][0]:
+            rrect(cv, -tw / 2, -92, tw / 2, -28, 14, fill(col("#FF6B5B" if done else "#3DDC97"))); draw_text(cv, txt, 0, -46, f, col("#FFFFFF" if done else "#00004F"))
+    _with(cv, p.get("x", 660), p.get("y", 1400), sc, d)
+
+
+PROPS.update({"shop_shutter": _shop_shutter})
+
+
 def _question(cv, p, t, sc, W, H):
     """Big bold question hook (science-explainer style): words drop in one by one, key words in yellow,
     then the block holds. "lines": ["DAL PAR NIMBU", "KYUN NICHODTE", "HAIN?"], "hi": ["NIMBU"]."""
@@ -633,6 +681,7 @@ def prop_events(props, dur, _depth=0):
         k = p.get("type"); t0 = p.get("t0", 0.0); x = p.get("x", 540)
         if k == "worker": ev += worker_events(p, dur)
         elif k == "bone_site": ev += [(t0, "pop", x)] + bone_site_events(p, dur)
+        elif k == "shop_shutter": ev += [(t0, "pop_big", x)] + ([(p["close"][0], "swish", x), (p["close"][1], "stamp", x)] if p.get("close") else [])
         elif k == "question":
             n = sum(len(l.split()) for l in (p.get("lines") or [p.get("text", "")]))
             ev += [(t0 + i * p.get("word_step", 0.12), "word", 540) for i in range(n)]
