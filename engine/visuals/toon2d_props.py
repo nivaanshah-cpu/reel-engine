@@ -388,6 +388,45 @@ def _question(cv, p, t, sc, W, H):
             x += text_w(w, f) + sp
 
 
+def _duo_cycle(cv, p, t, sc, W, H):
+    """A bicycle whose two wheels carry a name each; a wheel pops in at "at" [t_front, t_back]. With "loose"
+    (scene seconds) the back wheel comes loose and the cycle wobbles until "fix". Wheels roll from "roll" on.
+    {"type": "duo_cycle", "x": 540, "y": 1330, "at": [0.3, 3.0], "names": ["CALCIUM", "VITAMIN D"]}   y = ground"""
+    r = p.get("r", 150); dx = p.get("gap", 235); a0, a1 = p.get("at", [0.0, 0.0]); names = p.get("names", ["CALCIUM", "VITAMIN D"])
+    lo, fx = p.get("loose"), p.get("fix"); bad = lo is not None and t > lo and (fx is None or t < fx)
+    roll = max(0.0, t - p["roll"]) if p.get("roll") is not None else 0.0
+    wob = 3.2 * math.sin(t * 13) * clamp((t - lo) / 0.3) if bad else 0.0
+    def wheel(x, c, name, at, off):
+        al, z = pop(t, at)
+        cv.save(); cv.translate(x, -r)
+        if al < 0.99: cv.drawCircle(0, 0, r, skia.Paint(AntiAlias=True, Color=col("#FFFFFF", 110), Style=skia.Paint.kStroke_Style, StrokeWidth=7, PathEffect=skia.DashPathEffect.Make([22, 18], 0)))
+        if al > 0.01:
+            _alpha_layer(cv, al); cv.translate(*off); cv.scale(z, z)
+            oval(cv, 0, 0, r * 1.05, r * 1.05, fill(col(c, 60), blur=22)); oval(cv, 0, 0, r - 8, r - 8, fill(col("#0B0B6B")))
+            for i in range(6):
+                a = roll * 3.2 + i * math.pi / 3; lin(cv, 0, 0, (r - 14) * math.cos(a), (r - 14) * math.sin(a), stroke(col("#D5DAE3", 150), 5))
+            oval(cv, 0, 0, r - 8, r - 8, stroke(col(c), 22)); oval(cv, 0, 0, r + 6, r + 6, stroke(col("#FFFFFF"), 5))
+            f = font(r * 0.24, "Poppins-Black.ttf"); w = text_w(name, f) + 34
+            rrect(cv, -w / 2, -31, w / 2, 31, 31, fill(col(c))); draw_text(cv, name, 0, 13, f, col("#00004F")); cv.restore()
+        cv.restore()
+    def d():
+        oval(cv, 0, 4, dx + r, 20, fill(col("#000000", 90), blur=10)); cv.rotate(wob)
+        off = (26 + 8 * math.sin(t * 17), 7 * math.sin(t * 11)) if bad else (0, 0)
+        fr = stroke(col("#FF6B5B"), 24); B, F = (-dx, -r), (dx, -r); seat, head, ped = (-dx * 0.42, -r * 2.35), (dx * 0.62, -r * 2.45), (-dx * 0.08, -r * 0.95)
+        for a, b in ((B, seat), (B, ped), (seat, ped), (seat, head), (ped, head), (head, F)): lin(cv, *a, *b, fr)
+        lin(cv, *seat, seat[0] - 10, seat[1] - 50, stroke(col("#D5DAE3"), 16)); rrect(cv, seat[0] - 80, seat[1] - 78, seat[0] + 56, seat[1] - 44, 17, fill(col("#FFC93C")))
+        lin(cv, *head, head[0] - 14, head[1] - 80, stroke(col("#D5DAE3"), 16)); lin(cv, head[0] - 14, head[1] - 80, head[0] - 84, head[1] - 100, stroke(col("#FFC93C"), 22))
+        wheel(dx, "#4FC3F7", names[0], a0, (0, 0)); wheel(-dx, "#FFC93C", names[1], a1, off)
+        oval(cv, *ped, 22, 22, fill(col("#D5DAE3")))
+        if p.get("roll") is not None and t > p["roll"]:   # speed lines
+            for i in range(3):
+                k = (t * 1.6 + i / 3) % 1.0; yy = -r * (0.6 + 0.8 * i); lin(cv, -dx - r - 20 - 60 * k, yy, -dx - r - 70 - 60 * k, yy, stroke(col("#FFFFFF", int(200 * (1 - k))), 8))
+    _with(cv, p.get("x", W / 2), p.get("y", 1330), sc, d)
+
+
+PROPS.update({"duo_cycle": _duo_cycle})
+
+
 def _xray(cv, p, t, sc, W, H):
     """X-ray lens over the character's body: a glowing ring, a cut-away inside ("blood" vessel with
     flowing cells, or "bone"), a scan line, and its own props (e.g. workers) drawn clipped inside.
@@ -642,6 +681,7 @@ def prop_events(props, dur, _depth=0):
             r0, r1 = p.get("ramp", [t0 + 0.3, t0 + 1.5]); ev += [(t0, "pop", x), (r0, "riser", x)]
         elif EVENT_KIND.get(k):
             ev.append((t0 + (0.0 if k != "stamp" else 0.2), EVENT_KIND[k], x))
+        if k == "duo_cycle": ev += [(a, "pop_big", x) for a in p.get("at", []) if a >= 0] + [(p[n], "swish", x) for n in ("loose", "roll") if p.get(n) is not None]
         if k == "xray" and _depth < 2:
             ev += prop_events(p.get("props"), dur, _depth + 1)
     # props that share a beat get one cue
