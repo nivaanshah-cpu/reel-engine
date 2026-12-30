@@ -1,0 +1,407 @@
+{
+ "id": "2026-12-31-18-ke-baad-height-badhti-hai",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "height-after-plates-close",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "myth_check",
+  "angle": "myth",
+  "visual": "shop_shutter"
+ },
+ "source_signal": {
+  "reason": "Growth topic for the 17:00 slot, on a question teens really search. A shop with a shutter is the one everyday comparison: open while growing, shut when growth is done."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.74
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "MYTH YA FACT?",
+      "18 KE BAAD HEIGHT",
+      "NAHI BADHTI!"
+     ],
+     "hi": [
+      "18",
+      "NAHI"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "[मिथ](Myth) या [फ़ैक्ट](Fact)? अठारह के बाद हाइट नहीं बढ़ती!",
+     "caption": "Myth ya fact? 18 ke baad height nahi badhti!",
+     "highlight": [],
+     "fact": [
+      "cm-age",
+      "ne-late"
+     ],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "चलो, एक दुकान से समझते हैं।",
+     "caption": "Chalo, ek dukaan se samajhte hain.",
+     "highlight": [
+      "dukaan"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "pointing",
+     "pos": 190,
+     "look": "camera",
+     "scale": 0.52
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "DUKAAN KHULI HAI"
+    },
+    {
+     "type": "shop_shutter",
+     "x": 690,
+     "y": 1400,
+     "grow": [
+      2.5,
+      4.6
+     ],
+     "t0": 0.2,
+     "fact": "oi-grow"
+    },
+    {
+     "type": "source",
+     "text": "OrthoInfo (AAOS)",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हड्डी का ग्रोथ ज़ोन, एक दुकान जैसा है।",
+     "caption": "Haddi ka growth zone, ek dukaan jaisa hai.",
+     "highlight": [
+      "growth",
+      "zone"
+     ],
+     "fact": "oi-grow"
+    },
+    {
+     "speaker": "narrator",
+     "text": "जब तक दुकान खुली है, हड्डी लंबी होती है।",
+     "caption": "Jab tak dukaan khuli hai, haddi lambi hoti hai.",
+     "highlight": [
+      "khuli"
+     ],
+     "fact": "oi-grow"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": 180,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "SHUTTER KAB GIRTA HAI?"
+    },
+    {
+     "type": "shop_shutter",
+     "x": 690,
+     "y": 1400,
+     "grow": [
+      -3,
+      -2
+     ],
+     "close": [
+      0.9,
+      2.2
+     ],
+     "t0": 0.0,
+     "fact": [
+      "oi-hard",
+      "cm-closed"
+     ]
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "ZYAADATAR",
+      "SACH!"
+     ],
+     "x": 690,
+     "y": 1090,
+     "angle": -6,
+     "t0": 7.3,
+     "size": 72
+    },
+    {
+     "type": "source",
+     "text": "Children's Minnesota; Nemours KidsHealth",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "बड़े होने पर, इसका शटर बंद हो जाता है।",
+     "caption": "Bade hone par, iska shutter band ho jaata hai.",
+     "highlight": [
+      "band"
+     ],
+     "fact": [
+      "oi-hard",
+      "cm-closed"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "ज़्यादातर बच्चों में, अठारह से पहले ही।",
+     "caption": "Zyaadatar bachchon mein, 18 se pehle hi.",
+     "highlight": [
+      "18"
+     ],
+     "fact": "cm-age"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कुछ लड़कों में, थोड़ा बाद में।",
+     "caption": "Kuch ladkon mein, thoda baad mein.",
+     "highlight": [
+      "baad"
+     ],
+     "fact": "ne-late"
+    },
+    {
+     "speaker": "narrator",
+     "text": "तो ये है, ज़्यादातर सच!",
+     "caption": "To ye hai, zyaadatar sach!",
+     "highlight": [
+      "sach"
+     ],
+     "fact": [
+      "cm-age",
+      "ne-late"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  ACHHA KHAO, ROZ KHELO",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 2.3,
+     "size": 44,
+     "fact": "ne-pot"
+    },
+    {
+     "type": "pill",
+     "text": "2  POORI NEEND LO",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 4.1,
+     "size": 44,
+     "fact": "ne-pot"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "ABHI KA TIME",
+      "KAAM KA HAI!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 0.6
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 5.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हाइट ज़्यादातर जीन्स तय करते हैं।",
+     "caption": "Height, zyaadatar genes tay karte hain.",
+     "highlight": [
+      "genes"
+     ],
+     "fact": "ml-genes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "पर अभी अच्छा खाओ, रोज़ खेलो, और पूरी नींद लो!",
+     "caption": "Par abhi achha khao, roz khelo, aur poori neend lo!",
+     "highlight": [
+      "khao,",
+      "khelo,",
+      "neend"
+     ],
+     "fact": "ne-pot"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "oi-grow",
+   "claim": "Bones get longer at the growth zones near each end; an open shop is an everyday comparison for a growth zone that is still working.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "Instead, growth occurs at each end of the bone around the growth plate."
+  },
+  {
+   "id": "oi-hard",
+   "claim": "When a child is fully grown, the growth zones turn into solid bone (the shutter comes down).",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "When a child is fully grown, the growth plates harden into solid bone."
+  },
+  {
+   "id": "cm-closed",
+   "claim": "Once the growth zone closes, bones no longer get longer.",
+   "source": "Children's Minnesota, Growth Plates",
+   "url": "https://www.childrensmn.org/educationmaterials/parents/article/18433/growth-plates/",
+   "quote": "After a growth plate closes, the bones are no longer growing."
+  },
+  {
+   "id": "cm-age",
+   "claim": "For most children the growth zones close before 18: usually 13-15 for girls and 15-17 for boys.",
+   "source": "Children's Minnesota, Growth Plates",
+   "url": "https://www.childrensmn.org/educationmaterials/parents/article/18433/growth-plates/",
+   "quote": "For girls, this usually is when they're 13–15; for boys, it's when they're 15–17."
+  },
+  {
+   "id": "ne-late",
+   "claim": "Some boys who start puberty late still grow in their late teens, and a few into their early 20s, so the statement is mostly, not always, true.",
+   "source": "Nemours KidsHealth, Feeling Too Tall or Too Short",
+   "url": "https://www.nemours.org/kidshealth/parents/articles/child-height-and-growth.html",
+   "quote": "A few of these boys may grow taller even into their early 20s."
+  },
+  {
+   "id": "ne-pot",
+   "claim": "Good food, play and sleep help kids reach their own potential height; no extra height is promised.",
+   "source": "Nemours KidsHealth, Feeling Too Tall or Too Short",
+   "url": "https://www.nemours.org/kidshealth/parents/articles/child-height-and-growth.html",
+   "quote": "With the right nutrition, exercise, and sleep, kids are likely to reach their maximum potential height."
+  },
+  {
+   "id": "ml-genes",
+   "claim": "Genes decide most of a person's height.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "Scientists estimate that about 80 percent of an individual’s height is determined by the DNA sequence variations they have inherited"
+  }
+ ],
+ "caption": {
+  "text": "Myth ya fact: 18 ke baad height nahi badhti? 📏\n\nZyaadatar sach! Bones get longer at soft growth zones near their ends (doctors call them growth plates). When a child is fully grown, these harden into solid bone, and the bone stops getting longer.\n\nWhen? Usually around 13 to 15 for girls and 15 to 17 for boys. Boys who start puberty late can keep growing in their late teens, and a few even into their early 20s. Har body ka apna time hota hai.\n\nSo a powder or a trick that promises extra height to a fully grown adult? Bones that have finished growing don't restart.\n\nAbhi ke 2 kaam:\n1. Achha khao, roz khelo\n2. Poori neend lo\n\nGenes decide most of our height. Food, play and sleep help you reach your own potential. Growth ki fikr hai? Ask your paediatrician.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: Children's Minnesota, Growth Plates; OrthoInfo (AAOS); Nemours KidsHealth; MedlinePlus Genetics (NIH)\n\n[18 ke baad height, height kab tak badhti hai, height growth age, growth plates kab band hote hain, height after 18]",
+  "hashtags": [
+   "#growthworks",
+   "#kidsgrowth",
+   "#growthplates",
+   "#heightfacts",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
