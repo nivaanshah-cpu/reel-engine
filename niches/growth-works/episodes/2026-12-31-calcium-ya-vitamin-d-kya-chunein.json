@@ -1,0 +1,384 @@
+{
+ "id": "2026-12-31-calcium-ya-vitamin-d-kya-chunein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "calcium-vs-vitd",
+ "features": {
+  "topic_cluster": "bones",
+  "hook_style": "choice_question",
+  "angle": "two_things",
+  "visual": "duo_cycle"
+ },
+ "source_signal": {
+  "reason": "Bones topic for the 20:30 slot and the last sourced week-1 pick on bones. A bicycle with two wheels is the one everyday comparison: calcium and vitamin D work as a pair."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "HADDI KE LIYE",
+      "CALCIUM YA",
+      "VITAMIN D?"
+     ],
+     "hi": [
+      "CALCIUM",
+      "VITAMIN",
+      "D?"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हड्डी के लिए क्या चुनें? कैल्शियम, या विटामिन डी?",
+     "caption": "Haddi ke liye kya chunein? Calcium, ya vitamin D?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "जवाब, एक साइकिल में छुपा है!",
+     "caption": "Jawab, ek cycle mein chhupa hai!",
+     "highlight": [
+      "cycle"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "pointing",
+     "pos": 150,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "DO PAHIYE"
+    },
+    {
+     "type": "duo_cycle",
+     "x": 665,
+     "y": 1410,
+     "r": 122,
+     "gap": 190,
+     "at": [
+      0.4,
+      3.9
+     ],
+     "t0": 0.0,
+     "fact": [
+      "ni-cal",
+      "od-d"
+     ]
+    },
+    {
+     "type": "source",
+     "text": "NIAMS (NIH); NIH ODS",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पहला पहिया है कैल्शियम। हड्डी इसी से मज़बूत बनती है।",
+     "caption": "Pehla pahiya hai calcium. Haddi isi se mazboot banti hai.",
+     "highlight": [
+      "calcium."
+     ],
+     "fact": "od-block"
+    },
+    {
+     "speaker": "narrator",
+     "text": "दूसरा पहिया है विटामिन डी।",
+     "caption": "Doosra pahiya hai vitamin D.",
+     "highlight": [
+      "vitamin",
+      "D."
+     ],
+     "fact": "od-d"
+    },
+    {
+     "speaker": "narrator",
+     "text": "ये खाने का कैल्शियम, बॉडी तक पहुंचाता है।",
+     "caption": "Ye khaane ka calcium, body tak pahunchata hai.",
+     "highlight": [
+      "body"
+     ],
+     "fact": [
+      "ni-d",
+      "od-d"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": 150,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "EK PAHIYA DHEELA?"
+    },
+    {
+     "type": "duo_cycle",
+     "x": 665,
+     "y": 1410,
+     "r": 122,
+     "gap": 190,
+     "at": [
+      -1,
+      -1
+     ],
+     "loose": 0.4,
+     "fix": 3.1,
+     "roll": 3.5,
+     "t0": 0.0,
+     "fact": "od-d"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "DONO CHAHIYE!"
+     ],
+     "x": 665,
+     "y": 800,
+     "angle": -4,
+     "t0": 4.2,
+     "size": 72
+    },
+    {
+     "type": "source",
+     "text": "NIH ODS, Vitamin D",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "एक पहिया ढीला, तो साइकिल ठीक से नहीं चलती।",
+     "caption": "Ek pahiya dheela, to cycle theek se nahi chalti.",
+     "highlight": [
+      "dheela,"
+     ],
+     "fact": "od-d"
+    },
+    {
+     "speaker": "narrator",
+     "text": "इसलिए चुनना नहीं है। दोनों चाहिए!",
+     "caption": "Isliye chunna nahi hai. Dono chahiye!",
+     "highlight": [
+      "dono"
+     ],
+     "fact": [
+      "od-block",
+      "od-d"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  DOODH, DAHI YA PANEER",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 0.8,
+     "size": 44,
+     "fact": "ni-cal"
+    },
+    {
+     "type": "pill",
+     "text": "2  ROZ BAHAR KHELO",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 4.0,
+     "size": 44,
+     "fact": "od-sun"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "DONO PAHIYE",
+      "TIGHT!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 0.4
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 6.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "कैल्शियम के लिए, दूध, दही, या पनीर खाओ।",
+     "caption": "Calcium ke liye, doodh, dahi, ya paneer khao.",
+     "highlight": [
+      "doodh,",
+      "dahi,",
+      "paneer"
+     ],
+     "fact": "ni-cal"
+    },
+    {
+     "speaker": "narrator",
+     "text": "विटामिन डी के लिए, रोज़ थोड़ी देर धूप में खेलो!",
+     "caption": "Vitamin D ke liye, roz thodi der dhoop mein khelo!",
+     "highlight": [
+      "dhoop",
+      "khelo"
+     ],
+     "fact": "od-sun"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "od-block",
+   "claim": "Calcium is one of the main building blocks of strong bones.",
+   "source": "NIH Office of Dietary Supplements, Vitamin D Fact Sheet for Consumers",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+   "quote": "It helps your body absorb calcium, one of the main building blocks for strong bones."
+  },
+  {
+   "id": "od-d",
+   "claim": "Vitamin D helps the body absorb calcium, so the two work as a pair; two wheels of a cycle is an everyday comparison for this.",
+   "source": "NIH Office of Dietary Supplements, Vitamin D Fact Sheet for Consumers",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+   "quote": "It helps your body absorb calcium, one of the main building blocks for strong bones."
+  },
+  {
+   "id": "ni-d",
+   "claim": "Vitamin D helps the body take in the calcium in food.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Helps absorb the calcium we get from food."
+  },
+  {
+   "id": "ni-cal",
+   "claim": "Milk and other dairy (dahi, paneer) are the best food sources of calcium.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "The best food sources of calcium are milk and other dairy products, like cheese and yogurt."
+  },
+  {
+   "id": "od-sun",
+   "claim": "The body makes vitamin D when bare skin is out in the sun.",
+   "source": "NIH Office of Dietary Supplements, Vitamin D Fact Sheet for Consumers",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+   "quote": "Your body makes vitamin D when your bare skin is exposed to the sun."
+  }
+ ],
+ "caption": {
+  "text": "Haddi ke liye kya chunein: calcium ya vitamin D? 🚲\n\nDono! Think of a bicycle. Calcium is one wheel: it is one of the main building blocks of strong bones. Vitamin D is the other: it helps the body absorb the calcium we eat. Ek pahiya dheela ho, to cycle theek se nahi chalti.\n\nAaj ke 2 kaam:\n1. Doodh, dahi ya paneer khao\n2. Roz thodi der bahar khelo\n\nThe body makes vitamin D when bare skin is out in the sun. Zyada der dhoop mein ho, to sunscreen lagao. Milk allergy, or worried about vitamin D? Ask your paediatrician before giving anything extra.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: NIH Office of Dietary Supplements, Vitamin D fact sheet; NIAMS (NIH), Kids and Their Bones\n\n[calcium ya vitamin D, haddi ke liye kya khayein, calcium and vitamin D for kids, strong bones for kids, vitamin D ke fayde]",
+  "hashtags": [
+   "#growthworks",
+   "#bonehealth",
+   "#kidsnutrition",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
