@@ -1,0 +1,404 @@
+{
+ "id": "2027-01-01-protein-ke-liye-kya-khayein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "protein-building-blocks",
+ "features": {
+  "topic_cluster": "nutrients",
+  "hook_style": "quiz_question",
+  "angle": "quiz",
+  "visual": "toy_blocks"
+ },
+ "source_signal": {
+  "reason": "Nutrient topic for the 20:30 slot (none since 27 Dec), as Friday's quiz. Toy blocks are the one everyday comparison: the body joins protein pieces into new parts."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.66
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "PROTEIN KE LIYE",
+      "KYA KHAYEIN?"
+     ],
+     "hi": [
+      "PROTEIN"
+     ],
+     "y": 560,
+     "t0": 0.05,
+     "word_step": 0.1
+    },
+    {
+     "type": "pill",
+     "text": "A  DAL",
+     "x": 300,
+     "y": 790,
+     "color": "#FF6B5B",
+     "t0": 1.45,
+     "size": 46
+    },
+    {
+     "type": "pill",
+     "text": "B  ANDA",
+     "x": 770,
+     "y": 790,
+     "color": "#1C5FA8",
+     "t0": 2.0,
+     "size": 46
+    },
+    {
+     "type": "pill",
+     "text": "C  DAHI",
+     "x": 300,
+     "y": 895,
+     "color": "#7A4FE0",
+     "t0": 2.6,
+     "size": 46
+    },
+    {
+     "type": "pill",
+     "text": "D  YE SAB",
+     "x": 770,
+     "y": 895,
+     "color": "#1FA971",
+     "t0": 3.2,
+     "size": 46
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "[प्रोटीन](Protein) के लिए क्या खाएं?",
+     "caption": "Protein ke liye kya khayein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "दाल, अंडा, दही, या ये सब?",
+     "caption": "Dal, anda, dahi, ya ye sab?",
+     "highlight": [],
+     "no_caption": true
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "pointing",
+     "pos": 160,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "PROTEIN KARTA KYA HAI?"
+    },
+    {
+     "type": "toy_blocks",
+     "x": 690,
+     "y": 1405,
+     "build": [
+      0.3,
+      3.4
+     ],
+     "swap": 5.8,
+     "t0": 0.0,
+     "fact": "cm-build"
+    },
+    {
+     "type": "source",
+     "text": "Children's Minnesota",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "प्रोटीन, खिलौने वाले ब्लॉक्स जैसा है।",
+     "caption": "Protein, khilaune wale blocks jaisa hai.",
+     "highlight": [
+      "blocks"
+     ],
+     "fact": "cm-build"
+    },
+    {
+     "speaker": "narrator",
+     "text": "बॉडी इन्हें जोड़कर, अपने हिस्से बनाती है।",
+     "caption": "Body inhein jodkar, apne hisse banati hai.",
+     "highlight": [
+      "apne"
+     ],
+     "fact": "cm-build"
+    },
+    {
+     "speaker": "narrator",
+     "text": "और पुराने हिस्से, ठीक भी करती है!",
+     "caption": "Aur puraane hisse, theek bhi karti hai!",
+     "highlight": [
+      "theek"
+     ],
+     "fact": "cm-build"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "pointing",
+     "pos": 150,
+     "look": "camera",
+     "scale": 0.48
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "BLOCKS KAHAN MILENGE?"
+    },
+    {
+     "type": "protein_plates",
+     "x": 680,
+     "y": 880,
+     "at": [
+      0.2,
+      1.1,
+      2.1
+     ],
+     "t0": 0.0,
+     "fact": "cm-food"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "D: YE SAB!"
+     ],
+     "x": 680,
+     "y": 1365,
+     "angle": -4,
+     "t0": 4.8,
+     "size": 72
+    },
+    {
+     "type": "source",
+     "text": "Children's Minnesota",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दाल में हैं, और अंडे में भी।",
+     "caption": "Dal mein hain, aur ande mein bhi.",
+     "highlight": [
+      "dal",
+      "ande"
+     ],
+     "fact": "cm-food"
+    },
+    {
+     "speaker": "narrator",
+     "text": "दूध, दही और पनीर में भी हैं।",
+     "caption": "Doodh, dahi aur paneer mein bhi hain.",
+     "highlight": [
+      "doodh",
+      "dahi",
+      "paneer"
+     ],
+     "fact": "cm-food"
+    },
+    {
+     "speaker": "narrator",
+     "text": "तो सही जवाब है, ये सब!",
+     "caption": "To sahi jawab hai, ye sab!",
+     "highlight": [
+      "ye",
+      "sab"
+     ],
+     "fact": "cm-food"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  DAL, RAJMA YA CHANA",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 0.5,
+     "size": 44,
+     "fact": "cm-food"
+    },
+    {
+     "type": "pill",
+     "text": "2  DAHI, PANEER YA ANDA",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 3.2,
+     "size": 44,
+     "fact": "cm-food"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "THALI MEIN",
+      "MIX KARO!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 0.5
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 5.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हर दिन, दाल, राजमा या चना खाओ।",
+     "caption": "Har din, dal, rajma ya chana khao.",
+     "highlight": [
+      "dal,",
+      "rajma",
+      "chana"
+     ],
+     "fact": "cm-food"
+    },
+    {
+     "speaker": "narrator",
+     "text": "साथ में लो, दही, पनीर या अंडा।",
+     "caption": "Saath mein lo, dahi, paneer ya anda.",
+     "highlight": [
+      "dahi,",
+      "paneer",
+      "anda"
+     ],
+     "fact": [
+      "cm-food",
+      "cm-mix"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "cm-build",
+   "claim": "Protein builds, looks after and replaces body tissue; toy blocks joined into new parts are an everyday comparison.",
+   "source": "Children's Minnesota, Learning About Proteins",
+   "url": "https://www.childrensmn.org/educationmaterials/kids/article/9293/learning-about-proteins/",
+   "quote": "Protein builds, maintains, and replaces the tissues in your body."
+  },
+  {
+   "id": "cm-food",
+   "claim": "Dal, rajma and chana (legumes), eggs, and dairy (doodh, dahi, paneer) are all good protein foods.",
+   "source": "Children's Minnesota, Learning About Proteins",
+   "url": "https://www.childrensmn.org/educationmaterials/kids/article/9293/learning-about-proteins/",
+   "quote": "the best sources are beef, poultry, fish, eggs, dairy products, nuts, seeds, and legumes like black beans and lentils."
+  },
+  {
+   "id": "cm-mix",
+   "claim": "Mixing different protein foods through the day is enough.",
+   "source": "Children's Minnesota, Learning About Proteins",
+   "url": "https://www.childrensmn.org/educationmaterials/kids/article/9293/learning-about-proteins/",
+   "quote": "As long as you have a variety of protein sources throughout the day, your body will grab what it needs from each meal."
+  }
+ ],
+ "caption": {
+  "text": "Protein ke liye kya khayein: dal, anda, dahi, ya ye sab? 🧱\n\nSahi jawab: ye sab!\n\nThink of protein as toy blocks. The body joins them to build new parts, and to repair and replace old ones.\n\nAaj ki thali:\n1. Dal, rajma ya chana\n2. Dahi, paneer ya anda (jo ghar mein khaate ho)\n\nEvery meal doesn't need everything. A variety of protein foods through the day works well.\n\nMilk, egg or nut allergy? Choose the foods your doctor says are safe for you.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSource: Children's Minnesota, Learning About Proteins\n\n[protein ke liye kya khayein, protein foods for kids, vegetarian protein for kids, dal mein protein, bachchon ke liye protein]",
+  "hashtags": [
+   "#growthworks",
+   "#kidsnutrition",
+   "#kidsgrowth",
+   "#hindiparenting",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
