@@ -1,0 +1,375 @@
+{
+ "id": "2027-01-01-height-ke-liye-stretching-karein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "hanging-myth",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "action_question",
+  "angle": "myth",
+  "visual": "stretch_band"
+ },
+ "source_signal": {
+  "reason": "Growth topic for the 17:00 slot, on a question many teens search. A rubber band is the one everyday comparison: pull it and it looks longer, let go and it is the same again."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.74
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "HEIGHT KE LIYE",
+      "STRETCHING",
+      "KAREIN?"
+     ],
+     "hi": [
+      "STRETCHING"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हाइट के लिए, क्या स्ट्रेचिंग करनी चाहिए?",
+     "caption": "Height ke liye, kya stretching karni chahiye?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "पहले, ये रबर बैंड देखो।",
+     "caption": "Pehle, ye rubber band dekho.",
+     "highlight": [
+      "rubber",
+      "band"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "KHEENCHO, PHIR CHHODO"
+    },
+    {
+     "type": "stretch_band",
+     "x": 690,
+     "y": 1405,
+     "pull": [
+      0.2,
+      1.3
+     ],
+     "release": 1.9,
+     "t0": 0.0,
+     "fact": "cc-no"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "HEIGHT",
+      "WAHI KI WAHI!"
+     ],
+     "x": 660,
+     "y": 800,
+     "angle": -5,
+     "t0": 4.0,
+     "size": 60
+    },
+    {
+     "type": "source",
+     "text": "Cleveland Clinic",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "इसे खींचो, तो लंबा दिखता है।",
+     "caption": "Ise kheencho, to lamba dikhta hai.",
+     "highlight": [
+      "kheencho,"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "छोड़ो, तो वापस पहले जैसा!",
+     "caption": "Chhodo, to wapas pehle jaisa!",
+     "highlight": [
+      "wapas"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "[स्ट्रेचिंग](Stretching) से भी, हाइट नहीं बढ़ती।",
+     "caption": "Stretching se bhi, height nahi badhti.",
+     "highlight": [
+      "nahi"
+     ],
+     "fact": "cc-no"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "HADDI KAISE BADHTI HAI?"
+    },
+    {
+     "type": "growth_bone",
+     "x": 570,
+     "y": 1110,
+     "l0": 440,
+     "l1": 530,
+     "label": "GROWTH ZONE",
+     "label_size": 36,
+     "ramp": [
+      0.3,
+      2.3
+     ],
+     "t0": 0.0,
+     "fact": [
+      "oi-grow",
+      "ml-genes"
+     ]
+    },
+    {
+     "type": "source",
+     "text": "OrthoInfo; MedlinePlus; Cleveland Clinic",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "हड्डी, अपने [ग्रोथ](growth) [ज़ोन](zone) से लंबी होती है।",
+     "caption": "Haddi, apne growth zone se lambi hoti hai.",
+     "highlight": [
+      "growth",
+      "zone"
+     ],
+     "fact": "oi-grow"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कितनी लंबी? ये ज़्यादातर जीन्स तय करते हैं।",
+     "caption": "Kitni lambi? Ye zyaadatar genes tay karte hain.",
+     "highlight": [
+      "genes"
+     ],
+     "fact": "ml-genes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "पर स्ट्रेचिंग बेकार नहीं है!",
+     "caption": "Par stretching bekaar nahi hai!",
+     "highlight": [
+      "bekaar"
+     ],
+     "fact": "cc-no"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  STRETCH KARO, SEEDHE RAHO",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 0.4,
+     "size": 44,
+     "fact": "cc-no"
+    },
+    {
+     "type": "pill",
+     "text": "2  KHAO, KHELO, SO JAO",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 3.1,
+     "size": 44,
+     "fact": "ne-pot"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "SEEDHE KHADE HO,",
+      "KHUL KE KHELO!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 0.5
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 6.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "ये तुम्हें, सीधा खड़ा होने में मदद करती है।",
+     "caption": "Ye tumhein, seedha khada hone mein madad karti hai.",
+     "highlight": [
+      "seedha"
+     ],
+     "fact": "cc-no"
+    },
+    {
+     "speaker": "narrator",
+     "text": "और साथ में, अच्छा खाओ, रोज़ खेलो, पूरी नींद लो!",
+     "caption": "Aur saath mein, achha khao, roz khelo, poori neend lo!",
+     "highlight": [
+      "khao,",
+      "khelo,",
+      "neend"
+     ],
+     "fact": "ne-pot"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "cc-no",
+   "claim": "Stretching does not add height, but it can help you stand straighter. The rubber band is an everyday comparison for 'pulled, then back to the same'.",
+   "source": "Cleveland Clinic, Does Stretching Make You Taller?",
+   "url": "https://health.clevelandclinic.org/does-stretching-make-you-taller",
+   "quote": "Stretching won't increase your height, but it can help you stand taller"
+  },
+  {
+   "id": "oi-grow",
+   "claim": "Bones get longer at the growth zones near each end.",
+   "source": "OrthoInfo (AAOS), Growth Plate Fractures",
+   "url": "https://orthoinfo.org/diseases--conditions/broken-bones/growth-plate-fractures/",
+   "quote": "Instead, growth occurs at each end of the bone around the growth plate."
+  },
+  {
+   "id": "ml-genes",
+   "claim": "Genes decide most of a person's height.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "Scientists estimate that about 80 percent of an individual’s height is determined by the DNA sequence variations they have inherited"
+  },
+  {
+   "id": "ne-pot",
+   "claim": "Good food, play and sleep help kids reach their own potential height; no extra height is promised.",
+   "source": "Nemours KidsHealth, Feeling Too Tall or Too Short",
+   "url": "https://www.nemours.org/kidshealth/parents/articles/child-height-and-growth.html",
+   "quote": "With the right nutrition, exercise, and sleep, kids are likely to reach their maximum potential height."
+  }
+ ],
+ "caption": {
+  "text": "Height ke liye stretching karein? 🤔\n\nStretching achhi aadat hai, par isse height nahi badhti. Think of a rubber band: pull it and it looks longer, let go and it is the same again.\n\nBones get longer at soft growth zones near their ends (doctors call them growth plates), and genes decide most of how tall we become.\n\nTo stretching kyun karein? It can relax tight muscles and help you stand straighter.\n\nAaj ke 2 kaam:\n1. Stretch karo, seedhe khade ho\n2. Achha khao, roz khelo, poori neend lo\n\nFood, play and sleep help you reach your own potential. Kisi exercise mein dard ho, to ruk jao. Growth ki fikr hai? Ask your paediatrician.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: Cleveland Clinic; OrthoInfo (AAOS); MedlinePlus Genetics (NIH); Nemours KidsHealth\n\n[stretching se height, height ke liye exercise, height kaise badhti hai, kids posture]",
+  "hashtags": [
+   "#growthworks",
+   "#kidsgrowth",
+   "#heightfacts",
+   "#growthplates",
+   "#parentingindia"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
