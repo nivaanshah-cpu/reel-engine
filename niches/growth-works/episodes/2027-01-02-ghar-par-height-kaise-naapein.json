@@ -1,0 +1,416 @@
+{
+ "id": "2027-01-02-ghar-par-height-kaise-naapein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "growth-chart-check",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "action_question",
+  "angle": "how_to",
+  "visual": "phone_cover"
+ },
+ "source_signal": {
+  "reason": "Growth topic for the 17:00 slot: something to do tonight with a book and a wall. A phone measured in its cover is the one everyday comparison for a height measured in shoes."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.74
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "GHAR PE",
+      "HEIGHT KAISE",
+      "NAAPEIN?"
+     ],
+     "hi": [
+      "HEIGHT"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "घर पर, अपनी हाइट कैसे नापें?",
+     "caption": "Ghar par, apni height kaise naapein?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "पहले, ये फ़ोन देखो।",
+     "caption": "Pehle, ye phone dekho.",
+     "highlight": [
+      "phone"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "JOOTE UTAARO"
+    },
+    {
+     "type": "phone_cover",
+     "x": 690,
+     "y": 1390,
+     "off": 2.35,
+     "t0": 0.0,
+     "t1": 2.61
+    },
+    {
+     "type": "shoes_off",
+     "x": 690,
+     "y": 1390,
+     "off": 6.19,
+     "t0": 2.76,
+     "fact": "cdc-shoes"
+    },
+    {
+     "type": "source",
+     "text": "CDC",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "फ़ोन को कवर के साथ नापो, तो बड़ा निकलता है।",
+     "caption": "Phone ko cover ke saath naapo, to bada nikalta hai.",
+     "highlight": [
+      "cover",
+      "bada"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "जूते पहनकर हाइट नापो, तो भी यही होता है!",
+     "caption": "Joote pehenkar height naapo, to bhi yahi hota hai!",
+     "highlight": [
+      "joote"
+     ],
+     "fact": "cdc-shoes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "इसलिए, पहले जूते और टोपी उतारो।",
+     "caption": "Isliye, pehle joote aur topi utaaro.",
+     "highlight": [
+      "joote",
+      "topi"
+     ],
+     "fact": "cdc-shoes"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "idle",
+     "pos": 440,
+     "look": "camera",
+     "scale": 0.62
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "DEEWAR SE LAGO"
+    },
+    {
+     "type": "book_mark",
+     "x": 440,
+     "y": 1440,
+     "top": 1000,
+     "book": [
+      4.09,
+      5.19
+     ],
+     "mark": 6.68,
+     "tape": [
+      7.58,
+      8.68
+     ],
+     "t0": 0.0,
+     "fact": [
+      "cdc-wall",
+      "cdc-book",
+      "cdc-tape"
+     ]
+    },
+    {
+     "type": "source",
+     "text": "CDC",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "अब दीवार से पीठ लगाओ, और सीधे खड़े हो जाओ।",
+     "caption": "Ab deewar se peeth lagao, aur seedhe khade ho jao.",
+     "highlight": [
+      "deewar",
+      "seedhe"
+     ],
+     "fact": "cdc-wall"
+    },
+    {
+     "speaker": "narrator",
+     "text": "सामने देखो, और सिर पर एक किताब रखो।",
+     "caption": "Saamne dekho, aur sir par ek kitaab rakho.",
+     "highlight": [
+      "kitaab"
+     ],
+     "fact": [
+      "cdc-look",
+      "cdc-book"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "किताब के नीचे निशान लगाओ, और फ़र्श से नापो।",
+     "caption": "Kitaab ke neeche nishaan lagao, aur farsh se naapo.",
+     "highlight": [
+      "nishaan",
+      "farsh"
+     ],
+     "fact": [
+      "cdc-mark",
+      "cdc-tape"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  TAREEKH KE SAATH LIKHO",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 0.6,
+     "size": 44,
+     "fact": "cdc-rec"
+    },
+    {
+     "type": "pill",
+     "text": "2  APNE PURAANE NUMBER SE MILAO",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 2.75,
+     "size": 44,
+     "fact": "ne-pace"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "APNI GROWTH,",
+      "APNI SPEED!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 0.5
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 5.03
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "अब नंबर को, तारीख के साथ लिख लो।",
+     "caption": "Ab number ko, tareekh ke saath likh lo.",
+     "highlight": [
+      "tareekh"
+     ],
+     "fact": "cdc-rec"
+    },
+    {
+     "speaker": "narrator",
+     "text": "दोस्त से नहीं, अपने पुराने नंबर से मिलाओ!",
+     "caption": "Dost se nahi, apne puraane number se milao!",
+     "highlight": [
+      "apne",
+      "puraane"
+     ],
+     "fact": [
+      "ne-pace",
+      "ne-pattern"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "cdc-shoes",
+   "claim": "Shoes, hats and hair ornaments come off before measuring. The phone in its cover is an everyday comparison for the extra length they add.",
+   "source": "CDC, Measuring Children's Height and Weight",
+   "url": "https://www.cdc.gov/bmi/child-teen-calculator/measure-child-height-weight.html",
+   "quote": "Remove the child's shoes, bulky clothing, hats, and hair ornaments"
+  },
+  {
+   "id": "cdc-wall",
+   "claim": "Stand with flat feet together against a wall.",
+   "source": "CDC, Measuring Children's Height and Weight",
+   "url": "https://www.cdc.gov/bmi/child-teen-calculator/measure-child-height-weight.html",
+   "quote": "feet flat, together, and against the wall"
+  },
+  {
+   "id": "cdc-look",
+   "claim": "Look straight ahead while being measured.",
+   "source": "CDC, Measuring Children's Height and Weight",
+   "url": "https://www.cdc.gov/bmi/child-teen-calculator/measure-child-height-weight.html",
+   "quote": "Make sure the child is looking straight ahead."
+  },
+  {
+   "id": "cdc-book",
+   "claim": "A flat book held square to the wall is lowered onto the top of the head.",
+   "source": "CDC, Measuring Children's Height and Weight",
+   "url": "https://www.cdc.gov/bmi/child-teen-calculator/measure-child-height-weight.html",
+   "quote": "Use a flat and rigid ruler or book to form a right angle with the wall."
+  },
+  {
+   "id": "cdc-mark",
+   "claim": "Mark the wall where the bottom of the book meets it.",
+   "source": "CDC, Measuring Children's Height and Weight",
+   "url": "https://www.cdc.gov/bmi/child-teen-calculator/measure-child-height-weight.html",
+   "quote": "Lightly mark where the bottom of the ruler or book meets the wall."
+  },
+  {
+   "id": "cdc-tape",
+   "claim": "Measure from the floor to the mark.",
+   "source": "CDC, Measuring Children's Height and Weight",
+   "url": "https://www.cdc.gov/bmi/child-teen-calculator/measure-child-height-weight.html",
+   "quote": "Measure the distance between the base on the floor and the mark on the wall using a metal tape measure."
+  },
+  {
+   "id": "cdc-rec",
+   "claim": "Write the height down. Adding the date is our own practical tip, so the next number can be compared.",
+   "source": "CDC, Measuring Children's Height and Weight",
+   "url": "https://www.cdc.gov/bmi/child-teen-calculator/measure-child-height-weight.html",
+   "quote": "Accurately record the height"
+  },
+  {
+   "id": "ne-pace",
+   "claim": "Every child grows at their own pace, so comparing with a friend says little.",
+   "source": "Nemours KidsHealth, Growth Charts",
+   "url": "https://www.nemours.org/kidshealth/parents/articles/growth-charts.html",
+   "quote": "Kids grow at their own pace."
+  },
+  {
+   "id": "ne-pattern",
+   "claim": "Doctors look at a child's own pattern over time; comparing with your own earlier number follows from that.",
+   "source": "Nemours KidsHealth, Growth Charts",
+   "url": "https://www.nemours.org/kidshealth/parents/articles/growth-charts.html",
+   "quote": "the pattern of kids' height and weight gain over time"
+  }
+ ],
+ "caption": {
+  "text": "Ghar pe height kaise naapein? 📏\n\nA phone in its cover measures bigger than the phone. Joote pehenkar height naapne par bhi yahi hota hai!\n\nSahi tareeka:\n1. Joote, topi aur hair clips utaaro\n2. Deewar se lagkar seedhe khade ho, saamne dekho\n3. Sir par ek sakht kitaab seedhi rakho (kisi bade ki madad lo)\n4. Kitaab ke neeche halka nishaan lagao\n5. Farsh se nishaan tak tape se naapo\n6. Number ko tareekh ke saath likho\n\nDost se compare mat karo. Kids grow at their own pace, and genes play a big role. Doctors look at your own pattern over time.\n\nGrowth ki fikr hai? Ye record apne paediatrician ko dikhao.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: CDC; Nemours KidsHealth\n\n[height kaise naapein, ghar par height measure, kids growth chart, bachchon ki height]",
+  "hashtags": [
+   "#growthworks",
+   "#kidsgrowth",
+   "#heightfacts",
+   "#parentingindia",
+   "#hindiparenting"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
