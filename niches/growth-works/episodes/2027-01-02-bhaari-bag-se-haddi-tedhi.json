@@ -1,0 +1,397 @@
+{
+ "id": "2027-01-02-bhaari-bag-se-haddi-tedhi",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "school-bag-myth",
+ "features": {
+  "topic_cluster": "bones",
+  "hook_style": "myth_ya_fact",
+  "angle": "myth",
+  "visual": "bucket_reach"
+ },
+ "source_signal": {
+  "reason": "Bones topic for the 20:30 slot, on a worry most school families know. A water bucket held far or close is the one everyday comparison for where the heavy books go."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.74
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "MYTH YA FACT?",
+      "BHAARI BAG SE",
+      "REEDH TEDHI!"
+     ],
+     "hi": [
+      "BHAARI",
+      "BAG"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "मिथ या फ़ैक्ट? भारी बैग से, रीढ़ की हड्डी टेढ़ी हो जाती है!",
+     "caption": "Myth ya fact? Bhaari bag se, reedh ki haddi tedhi ho jaati hai!",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "पहले, ये बाल्टी देखो।",
+     "caption": "Pehle, ye baalti dekho.",
+     "highlight": [
+      "baalti"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "BAALTI KA RAAZ"
+    },
+    {
+     "type": "bucket_reach",
+     "x": 560,
+     "y": 1390,
+     "near": 3.13,
+     "t0": 0.0,
+     "t1": 5.46
+    },
+    {
+     "type": "packed_bag",
+     "x": 700,
+     "y": 1390,
+     "load": 6.11,
+     "t0": 5.61,
+     "fact": "aap-heavy"
+    },
+    {
+     "type": "source",
+     "text": "HealthyChildren.org (AAP)",
+     "t0": 5.61
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पानी की बाल्टी दूर पकड़ो, तो भारी लगती है।",
+     "caption": "Paani ki baalti door pakdo, to bhaari lagti hai.",
+     "highlight": [
+      "door",
+      "bhaari"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "शरीर के पास पकड़ो, तो आसान!",
+     "caption": "Shareer ke paas pakdo, to aasaan!",
+     "highlight": [
+      "paas",
+      "aasaan"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "इसलिए बैग में, भारी किताबें पीठ के पास रखो।",
+     "caption": "Isliye bag mein, bhaari kitaabein peeth ke paas rakho.",
+     "highlight": [
+      "bhaari",
+      "peeth"
+     ],
+     "fact": "aap-heavy"
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "surprised",
+     "pos": 180,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "TO MYTH YA FACT?"
+    },
+    {
+     "type": "spine_bag",
+     "x": 690,
+     "y": 1400,
+     "on": 0.5,
+     "t0": 0.0,
+     "fact": [
+      "oi-no",
+      "aap-no"
+     ]
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "YE MYTH HAI!"
+     ],
+     "x": 670,
+     "y": 735,
+     "angle": -5,
+     "t0": 2.0,
+     "size": 64
+    },
+    {
+     "type": "source",
+     "text": "OrthoInfo (AAOS); HealthyChildren.org (AAP)",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "तो क्या बैग से हड्डी टेढ़ी होती है? ये मिथ है!",
+     "caption": "To kya bag se haddi tedhi hoti hai? Ye myth hai!",
+     "highlight": [
+      "myth"
+     ],
+     "fact": "oi-no"
+    },
+    {
+     "speaker": "narrator",
+     "text": "डॉक्टरों को, ऐसा कोई सबूत नहीं मिला।",
+     "caption": "Doctoron ko, aisa koi saboot nahi mila.",
+     "highlight": [
+      "nahi"
+     ],
+     "fact": "aap-no"
+    },
+    {
+     "speaker": "narrator",
+     "text": "पर ज़्यादा भारी बैग से, पीठ दुख सकती है।",
+     "caption": "Par zyaada bhaari bag se, peeth dukh sakti hai.",
+     "highlight": [
+      "peeth",
+      "dukh"
+     ],
+     "fact": "oi-pain"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  DONO STRAP PEHNO",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 0.4,
+     "size": 44,
+     "fact": "oi-straps"
+    },
+    {
+     "type": "pill",
+     "text": "2  SIRF ZAROORI KITAABEIN",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 1.6,
+     "size": 44,
+     "fact": "aap-need"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "BAG HALKA,",
+      "MASTI POORI!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 0.5
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 5.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दोनों स्ट्रैप पहनो, और सिर्फ़ ज़रूरी किताबें ले जाओ।",
+     "caption": "Dono strap pehno, aur sirf zaroori kitaabein le jao.",
+     "highlight": [
+      "dono",
+      "zaroori"
+     ],
+     "fact": [
+      "oi-straps",
+      "aap-need"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "पीठ में दर्द हो, तो मम्मी-पापा को बताओ।",
+     "caption": "Peeth mein dard ho, to mummy-papa ko batao.",
+     "highlight": [
+      "dard"
+     ],
+     "fact": "aap-ask"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "oi-no",
+   "claim": "Heavy school bags do not cause a curved spine (scoliosis).",
+   "source": "OrthoInfo (AAOS), Backpack Safety",
+   "url": "https://www.orthoinfo.org/staying-healthy/backpack-safety/",
+   "quote": "Heavy backpacks do not cause scoliosis."
+  },
+  {
+   "id": "aap-no",
+   "claim": "No link between backpacks and a curved spine or other long-term spine problems has been shown.",
+   "source": "HealthyChildren.org (AAP), Backpack Safety",
+   "url": "https://www.healthychildren.org/English/safety-prevention/at-play/pages/Backpack-Safety.aspx",
+   "quote": "While backpacks have not been shown to cause scoliosis or other long-term spine problem"
+  },
+  {
+   "id": "aap-heavy",
+   "claim": "Heavy books go closest to the body. The bucket held far or near is an everyday comparison for this.",
+   "source": "HealthyChildren.org (AAP), Backpack Safety",
+   "url": "https://www.healthychildren.org/English/safety-prevention/at-play/pages/Backpack-Safety.aspx",
+   "quote": "Pack the heaviest items like textbooks and computers closest to the body"
+  },
+  {
+   "id": "oi-pain",
+   "claim": "A bag that is too heavy or worn badly can lead to back pain.",
+   "source": "OrthoInfo (AAOS), Backpack Safety",
+   "url": "https://www.orthoinfo.org/staying-healthy/backpack-safety/",
+   "quote": "This can lead to back, neck, and shoulder pain."
+  },
+  {
+   "id": "oi-straps",
+   "claim": "Use both shoulder straps.",
+   "source": "OrthoInfo (AAOS), Backpack Safety",
+   "url": "https://www.orthoinfo.org/staying-healthy/backpack-safety/",
+   "quote": "Always use both shoulder straps when carrying the backpack."
+  },
+  {
+   "id": "aap-need",
+   "claim": "Carry only what is needed that day.",
+   "source": "HealthyChildren.org (AAP), Backpack Safety",
+   "url": "https://www.healthychildren.org/English/safety-prevention/at-play/pages/Backpack-Safety.aspx",
+   "quote": "Take only what's needed to school."
+  },
+  {
+   "id": "aap-ask",
+   "claim": "Back pain should be told to a parent, who can ask the doctor.",
+   "source": "HealthyChildren.org (AAP), Backpack Safety",
+   "url": "https://www.healthychildren.org/English/safety-prevention/at-play/pages/Backpack-Safety.aspx",
+   "quote": "Don't hesitate to ask your pediatrician for advice."
+  }
+ ],
+ "caption": {
+  "text": "Myth ya fact: bhaari bag se reedh ki haddi tedhi ho jaati hai? 🎒\n\nMyth! Heavy school bags do not cause scoliosis (a sideways curve of the spine). Par bahut bhaari bag se peeth, gardan aur kandhe dukh sakte hain.\n\nThink of a bucket of water: hold it far from you and it feels heavy, hold it close and it is easier. Bag mein bhi bhaari kitaabein peeth ke paas rakho.\n\nAaj ke kaam:\n1. Dono strap pehno\n2. Timetable dekho, sirf zaroori kitaabein le jao\n\nAage jhuk kar chalna pade? Bag zyada bhaari hai. Peeth mein dard ho to mummy-papa ko batao, aur doctor se poocho.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: OrthoInfo (AAOS); HealthyChildren.org (AAP)\n\n[bhaari school bag, school bag back pain, backpack safety kids, reedh ki haddi]",
+  "hashtags": [
+   "#growthworks",
+   "#bonehealth",
+   "#parentingindia",
+   "#hindiparenting",
+   "#schoolbag"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
