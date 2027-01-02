@@ -1,0 +1,393 @@
+{
+ "id": "2027-01-03-basketball-se-height-badhti-hai",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "basketball-myth",
+ "features": {
+  "topic_cluster": "growth",
+  "hook_style": "myth_ya_fact",
+  "angle": "myth",
+  "visual": "umbrella_rain"
+ },
+ "source_signal": {
+  "reason": "Growth topic for the 17:00 slot: a belief most kids have heard. Umbrellas and rain are the one everyday comparison: two things seen together, where one does not cause the other."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.74
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "MYTH YA FACT?",
+      "BASKETBALL SE",
+      "HEIGHT BADHTI HAI!"
+     ],
+     "hi": [
+      "BASKETBALL"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "मिथ या फ़ैक्ट? बास्केटबॉल से, हाइट बढ़ती है!",
+     "caption": "Myth ya fact? Basketball se, height badhti hai!",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "पहले, ये छाता देखो।",
+     "caption": "Pehle, ye chhaata dekho.",
+     "highlight": [
+      "chhaata"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "pointing",
+     "pos": 170,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "CHHAATE KA RAAZ"
+    },
+    {
+     "type": "umbrella_rain",
+     "x": 680,
+     "y": 1400,
+     "open": 0.7,
+     "sun": 2.43,
+     "reopen": 3.13,
+     "t0": 0.0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "बारिश में, सब लोग छाता खोलते हैं।",
+     "caption": "Baarish mein, sab log chhaata kholte hain.",
+     "highlight": [
+      "chhaata"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "पर छाता खोलने से, बारिश नहीं आती!",
+     "caption": "Par chhaata kholne se, baarish nahi aati!",
+     "highlight": [
+      "nahi"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "surprised",
+     "pos": 165,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "TO MYTH YA FACT?"
+    },
+    {
+     "type": "hoop_jump",
+     "x": 680,
+     "y": 1410,
+     "hop": 0.4,
+     "team": 3.65,
+     "t0": 0.0,
+     "t1": 8.82,
+     "fact": "hl-reach"
+    },
+    {
+     "type": "family_height",
+     "x": 690,
+     "y": 1410,
+     "t0": 8.97,
+     "fact": "ml-genes"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "YE MYTH HAI!"
+     ],
+     "x": 640,
+     "y": 735,
+     "angle": -5,
+     "t0": 8.05,
+     "size": 64
+    },
+    {
+     "type": "source",
+     "text": "Healthline",
+     "t0": 0.4,
+     "t1": 5.79
+    },
+    {
+     "type": "source",
+     "text": "Dr Jeanne Wong, The Star",
+     "t0": 5.99,
+     "t1": 8.770000000000001
+    },
+    {
+     "type": "source",
+     "text": "MedlinePlus (NIH)",
+     "t0": 8.97
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "लंबे खिलाड़ी का हाथ, बास्केट के पास पहुंचता है।",
+     "caption": "Lambe khiladi ka haath, basket ke paas pahunchta hai.",
+     "highlight": [
+      "basket"
+     ],
+     "fact": "hl-reach"
+    },
+    {
+     "speaker": "narrator",
+     "text": "इसलिए टीम में, लंबे लोग ज़्यादा दिखते हैं।",
+     "caption": "Isliye team mein, lambe log zyaada dikhte hain.",
+     "highlight": [
+      "zyaada"
+     ],
+     "fact": "hl-reach"
+    },
+    {
+     "speaker": "narrator",
+     "text": "पर बास्केटबॉल से, हाइट नहीं बढ़ती। ये मिथ है!",
+     "caption": "Par basketball se, height nahi badhti. Ye myth hai!",
+     "highlight": [
+      "nahi",
+      "myth"
+     ],
+     "fact": "star-no"
+    },
+    {
+     "speaker": "narrator",
+     "text": "हाइट ज़्यादातर, मम्मी-पापा से मिलती है।",
+     "caption": "Height zyaadatar, mummy papa se milti hai.",
+     "highlight": [
+      "mummy",
+      "papa"
+     ],
+     "fact": "ml-genes"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "SAHI JAWAB",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  ROZ KHELO, ROZ KOODO",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 0.4,
+     "size": 44,
+     "fact": "ni-active"
+    },
+    {
+     "type": "pill",
+     "text": "2  JO KHEL PASAND HO, WAHI",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 3.34,
+     "size": 44,
+     "fact": "star-well"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "MASTI BHI,",
+      "STRONG HADDI BHI!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 0.5
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 5.24
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "फिर भी, रोज़ खेलो! कूदना, हड्डियों के लिए अच्छा है।",
+     "caption": "Phir bhi, roz khelo! Koodna, haddiyon ke liye achha hai.",
+     "highlight": [
+      "roz",
+      "haddiyon"
+     ],
+     "fact": [
+      "ni-active",
+      "ni-jump"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "जो खेल पसंद हो, वही खेलो।",
+     "caption": "Jo khel pasand ho, wahi khelo.",
+     "highlight": [
+      "pasand"
+     ],
+     "fact": "star-well"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "star-no",
+   "claim": "Being active, basketball included, does not itself increase a child's height. The article asks about basketball by name.",
+   "source": "Dr Jeanne Wong Sze Lyn (paediatric endocrinologist), The Star",
+   "url": "https://www.thestar.com.my/lifestyle/health/2026/06/16/can-hanging-from-a-bar-help-my-child-grow-taller",
+   "quote": "While being active doesn't help increase your child's height per se"
+  },
+  {
+   "id": "star-well",
+   "claim": "Being active still helps a child grow well and stay healthy, so any sport the child enjoys is worth playing.",
+   "source": "Dr Jeanne Wong Sze Lyn (paediatric endocrinologist), The Star",
+   "url": "https://www.thestar.com.my/lifestyle/health/2026/06/16/can-hanging-from-a-bar-help-my-child-grow-taller",
+   "quote": "it certainly supports their ability to grow well and stay healthy."
+  },
+  {
+   "id": "hl-reach",
+   "claim": "Tall players reach closer to the basket. That teams therefore have more tall players is our plain reading of this advantage; the umbrella is an everyday comparison.",
+   "source": "Healthline, Does Basketball Make You Taller?",
+   "url": "https://www.healthline.com/health/fitness/does-basketball-make-you-taller",
+   "quote": "For the same jumping ability, a taller player will reach a greater maximum height."
+  },
+  {
+   "id": "ml-genes",
+   "claim": "Most of a person's height comes from genes inherited from the parents.",
+   "source": "MedlinePlus Genetics (NIH), Is height determined by genetics?",
+   "url": "https://medlineplus.gov/genetics/understanding/traits/height/",
+   "quote": "Scientists estimate that about 80 percent of an individual’s height is determined by the DNA sequence variations they have inherited"
+  },
+  {
+   "id": "ni-active",
+   "claim": "Active children build more bone.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Physically active children gain more bone mass than less active children, and their bone mass typically stays high when they become adults."
+  },
+  {
+   "id": "ni-jump",
+   "claim": "Jumping is one of the activities that is good for bones.",
+   "source": "NIAMS (NIH), Kids and Their Bones",
+   "url": "https://www.niams.nih.gov/health-topics/kids-and-their-bones",
+   "quote": "Hopping, skipping, and jumping (including jumping rope)."
+  }
+ ],
+ "caption": {
+  "text": "Myth ya fact: basketball khelne se height badhti hai? 🏀\n\nMyth! Chhaata kholne se baarish nahi aati. Waise hi, basketball khelne se height nahi badhti. Taller players can reach closer to the basket, isliye team mein lambe log zyaada dikhte hain.\n\nHeight zyaadatar genes se aati hai, yaani mummy-papa se. Achha khana, neend aur sehat apni poori growth tak pahunchne mein madad karte hain.\n\nPhir bhi khelo, kyunki koodna haddiyon ke liye achha hai:\n1. Roz khelo, roz koodo\n2. Jo khel pasand ho, wahi khelo\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: Dr Jeanne Wong Sze Lyn (The Star); MedlinePlus Genetics (NIH); NIAMS (NIH); Healthline\n\n[basketball se height, height myths, kids sports, bachchon ki height]",
+  "hashtags": [
+   "#growthworks",
+   "#heightfacts",
+   "#kidsgrowth",
+   "#hindiparenting",
+   "#basketball"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}

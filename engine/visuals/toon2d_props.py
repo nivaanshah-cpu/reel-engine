@@ -617,6 +617,13 @@ def top_captions(cv, lines, t, W, y=300, size=54, max_words=3, backing=False):
         return
 
 
+# ------------------------------------------------------------- drop-in props (engine/visuals/props/*.py)
+
+from .props import load as _load_props  # noqa: E402
+_EXTRA_PROPS, EXTRA_EVENTS = _load_props()
+PROPS.update(_EXTRA_PROPS)
+
+
 # ------------------------------------------------------------- sound cues (quality pass)
 
 EVENT_KIND = {"pill": "pop", "icon": "pop", "stat": "pop_big", "big": "stamp", "chapter": "swish", "meter": "riser",
@@ -628,7 +635,7 @@ EVENT_KIND = {"pill": "pop", "icon": "pop", "stat": "pop_big", "big": "stamp", "
 def prop_events(props, dur, _depth=0):
     """[(t, kind, x)] in scene seconds for every prop that enters, so the audio lands on the visual beat."""
     from .toon2d_workers import worker_events, bone_site_events
-    ev = []
+    ev = [e for p in props or [] if p.get("type") in EXTRA_EVENTS for e in EXTRA_EVENTS[p["type"]](p)]
     for p in props or []:
         k = p.get("type"); t0 = p.get("t0", 0.0); x = p.get("x", 540)
         if k == "worker": ev += worker_events(p, dur)
