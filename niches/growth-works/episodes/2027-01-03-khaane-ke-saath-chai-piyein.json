@@ -1,0 +1,389 @@
+{
+ "id": "2027-01-03-khaane-ke-saath-chai-piyein",
+ "niche": "growth-works",
+ "template": "story_2d",
+ "status": "draft",
+ "topic_id": "tea-with-meals",
+ "features": {
+  "topic_cluster": "nutrients",
+  "hook_style": "action_question",
+  "angle": "two_things",
+  "visual": "iron_bus"
+ },
+ "source_signal": {
+  "reason": "Nutrient topic for the 20:30 slot, right after dinner, on a habit in most Indian homes. Missing a bus because a friend held you back is the one everyday comparison."
+ },
+ "hook": {},
+ "bottom_captions": false,
+ "scenes": [
+  {
+   "bg": "sky_night",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "thinking",
+     "pos": "center",
+     "look": "camera",
+     "scale": 0.74
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "question",
+     "lines": [
+      "KHAANE KE SAATH",
+      "CHAI PIYEIN",
+      "YA NAHI?"
+     ],
+     "hi": [
+      "CHAI"
+     ],
+     "y": 610,
+     "t0": 0.05,
+     "word_step": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "खाने के साथ, चाय पिएं या नहीं?",
+     "caption": "Khaane ke saath, chai piyein ya nahi?",
+     "highlight": [],
+     "no_caption": true
+    },
+    {
+     "speaker": "narrator",
+     "text": "पहले, ये बस देखो।",
+     "caption": "Pehle, ye bus dekho.",
+     "highlight": [
+      "bus"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "pointing",
+     "pos": 165,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 1,
+     "text": "IRON KI BUS"
+    },
+    {
+     "type": "iron_foods",
+     "x": 690,
+     "y": 930,
+     "at": [
+      0.3,
+      1.1
+     ],
+     "t0": 0.0,
+     "t1": 5.4399999999999995,
+     "fact": "nhs-foods"
+    },
+    {
+     "type": "iron_bus",
+     "x": 670,
+     "y": 1400,
+     "board": 6.34,
+     "t0": 5.59
+    },
+    {
+     "type": "source",
+     "text": "NHS Wales",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "दाल और पालक में, आयरन होता है।",
+     "caption": "Dal aur paalak mein, iron hota hai.",
+     "highlight": [
+      "iron"
+     ],
+     "fact": [
+      "nhs-foods",
+      "nhs-green"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "आयरन, पूरी बॉडी तक ऑक्सीजन पहुंचाने में मदद करता है।",
+     "caption": "Iron, poori body tak oxygen pahunchaane mein madad karta hai.",
+     "highlight": [
+      "oxygen"
+     ],
+     "fact": [
+      "nhs-blood",
+      "nhs-oxy"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "खाना खाते ही, आयरन बॉडी की बस पकड़ता है।",
+     "caption": "Khaana khaate hi, iron body ki bus pakadta hai.",
+     "highlight": [
+      "bus"
+     ]
+    }
+   ]
+  },
+  {
+   "camera": "static",
+   "characters": [
+    {
+     "who": "pari",
+     "pose": "surprised",
+     "pos": 165,
+     "look": "camera",
+     "scale": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "LAST MEIN"
+     ]
+    },
+    {
+     "type": "chapter",
+     "n": 2,
+     "text": "CHAI NE ROK LIYA!"
+    },
+    {
+     "type": "iron_bus",
+     "x": 670,
+     "y": 1400,
+     "board": 0.3,
+     "tea": 1.1,
+     "leave": 3.3200000000000003,
+     "t0": 0.0,
+     "fact": "nhs-tea"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "THODA IRON MISS!"
+     ],
+     "x": 640,
+     "y": 760,
+     "angle": -5,
+     "t0": 4.5200000000000005,
+     "size": 60
+    },
+    {
+     "type": "source",
+     "text": "NHS Wales",
+     "t0": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "पर साथ में चाय पी, तो वो आयरन को रोक लेती है।",
+     "caption": "Par saath mein chai pee, to wo iron ko rok leti hai.",
+     "highlight": [
+      "chai",
+      "rok"
+     ],
+     "fact": "nhs-tea"
+    },
+    {
+     "speaker": "narrator",
+     "text": "बस निकल जाती है, और थोड़ा आयरन छूट जाता है!",
+     "caption": "Bus nikal jaati hai, aur thoda iron chhoot jaata hai!",
+     "highlight": [
+      "thoda"
+     ],
+     "fact": "nhs-tea"
+    }
+   ]
+  },
+  {
+   "bg": "sky_play",
+   "camera": "static",
+   "characters": [
+    {
+     "who": "chhotu",
+     "pose": "happy",
+     "pos": 400,
+     "look": "camera",
+     "scale": 0.58,
+     "expr": "happy"
+    },
+    {
+     "who": "pari",
+     "pose": "waving",
+     "pos": 690,
+     "look": "camera",
+     "scale": 0.62,
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "lines": [
+      "2 KAAM",
+      "UNLOCKED"
+     ],
+     "unlock_at": 0.0
+    },
+    {
+     "type": "pill",
+     "text": "1  KHAANE KE SAATH PAANI",
+     "y": 580,
+     "color": "#FF6B5B",
+     "t0": 0.5,
+     "size": 44,
+     "fact": "nhs-meal"
+    },
+    {
+     "type": "pill",
+     "text": "2  CHAI ROZ KI AADAT NAHI",
+     "y": 665,
+     "color": "#00004F",
+     "t0": 2.72,
+     "size": 44,
+     "fact": "nhs-tea"
+    },
+    {
+     "type": "stamp",
+     "lines": [
+      "KHAANA PEHLE,",
+      "CHAI NAHI!"
+     ],
+     "y": 845,
+     "angle": -6,
+     "t0": 0.5
+    },
+    {
+     "type": "cta",
+     "text": "COMMENT KAREIN",
+     "keyword": "GROWTH",
+     "y": 1610,
+     "t0": 5.14
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "इसलिए खाने के साथ, चाय नहीं, पानी पियो।",
+     "caption": "Isliye khaane ke saath, chai nahi, paani piyo.",
+     "highlight": [
+      "paani"
+     ],
+     "fact": "nhs-meal"
+    },
+    {
+     "speaker": "narrator",
+     "text": "और बच्चों के लिए, चाय रोज़ की आदत नहीं।",
+     "caption": "Aur bachchon ke liye, chai roz ki aadat nahi.",
+     "highlight": [
+      "nahi"
+     ],
+     "fact": "nhs-tea"
+    },
+    {
+     "speaker": "narrator",
+     "text": "कमेंट करें [ग्रोथ](Growth), पूरा चार्ट मिलेगा।",
+     "caption": "Comment karein GROWTH, poora chart milega.",
+     "highlight": [
+      "GROWTH,"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "nhs-tea",
+   "claim": "Tea can lower how much iron the body takes from food, and it is not a routine drink for children. The bus that leaves with fewer passengers is an everyday comparison: some iron is missed, not all.",
+   "source": "NHS Wales (Cwm Taf Morgannwg), Iron in children and young people",
+   "url": "https://ctmuhb.nhs.wales/services/childrens-dietetics1/iron-and-iron-deficiency-anaemia-in-children-and-young-people/",
+   "quote": "Tea and coffee can reduce the amount of iron absorbed from food"
+  },
+  {
+   "id": "nhs-meal",
+   "claim": "Older children who do drink tea should not have it with meals. Water instead is our own practical tip.",
+   "source": "NHS Wales (Cwm Taf Morgannwg), Iron in children and young people",
+   "url": "https://ctmuhb.nhs.wales/services/childrens-dietetics1/iron-and-iron-deficiency-anaemia-in-children-and-young-people/",
+   "quote": "If older children or young people drink tea or coffee, it is best to avoid having these with meals."
+  },
+  {
+   "id": "nhs-foods",
+   "claim": "Lentils (dal) are on the list of iron foods.",
+   "source": "NHS Wales (Cwm Taf Morgannwg), Iron in children and young people",
+   "url": "https://ctmuhb.nhs.wales/services/childrens-dietetics1/iron-and-iron-deficiency-anaemia-in-children-and-young-people/",
+   "quote": "Beans, lentils and chickpeas"
+  },
+  {
+   "id": "nhs-green",
+   "claim": "Spinach (palak) is on the list of iron foods.",
+   "source": "NHS Wales (Cwm Taf Morgannwg), Iron in children and young people",
+   "url": "https://ctmuhb.nhs.wales/services/childrens-dietetics1/iron-and-iron-deficiency-anaemia-in-children-and-young-people/",
+   "quote": "Green vegetables such as broccoli, kale and spinach"
+  },
+  {
+   "id": "nhs-blood",
+   "claim": "Iron helps the body make haemoglobin.",
+   "source": "NHS Wales (Cwm Taf Morgannwg), Iron in children and young people",
+   "url": "https://ctmuhb.nhs.wales/services/childrens-dietetics1/iron-and-iron-deficiency-anaemia-in-children-and-young-people/",
+   "quote": "Iron is an important mineral that helps the body make haemoglobin."
+  },
+  {
+   "id": "nhs-oxy",
+   "claim": "Haemoglobin carries oxygen around the body.",
+   "source": "NHS Wales (Cwm Taf Morgannwg), Iron in children and young people",
+   "url": "https://ctmuhb.nhs.wales/services/childrens-dietetics1/iron-and-iron-deficiency-anaemia-in-children-and-young-people/",
+   "quote": "Haemoglobin is found in red blood cells and carries oxygen around the body."
+  },
+  {
+   "id": "uea-hour",
+   "claim": "Post caption only: in a small study of 12 women, tea an hour after the meal had less effect than tea with it.",
+   "source": "University of East Anglia, tea and iron timing study",
+   "url": "https://research-portal.uea.ac.uk/en/publications/a-1-h-time-interval-between-a-meal-containing-iron-and-consumptio/",
+   "quote": "a 1-h time interval between a meal and tea consumption attenuates the inhibitory effect"
+  }
+ ],
+ "caption": {
+  "text": "Khaane ke saath chai piyein ya nahi? ☕\n\nNahi! Tea and coffee can reduce the iron your body takes from food. Socho iron ek bus pakad raha hai, aur chai use baaton mein rok leti hai. Bus nikal gayi, thoda iron chhoot gaya.\n\nIron poori body tak oxygen pahunchaane mein madad karta hai. Dal, chana aur paalak mein iron hota hai.\n\nAaj ke 2 kaam:\n1. Khaane ke saath paani piyo\n2. Chai ko roz ki aadat mat banao (bachchon ke liye tea and coffee routine drinks nahi hain)\n\nMummy-papa ke liye: ek chhoti study (12 women) mein khaane ke ek ghante baad chai peene se iron par kam asar pada.\n\nComment GROWTH for the growth + bone chart 👇\nFollow @growthworks for 2 reels a day on height, haddi and growth.\n\nSources: NHS Wales; University of East Anglia\n\n[khaane ke saath chai, chai aur iron, iron rich food, bachchon ko chai]",
+  "hashtags": [
+   "#growthworks",
+   "#kidsnutrition",
+   "#hindiparenting",
+   "#parentingindia",
+   "#chai"
+  ]
+ },
+ "brand": {
+  "mentions_kazoom": false
+ }
+}
